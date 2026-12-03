@@ -20,7 +20,7 @@ export const site = {
 	resume: '/Olumide_Erinfolami_Resume.pdf' as string | null,
 	// Buttondown username for the blog's email signup (buttondown.com/<username>). The subscribe
 	// form is hidden while this is null. New posts are emailed by .github/workflows/notify-subscribers.yml.
-	newsletter: null as string | null
+	newsletter: 'erinfolami' as string | null
 };
 
 export type Job = {
