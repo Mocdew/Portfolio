@@ -259,7 +259,7 @@ test('the blog tag filter narrows the list', async ({ page }) => {
 	await page.goto('/blog');
 	const posts = page.locator('main article');
 	const all = await posts.count();
-	await page.getByRole('button', { name: 'payments' }).click();
+	await page.getByRole('button', { name: 'mlops' }).click();
 	await expect(posts).toHaveCount(1);
 	await page.getByRole('button', { name: 'All' }).click();
 	await expect(posts).toHaveCount(all);
