@@ -1,7 +1,6 @@
 <script lang="ts">
 	import PostList from '$lib/components/PostList.svelte';
 	import Seo from '$lib/components/Seo.svelte';
-	import Subscribe from '$lib/components/Subscribe.svelte';
 	import { site } from '$lib/data/site';
 
 	let { data } = $props();
@@ -63,6 +62,4 @@
 			<p class="text-sm text-muted">Nothing here yet. Check back soon.</p>
 		{/if}
 	</div>
-
-	<Subscribe class="mt-12" />
 </section>
