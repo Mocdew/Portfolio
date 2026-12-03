@@ -18,6 +18,12 @@ describe('projects', () => {
 		}
 	});
 
+	it('never links to the code of a private project, which would 404 for visitors', () => {
+		for (const p of projects.filter((p) => p.private)) {
+			expect(p.links.github, p.slug).toBeUndefined();
+		}
+	});
+
 	it('has a route for every project marked as a case study', () => {
 		for (const p of projects.filter((p) => p.caseStudy)) {
 			expect(existsSync(`src/routes/projects/${p.slug}/+page.svelte`), p.slug).toBe(true);

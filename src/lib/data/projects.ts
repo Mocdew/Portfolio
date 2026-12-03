@@ -96,10 +96,13 @@ export const projects: Project[] = [
 			'FastAPI',
 			'React'
 		],
-		links: { github: gh('Recoup'), demo: 'https://recoup-zeta-ten.vercel.app/' },
+		// The repo is private (internship work), so a GitHub link would 404 for visitors. If it is
+		// made public, add `github: gh('Recoup')` back and drop `private`.
+		links: { demo: 'https://recoup-zeta-ten.vercel.app/' },
 		category: 'Payments',
 		featured: true,
-		caseStudy: true
+		caseStudy: true,
+		private: true
 	},
 	{
 		slug: 'credipulse',
@@ -163,9 +166,10 @@ export const projects: Project[] = [
 		title: 'CPI Inflation Forecasting',
 		language: 'Python',
 		hook: 'Which model actually forecasts US inflation?',
+		// Numbers from the repo README's 24-month holdout table.
 		description:
-			'Benchmarks ARIMA, SARIMA, LightGBM and LSTM on US CPI inflation using walk-forward validation, so every model is scored only on data it could not have seen.',
-		metrics: ['walk-forward validation', '4 model families'],
+			'Benchmarks naive, moving-average, ARIMA, SARIMA, LightGBM and LSTM forecasts of US year-on-year CPI inflation. Models are tuned with walk-forward cross-validation and scored on the last 24 months, which none of them trained on. LightGBM on lag and rolling features came first; SARIMA did worse than the naive forecast.',
+		metrics: ['RMSE 0.29 vs 0.46 naive, 0.47 ARIMA', '24-month holdout'],
 		tags: ['statsmodels', 'LightGBM', 'PyTorch', 'Time series'],
 		links: { github: gh('CPI-Inflation-Forecasting') },
 		category: 'Forecasting',

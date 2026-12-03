@@ -117,11 +117,13 @@
 		<a href="/cv" class="font-semibold underline-offset-4 hover:underline">CV</a>
 		<span class="text-dim" aria-hidden="true">·</span>
 		<a href="/blog" class="font-semibold underline-offset-4 hover:underline">Blog</a>
-		<span class="text-dim" aria-hidden="true">·</span>
+		<!-- A keyboard shortcut means nothing on a phone, and here it wrapped onto a line of its
+		     own. Phones reach the same menu from the footer's "Quick menu" button. -->
+		<span class="hidden text-dim sm:inline" aria-hidden="true">·</span>
 		<button
 			type="button"
 			onclick={() => (palette.open = true)}
-			class="inline-flex items-center gap-1 text-muted hover:text-fg"
+			class="hidden items-center gap-1 text-muted hover:text-fg sm:inline-flex"
 		>
 			<kbd class="rounded border border-hairline px-1.5 text-xs">⌘K</kbd>
 			<span class="sr-only">Open the quick menu</span>
