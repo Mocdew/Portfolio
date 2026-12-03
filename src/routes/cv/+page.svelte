@@ -9,7 +9,7 @@
 		{
 			slug: 'can-i-borrow',
 			label: 'Credit risk',
-			body: 'Built a loan default risk engine that calibrates risk estimates, explains individual predictions and records how each model version was trained. Both models reached about 0.76 ROC-AUC on 51,070 held-out loans.'
+			body: 'Built a loan default risk engine that calibrates risk estimates, explains individual predictions and records how each model version was trained. Both models reached about 0.89 ROC-AUC on 24,000 held-out loans from a synthetic Nigerian loan book.'
 		},
 		{
 			slug: 'credipulse',

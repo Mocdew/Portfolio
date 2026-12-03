@@ -3,9 +3,9 @@
 	import { applicants, loanAmounts, reviewThreshold } from '$lib/data/applicant-walkthrough';
 
 	type Applicant = (typeof applicants)[number];
-	const dollars = new Intl.NumberFormat('en-US', {
+	const naira = new Intl.NumberFormat('en-NG', {
 		style: 'currency',
-		currency: 'USD',
+		currency: 'NGN',
 		maximumFractionDigits: 0
 	});
 	const scaleMax = 30;
@@ -64,8 +64,8 @@
 	<div class="mt-6 grid gap-5 sm:grid-cols-2">
 		<div class="min-w-0">
 			<dl class="grid grid-cols-[1fr_auto] gap-x-3 gap-y-2 font-sans text-sm">
-				<dt class="text-muted">Annual income</dt>
-				<dd class="text-right text-fg tabular-nums">{dollars.format(applicant.income)}</dd>
+				<dt class="text-muted">Monthly income</dt>
+				<dd class="text-right text-fg tabular-nums">{naira.format(applicant.income)}</dd>
 				<dt class="text-muted">Credit score</dt>
 				<dd class="text-right text-fg tabular-nums">{applicant.creditScore}</dd>
 				<dt class="text-muted">Existing debt-to-income</dt>
@@ -75,7 +75,7 @@
 			<div class="mt-6 border-t border-hairline pt-4">
 				<div class="flex flex-wrap items-baseline justify-between gap-x-2">
 					<label for="sample-loan-amount" class="text-xs font-semibold text-fg">Loan amount</label>
-					<span class="text-sm text-fg tabular-nums">{dollars.format(loanAmount)}</span>
+					<span class="text-sm text-fg tabular-nums">{naira.format(loanAmount)}</span>
 				</div>
 				<input
 					id="sample-loan-amount"
@@ -85,17 +85,17 @@
 					step="1"
 					value={amountIndex}
 					disabled={!ready}
-					aria-valuetext={dollars.format(loanAmount)}
+					aria-valuetext={naira.format(loanAmount)}
 					aria-describedby="sample-original-amount"
 					oninput={(event) => (amountIndex = event.currentTarget.valueAsNumber)}
 					class="block h-9 w-full cursor-pointer accent-accent"
 				/>
 				<div class="flex justify-between text-[11px] text-dim tabular-nums" aria-hidden="true">
-					<span>{dollars.format(loanAmounts[0])}</span>
-					<span>{dollars.format(loanAmounts[loanAmounts.length - 1])}</span>
+					<span>{naira.format(loanAmounts[0])}</span>
+					<span>{naira.format(loanAmounts[loanAmounts.length - 1])}</span>
 				</div>
 				<p id="sample-original-amount" class="mt-2 text-xs text-muted">
-					Original request: {dollars.format(applicant.originalAmount)}
+					Original request: {naira.format(applicant.originalAmount)}
 				</p>
 			</div>
 		</div>

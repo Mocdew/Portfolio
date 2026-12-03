@@ -30,7 +30,8 @@
 			slug: 'can-i-borrow',
 			title: 'Can I borrow.ai',
 			category: 'Credit risk',
-			result: 'Flagged 80% of defaults in a test set of 51,070 loans.'
+			result:
+				'Flagged 89% of defaults in 24,000 held-out loans from a synthetic Nigerian loan book.'
 		},
 		{
 			slug: 'recoup',

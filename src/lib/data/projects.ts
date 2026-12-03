@@ -52,8 +52,13 @@ export const projects: Project[] = [
 		language: 'Python',
 		hook: 'Loan decisions an underwriter can defend.',
 		description:
-			'End-to-end default-risk engine trained on 255K consumer loans. A training pipeline fits and calibrates logistic regression and LightGBM, then writes versioned, auditable model artifacts with auto-generated model cards. Served through a Flask API and web UI with TreeSHAP adverse-action reason codes, a disparate-impact screen on every training run, and protected attributes kept out of the model by a unit test.',
-		metrics: ['ROC-AUC 0.76', 'ECE 0.004', 'catches 80% of defaults', '93 tests'],
+			'End-to-end default-risk engine for Nigerian consumer loans, trained on a synthetic 120,000-loan book in naira. A training pipeline fits and calibrates logistic regression and LightGBM, then writes versioned, auditable model artifacts with auto-generated model cards. Served through a Flask API and web UI with TreeSHAP adverse-action reason codes, a disparate-impact screen on every training run, and protected attributes kept out of the model by a unit test.',
+		metrics: [
+			'ROC-AUC 0.89 on synthetic data',
+			'ECE 0.005',
+			'catches 89% of defaults',
+			'106 tests'
+		],
 		tags: ['LightGBM', 'scikit-learn', 'SHAP', 'Flask', 'pytest'],
 		links: { github: gh('Can-I-Borrow') },
 		category: 'Credit risk',

@@ -7,7 +7,7 @@
 	const reasons = [
 		{
 			title: 'I ship models, not notebooks.',
-			body: 'Can I borrow.ai trains, calibrates and versions its models, writes its own model card, and serves predictions through a Flask API backed by 93 tests. CrediPulse and Deal Desk ship the same way: code someone else can run, check and maintain.',
+			body: 'Can I borrow.ai trains, calibrates and versions its models, writes its own model card, and serves predictions through a Flask API backed by 106 tests. CrediPulse and Deal Desk ship the same way: code someone else can run, check and maintain.',
 			proof: '/projects/can-i-borrow',
 			linkText: 'Read the Can I borrow.ai case study'
 		},
@@ -25,7 +25,7 @@
 		},
 		{
 			title: 'I take fairness and regulation seriously.',
-			body: 'In both credit projects, attributes that are prohibited bases under ECOA / Regulation B are kept out of the model, and in Can I borrow.ai a unit test enforces it, and every training run screens for disparate impact and records the result in the model card.',
+			body: 'In both credit projects, attributes the law forbids lenders to use are kept out of the model: ECOA / Regulation B for CrediPulse, and Nigeria’s CBN consumer-protection and fair-treatment rules for Can I borrow.ai, where a unit test enforces it and every training run screens for disparate impact and records the result in the model card.',
 			proof: '/#credipulse',
 			linkText: 'See the CrediPulse project'
 		}

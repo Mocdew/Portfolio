@@ -6,33 +6,34 @@
 	import SectionHeading from '$lib/components/SectionHeading.svelte';
 	import { lendTrialUrl } from '$lib/data/projects';
 
-	// The validation results come from the Can-I-Borrow README (held-out test cohort of
-	// 51,070 loans; 163,421 fit / 40,856 calibration / 51,070 test, stratified, seed 42).
+	// The validation results come from the Can-I-Borrow README and MODEL_CARD.md (synthetic
+	// Nigerian loan book of 120,000 rows; 76,800 fit / 19,200 calibration / 24,000 test,
+	// stratified, seed 42).
 	const metrics = [
 		{
 			model: 'Logistic regression',
-			ap: '0.332',
-			auc: '0.759',
-			ks: '0.386',
-			ece: '0.0049',
-			recall: '80.8%',
-			precision: '19.0%'
+			ap: '0.618',
+			auc: '0.891',
+			ks: '0.629',
+			ece: '0.0050',
+			recall: '91.8%',
+			precision: '27.9%'
 		},
 		{
 			model: 'LightGBM',
-			ap: '0.329',
-			auc: '0.757',
-			ks: '0.382',
-			ece: '0.0043',
-			recall: '80.0%',
-			precision: '19.2%'
+			ap: '0.615',
+			auc: '0.890',
+			ks: '0.621',
+			ece: '0.0048',
+			recall: '88.8%',
+			precision: '30.9%'
 		}
 	];
 </script>
 
 <CaseStudy
 	slug="can-i-borrow"
-	summary="A loan default risk engine trained on 255,000 consumer loans. It gives an underwriter an honest probability that a borrower will default, a recommendation priced in money, and the top reasons behind every decision, with the attributes the law forbids kept out of the model."
+	summary="A loan default risk engine for Nigerian consumer loans, trained on a synthetic loan book of 120,000 applications with amounts in naira. It gives an underwriter an honest probability that a borrower will default, a recommendation priced in money, and the top reasons behind every decision, with the attributes the law forbids kept out of the model."
 >
 	<section id="try-it" aria-labelledby="try-it-heading">
 		<SectionHeading id="try-it" title="Try a sample applicant" />
@@ -101,33 +102,40 @@
 		</p>
 		<h3>Fair lending built in</h3>
 		<p>
-			Marital status and dependants are prohibited bases for credit decisions under ECOA and
-			Regulation B. They are kept out of the model, enforced at three points in the pipeline and by
-			a unit test, but retained separately, because measuring unfair outcomes needs them. Every
-			training run screens approval rates across groups with the four-fifths rule and records any
-			flags in the model card.
+			Marital status and dependants are kept out of the model under Nigeria's fair-treatment rules:
+			the CBN Consumer Protection Framework, the Federal Competition and Consumer Protection Act
+			2018 and section 42 of the Constitution. The exclusion is enforced at three points in the
+			pipeline and by a unit test, but the attributes are retained separately, because measuring
+			unfair outcomes needs them. Every training run screens approval rates across groups with the
+			four-fifths rule and records any flags in the model card.
 		</p>
 	</section>
 
 	<section id="results" aria-labelledby="results-heading">
 		<SectionHeading id="results" index={3} title="Results" />
 		<p>
-			Measured on <strong>51,070 loans the models never saw</strong>. About 11.6% of borrowers in
-			this data default, so a model that simply says "nobody defaults" is 88.4% accurate and
-			useless. That is why accuracy is not reported.
+			Measured on <strong>24,000 loans the models never saw</strong>. About 13% of borrowers in this
+			data default, so a model that simply says "nobody defaults" is 87% accurate and useless. That
+			is why accuracy is not reported.
+		</p>
+		<p>
+			<strong>These numbers come from synthetic data.</strong> The loan book reflects Nigerian incomes,
+			interest rates and loan purposes, but who defaults is decided by a known formula, which the models
+			can learn far more easily than real repayment behaviour. Expect noticeably lower scores once the
+			models are retrained on a real lender's loans.
 		</p>
 		<BarChart
 			caption="Is the predicted default rate honest?"
 			format={(v) => `${v.toFixed(2)}%`}
-			max={14}
+			max={16}
 			rows={[
-				{ label: 'Predicted by the model', value: 11.7, highlight: true },
-				{ label: 'Actually defaulted', value: 11.61 }
+				{ label: 'Predicted by the model', value: 13.22, highlight: true },
+				{ label: 'Actually defaulted', value: 13.02 }
 			]}
 		/>
 		<p>
-			At the cost-tuned threshold the model <strong>catches about 80% of defaults</strong>. Around 1
-			in 5 of the applicants it flags would actually default, a deliberate trade, because missing a
+			At the cost-tuned threshold the models <strong>catch 89–92% of defaults</strong>. Around 3 in
+			10 of the applicants they flag would actually default, a deliberate trade, because missing a
 			default costs ten times more than a second look at a good applicant.
 		</p>
 		<div class="my-6 overflow-x-auto rounded-md border border-hairline">
@@ -187,7 +195,7 @@
 				using the Population Stability Index.
 			</li>
 			<li>
-				<strong>93 tests</strong> that train a small model on synthetic data, so they check the pipeline
+				<strong>106 tests</strong> that train a small model on synthetic data, so they check the pipeline
 				rather than a frozen set of predictions.
 			</li>
 			<li>
@@ -201,6 +209,10 @@
 		<SectionHeading id="limits" index={5} title="Limitations" />
 		<ul>
 			<li>
+				<strong>The training data is synthetic.</strong> The model can only learn the formula that generated
+				the defaults. It needs retraining on real repayment data before any real lending decision.
+			</li>
+			<li>
 				<strong>No out-of-time test.</strong> The data has no dates, so performance on future loans is
 				likely overstated by an amount the data cannot measure. The pipeline warns about this on every
 				run.
@@ -210,8 +222,10 @@
 				losses and margins.
 			</li>
 			<li>
-				<strong>Age is the strongest feature,</strong> and the fairness screen flags several age bands.
-				That needs review before any real use.
+				<strong>The fairness screen flags groups for review:</strong> applicants under 25, lower education
+				levels, traders and artisans, and unemployed applicants. In this data those gaps come from income,
+				tenure and credit-score differences built into the generator. With real data they would need investigating,
+				not assuming.
 			</li>
 			<li>
 				<strong>It supports an underwriter; it does not replace one.</strong> It must never be the only

@@ -179,10 +179,10 @@ test('the sample applicant what-if can cross the review threshold with the keybo
 	const amount = walkthrough.getByRole('slider', { name: 'Loan amount' });
 	await expect(amount).toBeEnabled();
 	await amount.press('ArrowRight');
-	await expect(amount).toHaveAttribute('aria-valuetext', '$30,000');
+	await expect(amount).toHaveAttribute('aria-valuetext', '₦1,000,000');
 	await expect(result).toContainText('Flag for review');
 	await walkthrough.locator('label').filter({ hasText: 'Steady income' }).click();
-	await expect(amount).toHaveAttribute('aria-valuetext', '$20,000');
+	await expect(amount).toHaveAttribute('aria-valuetext', '₦600,000');
 	await expect(result).toContainText('Below review threshold');
 });
 

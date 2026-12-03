@@ -1,9 +1,14 @@
-export const loanAmounts = [10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000] as const;
+// Naira. The model is trained on a synthetic Nigerian loan book, so the walkthrough uses
+// Nigerian amounts: monthly income and loan requests in ₦.
+export const loanAmounts = [
+	200000, 400000, 600000, 800000, 1000000, 1200000, 1400000, 1600000, 1800000
+] as const;
 type LoanAmount = (typeof loanAmounts)[number];
 
 type Applicant = {
 	id: string;
 	label: string;
+	/** Monthly, in naira. */
 	income: number;
 	creditScore: number;
 	debtToIncome: number;
@@ -19,10 +24,10 @@ export const applicants = [
 	{
 		id: 'steady-income',
 		label: 'Steady income',
-		income: 92000,
+		income: 450000,
 		creditScore: 748,
 		debtToIncome: 16,
-		originalAmount: 20000,
+		originalAmount: 600000,
 		risk: [2.9, 3.2, 3.6, 4, 4.4, 4.9, 5.4, 6, 6.7],
 		factors: [
 			'A stronger credit score lowers risk.',
@@ -32,11 +37,11 @@ export const applicants = [
 	{
 		id: 'near-threshold',
 		label: 'Near the threshold',
-		income: 62000,
+		income: 300000,
 		creditScore: 677,
 		debtToIncome: 29,
-		originalAmount: 25000,
-		risk: [5.9, 6.5, 7.3, 8.2, 9.4, 10.8, 12.4, 14.3, 16.4],
+		originalAmount: 800000,
+		risk: [5.2, 5.8, 6.4, 7.1, 8.0, 9.2, 10.6, 12.2, 14.0],
 		factors: [
 			'Existing debt already takes up 29% of income.',
 			'A midrange credit score offers less offset.'
@@ -45,14 +50,14 @@ export const applicants = [
 	{
 		id: 'higher-debt',
 		label: 'Higher debt burden',
-		income: 54000,
+		income: 220000,
 		creditScore: 623,
 		debtToIncome: 42,
-		originalAmount: 35000,
+		originalAmount: 1200000,
 		risk: [12.1, 13.5, 15.1, 16.9, 18.9, 21.1, 23.5, 26.1, 28.9],
 		factors: ['Existing debt takes up 42% of income.', 'A lower credit score adds to the risk.']
 	}
 ] as const satisfies readonly Applicant[];
 
-/** LightGBM threshold reported in the project's held-out validation results. */
-export const reviewThreshold = 8.5;
+/** LightGBM threshold reported in the project's held-out validation results (0.075). */
+export const reviewThreshold = 7.5;
