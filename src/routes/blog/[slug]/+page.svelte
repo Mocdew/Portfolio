@@ -2,7 +2,6 @@
 	import { resolve } from '$app/paths';
 	import Icon from '$lib/components/Icon.svelte';
 	import Seo from '$lib/components/Seo.svelte';
-	import Subscribe from '$lib/components/Subscribe.svelte';
 	import { formatDate } from '$lib/blog';
 	import { site } from '$lib/data/site';
 	import { copy } from '$lib/ui.svelte';
@@ -66,7 +65,6 @@
 	{/key}
 
 	<footer class="mt-16 border-t border-hairline pt-8">
-		<Subscribe class="mb-8" />
 		{#if data.newer || data.older}
 			<nav aria-label="More posts" class="grid gap-4 sm:grid-cols-2">
 				{#each [['Newer', data.newer], ['Older', data.older]] as const as [label, other] (label)}

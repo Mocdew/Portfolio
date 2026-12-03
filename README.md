@@ -24,22 +24,6 @@ add a language to the list in `vite.config.ts` before using it.
 
 The résumé in `static/` is public. Keep its contact details in sync with the web CV when replacing it.
 
-## Email subscribers
-
-Readers can sign up on the blog page and under each post. Buttondown (free up to 100
-subscribers) stores the list, sends the confirmation email and handles unsubscribes.
-
-1. Create a newsletter at [buttondown.com](https://buttondown.com) and put its username in
-   `newsletter` in `src/lib/data/site.ts`. The form stays hidden while that is `null`.
-2. Create an API key with sending access at buttondown.com/keys and add it to the GitHub repository as
-   the secret `BUTTONDOWN_API_KEY` (Settings → Secrets and variables → Actions).
-
-After that, any push to `main` that adds a post, or removes `draft: true` from one, runs
-`.github/workflows/notify-subscribers.yml`. It waits until the post is live on Vercel, then emails
-subscribers the title, description, preview image and a link. To send one by hand, open
-Actions → Notify subscribers → Run workflow and enter the post's slug. To preview the email
-locally, run `node scripts/notify-subscribers.ts --dry-run src/content/blog/<slug>.md`.
-
 ## LendTrial
 
 The case study at `/projects/lendtrial` explains the policy replay and simulated rollout.
