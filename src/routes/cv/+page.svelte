@@ -1,7 +1,6 @@
 <script lang="ts">
 	import Icon from '$lib/components/Icon.svelte';
 	import Seo from '$lib/components/Seo.svelte';
-	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 	import { caseStudyHref, projects } from '$lib/data/projects';
 	import { education, experience, site } from '$lib/data/site';
 
@@ -57,18 +56,6 @@
 />
 
 <div class="cv-page">
-	<nav aria-label="CV" class="cv-masthead">
-		<a href="/" class="cv-back"><span aria-hidden="true">←</span> Portfolio</a>
-		<div class="cv-actions">
-			<ThemeToggle />
-			{#if site.resume}
-				<a href={site.resume} download class="cv-download"
-					>Download PDF <Icon name="arrow-down" size={15} /></a
-				>
-			{/if}
-		</div>
-	</nav>
-
 	<div class="cv-grid">
 		<header class="cv-identity cv-pad">
 			<div class="cv-mark" aria-hidden="true">
@@ -80,9 +67,16 @@
 			<h1>{site.name}</h1>
 			<p class="cv-role">{site.role}</p>
 			<p class="cv-intro">{site.focus} · {site.location}</p>
-			<a href="/#projects" class="cv-link"
-				>Portfolio and case studies <span aria-hidden="true">↗</span></a
-			>
+			<div class="cv-actions">
+				{#if site.resume}
+					<a href={site.resume} download class="cv-download"
+						>Download PDF <Icon name="arrow-down" size={15} /></a
+					>
+				{/if}
+				<a href="/#projects" class="cv-link"
+					>Portfolio and case studies <span aria-hidden="true">↗</span></a
+				>
+			</div>
 		</header>
 
 		<div class="cv-body">
@@ -195,7 +189,6 @@
 		font-family: var(--font-sans);
 	}
 
-	.cv-masthead,
 	.cv-actions,
 	.cv-download,
 	.cv-contact a {
@@ -203,43 +196,31 @@
 		align-items: center;
 	}
 
-	.cv-masthead {
-		justify-content: space-between;
-		gap: 0.75rem;
-		padding: 0.85rem clamp(1rem, 3vw, 2.25rem);
-		border-bottom: 1px solid var(--cv-rule);
-		background: var(--color-panel);
-	}
-
+	/* The site header carries navigation and the theme switch, so the PDF button sits with the name. */
 	.cv-actions {
 		flex-wrap: wrap;
-		justify-content: flex-end;
-		gap: 0.65rem;
+		gap: 0.75rem 1.25rem;
+		margin-top: 1.25rem;
 	}
-	.cv-back,
+	.cv-actions .cv-link {
+		margin-top: 0;
+	}
 	.cv-download,
 	.cv-kicker,
 	.cv-entry-meta {
 		font-family: var(--font-mono);
-		font-size: 0.72rem;
+		font-size: 0.75rem;
 	}
 
-	.cv-back,
 	.cv-download,
 	.cv-kicker {
 		font-weight: 600;
 		letter-spacing: 0.075em;
 		text-transform: uppercase;
 	}
-	.cv-back {
-		white-space: nowrap;
-	}
-	.cv-back:hover {
-		text-decoration: underline;
-	}
 	.cv-download {
 		gap: 0.4rem;
-		min-height: 2.25rem;
+		min-height: 2.5rem;
 		padding: 0.35rem 0.7rem;
 		border: 1px solid var(--color-fg);
 		background: var(--color-fg);

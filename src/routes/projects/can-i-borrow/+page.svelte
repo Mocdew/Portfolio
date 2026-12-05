@@ -132,32 +132,32 @@
 		</p>
 		<div class="my-6 overflow-x-auto rounded-md border border-hairline">
 			<table class="w-full text-left text-sm tabular-nums">
-				<caption class="bg-panel px-4 py-2 text-left font-sans text-sm text-fg">
+				<caption class="bg-panel px-3 py-2 text-left font-sans text-sm text-fg">
 					Held-out test results for both models
 				</caption>
-				<thead class="bg-panel text-[11px] tracking-wider text-dim uppercase">
+				<thead class="bg-panel text-xs tracking-wider text-dim uppercase">
 					<tr>
-						<th scope="col" class="px-4 py-2 font-normal">Model</th>
-						<th scope="col" class="px-4 py-2 font-normal">ROC-AUC</th>
-						<th scope="col" class="px-4 py-2 font-normal">Avg. precision</th>
-						<th scope="col" class="px-4 py-2 font-normal">KS</th>
-						<th scope="col" class="px-4 py-2 font-normal">Calib. error</th>
-						<th scope="col" class="px-4 py-2 font-normal">Defaults caught</th>
-						<th scope="col" class="px-4 py-2 font-normal">Precision</th>
+						<th scope="col" class="px-3 py-2 font-normal">Model</th>
+						<th scope="col" class="px-3 py-2 font-normal">ROC-AUC</th>
+						<th scope="col" class="px-3 py-2 font-normal">Avg. precision</th>
+						<th scope="col" class="px-3 py-2 font-normal">KS</th>
+						<th scope="col" class="px-3 py-2 font-normal">Calib. error</th>
+						<th scope="col" class="px-3 py-2 font-normal">Defaults caught</th>
+						<th scope="col" class="px-3 py-2 font-normal">Precision</th>
 					</tr>
 				</thead>
 				<tbody>
 					{#each metrics as m (m.model)}
 						<tr class="border-t border-hairline text-muted">
-							<th scope="row" class="px-4 py-3 text-left font-normal whitespace-nowrap text-fg"
+							<th scope="row" class="px-3 py-3 text-left font-normal whitespace-nowrap text-fg"
 								>{m.model}</th
 							>
-							<td class="px-4 py-3">{m.auc}</td>
-							<td class="px-4 py-3">{m.ap}</td>
-							<td class="px-4 py-3">{m.ks}</td>
-							<td class="px-4 py-3">{m.ece}</td>
-							<td class="px-4 py-3">{m.recall}</td>
-							<td class="px-4 py-3">{m.precision}</td>
+							<td class="px-3 py-3">{m.auc}</td>
+							<td class="px-3 py-3">{m.ap}</td>
+							<td class="px-3 py-3">{m.ks}</td>
+							<td class="px-3 py-3">{m.ece}</td>
+							<td class="px-3 py-3">{m.recall}</td>
+							<td class="px-3 py-3">{m.precision}</td>
 						</tr>
 					{/each}
 				</tbody>

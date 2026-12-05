@@ -45,9 +45,9 @@
 			cancels, give up too early and the money is lost.
 		</p>
 		<p>
-			The industry default is a fixed ladder: retry after <strong>1 day, then 3, then 7</strong>, applied
-			to everyone, whatever the reason the payment failed. "The bank's system was down" and "the account
-			is empty until payday" get exactly the same treatment.
+			The industry default is a fixed ladder: retry after <strong>1 day, then 3, then 7</strong>,
+			applied to everyone, whatever the reason the payment failed. "The bank's system was down" and
+			"the account is empty until payday" get exactly the same treatment.
 		</p>
 	</section>
 
@@ -154,12 +154,12 @@
 		<SectionHeading id="rollout" index={4} title="Shipping it safely" />
 		<p>
 			On historical data alone, the gate says <strong>HOLD</strong>, and that is the correct answer.
-			The old ladder almost never tried the timings the planner prefers, so old logs cannot prove it is
-			better. In a 45-day simulated rollout the gate held while evidence built up, then switched:
+			The old ladder almost never tried the timings the planner prefers, so old logs cannot prove it
+			is better. In a 45-day simulated rollout the gate held while evidence built up, then switched:
 		</p>
 		<div class="my-6 overflow-x-auto rounded-md border border-hairline">
 			<table class="w-full text-left text-sm">
-				<thead class="bg-panel text-[11px] tracking-wider text-dim uppercase">
+				<thead class="bg-panel text-xs tracking-wider text-dim uppercase">
 					<tr>
 						<th scope="col" class="px-4 py-2 font-normal">When</th>
 						<th scope="col" class="px-4 py-2 font-normal">Gate</th>

@@ -25,7 +25,7 @@
 			aria-label={option.label}
 			title={option.label}
 			onclick={() => setTheme(option.value)}
-			class="flex h-7 w-8 items-center justify-center rounded-md transition-colors {theme.choice ===
+			class="flex h-8 w-8 items-center justify-center rounded-md transition-colors {theme.choice ===
 			option.value
 				? 'bg-hairline text-fg'
 				: 'text-dim hover:text-fg'}"

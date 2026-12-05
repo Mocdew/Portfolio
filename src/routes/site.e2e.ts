@@ -66,44 +66,73 @@ test('unknown routes show the 404 page', async ({ page }) => {
 	await expect(page.getByText('no such file or directory')).toBeVisible();
 });
 
-test('category filter narrows the project list and All restores it', async ({ page }) => {
+test('the experience entry jumps to its project card, clear of the sticky header', async ({
+	page
+}) => {
 	await page.goto('/');
-	const forecasting = projects.filter((p) => p.category === 'Forecasting').length;
-	await page.getByRole('button', { name: /^Forecasting/ }).click();
-	await expect(page.locator('#projects article')).toHaveCount(forecasting);
-	await page.getByRole('button', { name: /^All/ }).click();
-	await expect(page.locator('#projects article')).toHaveCount(projects.length);
-});
-
-test('a link to a project the filter hides clears the filter', async ({ page }) => {
-	await page.goto('/');
-	await page.getByRole('button', { name: /^Forecasting/ }).click();
-	await expect(page.locator('#recoup')).toHaveCount(0);
 	await page
 		.locator('#experience')
 		.getByRole('link', { name: /See the project/ })
 		.click();
-	await expect(page.locator('#recoup')).toBeInViewport();
-	await expect(page.getByRole('button', { name: /^All/ })).toHaveAttribute('aria-pressed', 'true');
-	await expect(page.locator('#projects article')).toHaveCount(projects.length);
-	// Again with #recoup already in the URL, where SvelteKit does the scrolling instead.
-	await page.getByRole('button', { name: /^Forecasting/ }).click();
-	await page
-		.locator('#experience')
-		.getByRole('link', { name: /See the project/ })
-		.click();
-	await expect(page.locator('#recoup')).toBeInViewport();
+	await expect(page).toHaveURL(/\/#recoup$/);
+	const card = page.locator('#recoup');
+	// Wait for the smooth scroll to stop moving the card...
+	let previous: number | undefined;
+	await expect
+		.poll(async () => {
+			const { y } = (await card.boundingBox())!;
+			const still = y === previous;
+			previous = y;
+			return still;
+		})
+		.toBe(true);
+	// ...then its top edge sits just below the header, not under it.
+	const header = (await page.getByRole('banner').boundingBox())!;
+	const { y } = (await card.boundingBox())!;
+	expect(y).toBeGreaterThanOrEqual(header.y + header.height);
+	expect(y).toBeLessThan(120);
 });
 
-test('the command palette can jump to a project the filter hides', async ({ page }) => {
+test('the command palette jumps to a project card', async ({ page }) => {
 	await page.goto('/');
-	await page.getByRole('button', { name: /^Payments/ }).click();
-	await expect(page.locator('#credipulse')).toHaveCount(0);
-	await page.keyboard.press('ControlOrMeta+k');
-	await page.getByRole('combobox', { name: /search/i }).fill('CrediPulse');
+	const search = page.getByRole('combobox', { name: /search/i });
+	// The shortcut listener attaches on hydration, so retry until the palette is open.
+	await expect(async () => {
+		if (!(await page.locator('dialog[open]').count())) await page.keyboard.press('ControlOrMeta+k');
+		await expect(search).toBeFocused({ timeout: 1000 });
+	}).toPass();
+	await search.fill('CrediPulse');
 	await page.keyboard.press('Enter');
 	await expect(page).toHaveURL(/\/#credipulse$/);
 	await expect(page.locator('#credipulse')).toBeInViewport();
+});
+
+test('the site header stays on screen and marks the current section', async ({ page }) => {
+	await page.goto('/blog/store-ratio-beat-boosting');
+	const header = page.getByRole('banner');
+	const nav = header.getByRole('navigation', { name: 'Site' });
+	await expect(nav.getByRole('link', { name: 'Blog' })).toHaveAttribute('aria-current', 'true');
+	await page.mouse.wheel(0, 2000);
+	await expect(header).toBeInViewport();
+	await nav.getByRole('link', { name: 'CV' }).click();
+	await expect(page).toHaveURL(/\/cv$/);
+	await expect(nav.getByRole('link', { name: 'CV' })).toHaveAttribute('aria-current', 'page');
+	await header.getByRole('link', { name: 'Olumide Erinfolami' }).click();
+	await expect(page).toHaveURL(/\/$/);
+});
+
+test('on a phone the header menu button opens the quick menu', async ({ page }) => {
+	await page.setViewportSize({ width: 375, height: 812 });
+	await page.goto('/projects/recoup');
+	const header = page.getByRole('banner');
+	await expect(header.getByRole('navigation', { name: 'Site' })).toBeHidden();
+	const search = page.getByRole('combobox', { name: /search/i });
+	// The button works once the page has hydrated, so retry until the palette is open.
+	await expect(async () => {
+		if (!(await page.locator('dialog[open]').count()))
+			await header.getByRole('button', { name: 'Open the quick menu' }).click();
+		await expect(search).toBeFocused({ timeout: 1000 });
+	}).toPass();
 });
 
 test('social preview image is declared and served', async ({ page, request }) => {
@@ -162,6 +191,12 @@ test('the Start here section and DSN project card link to their write-ups', asyn
 	await startHere.getByRole('link', { name: /Recoup/ }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Recoup' })).toBeVisible();
 	await page.goto('/');
+	// A case study card's title opens the case study as well.
+	for (const p of projects.filter((p) => p.caseStudy)) {
+		await expect(
+			page.locator(`#${p.slug}`).getByRole('heading', { level: 3 }).getByRole('link')
+		).toHaveAttribute('href', caseStudyHref(p));
+	}
 	await page
 		.locator('#dsn-hackathon')
 		.getByRole('link', { name: /case study/i })

@@ -54,7 +54,7 @@
 	<p class="mt-4 max-w-prose font-sans text-lg leading-relaxed text-muted">{post.description}</p>
 	<ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Tags">
 		{#each post.tags as tag (tag)}
-			<li class="rounded border border-hairline px-2 py-0.5 text-[11px] text-muted">{tag}</li>
+			<li class="rounded border border-hairline px-2 py-0.5 text-xs text-muted">{tag}</li>
 		{/each}
 	</ul>
 
@@ -74,7 +74,7 @@
 							class="group rounded-md border border-hairline p-4 transition-colors hover:border-accent
 								{label === 'Older' ? 'sm:col-start-2 sm:text-right' : ''}"
 						>
-							<span class="block text-[11px] tracking-[0.2em] text-dim uppercase">
+							<span class="block text-xs tracking-[0.2em] text-dim uppercase">
 								{label === 'Newer' ? '← Newer' : 'Older →'}
 							</span>
 							<span class="mt-1 block font-semibold text-fg group-hover:text-accent">
