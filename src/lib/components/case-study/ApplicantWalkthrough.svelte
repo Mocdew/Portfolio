@@ -90,7 +90,7 @@
 					oninput={(event) => (amountIndex = event.currentTarget.valueAsNumber)}
 					class="block h-9 w-full cursor-pointer accent-accent"
 				/>
-				<div class="flex justify-between text-[11px] text-dim tabular-nums" aria-hidden="true">
+				<div class="flex justify-between text-xs text-dim tabular-nums" aria-hidden="true">
 					<span>{dollars.format(loanAmounts[0])}</span>
 					<span>{dollars.format(loanAmounts[loanAmounts.length - 1])}</span>
 				</div>
@@ -130,7 +130,7 @@
 					style:left="{(reviewThreshold / scaleMax) * 100}%"
 				></div>
 			</div>
-			<div class="mt-2 flex justify-between text-[11px] text-dim tabular-nums" aria-hidden="true">
+			<div class="mt-2 flex justify-between text-xs text-dim tabular-nums" aria-hidden="true">
 				<span>0%</span>
 				<span>{scaleMax}%</span>
 			</div>

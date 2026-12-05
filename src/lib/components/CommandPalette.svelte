@@ -170,16 +170,13 @@
 			spellcheck="false"
 			class="w-full bg-transparent py-3.5 text-sm outline-none placeholder:text-dim"
 		/>
-		<kbd class="rounded border border-hairline px-1.5 py-0.5 text-[10px] text-dim">esc</kbd>
+		<kbd class="rounded border border-hairline px-1.5 py-0.5 text-xs text-dim">esc</kbd>
 	</div>
 
 	<ul id="cmd-list" role="listbox" aria-label="Results" class="max-h-[50vh] overflow-y-auto p-2">
 		{#each results as command, i (command.id)}
 			{#if i === 0 || results[i - 1].group !== command.group}
-				<li
-					role="presentation"
-					class="px-2 pt-3 pb-1 text-[10px] tracking-[0.2em] text-dim uppercase"
-				>
+				<li role="presentation" class="px-2 pt-3 pb-1 text-xs tracking-[0.2em] text-dim uppercase">
 					{command.group}
 				</li>
 			{/if}
@@ -206,7 +203,7 @@
 		<p class="px-4 pb-6 text-center text-sm text-dim">No matches for “{query}”.</p>
 	{/if}
 
-	<p class="flex gap-4 border-t border-hairline px-4 py-2 text-[10px] text-dim">
+	<p class="flex gap-4 border-t border-hairline px-4 py-2 text-xs text-dim">
 		<span><kbd>↑</kbd><kbd>↓</kbd> move</span>
 		<span><kbd>↵</kbd> open</span>
 		<span class="ml-auto"><kbd>⌘K</kbd> or <kbd>/</kbd> anywhere</span>

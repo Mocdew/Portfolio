@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { flushSync } from 'svelte';
-	import { beforeNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import AsciiName from '$lib/components/AsciiName.svelte';
 	import DotNav from '$lib/components/DotNav.svelte';
@@ -10,9 +8,9 @@
 	import SectionHeading from '$lib/components/SectionHeading.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import { caseStudyHref, categories, projects, type Category } from '$lib/data/projects';
+	import { caseStudyHref, projects } from '$lib/data/projects';
 	import { education, experience, site, skills } from '$lib/data/site';
-	import { copy, palette } from '$lib/ui.svelte';
+	import { copy } from '$lib/ui.svelte';
 
 	let { data } = $props();
 
@@ -40,47 +38,30 @@
 		}
 	];
 
-	// The hero lines type themselves out once (CSS only; see .type in layout.css). Each line
-	// starts when the previous one finishes.
+	// The pitch is readable from the first frame; only the closing line types itself out (CSS only;
+	// see .type in layout.css).
 	const tagline = [
 		'I build machine learning for fintech and ship it as software.',
-		'APIs, tests and model cards, not just notebooks.',
-		"Don't take my word for it. Look below."
+		'APIs, tests and model cards, not just notebooks.'
 	];
+	const closer = "Don't take my word for it. Look below.";
 	const msPerChar = 22;
-	const typed = tagline.map((text, i) => ({
-		text,
-		delay: 300 + tagline.slice(0, i).reduce((t, line) => t + line.length * msPerChar + 150, 0)
-	}));
 
-	// Only offer filters that match at least one project.
-	const filters = categories.filter((c) => projects.some((p) => p.category === c));
-	let filter = $state<Category | null>(null);
-	const shown = $derived(filter ? projects.filter((p) => p.category === filter) : projects);
-	const featured = $derived(shown.filter((p) => p.featured));
-	const rest = $derived(shown.filter((p) => !p.featured));
+	// Each icon link gets a 44px square to tap, however small the glyph.
+	const elsewhere = [
+		{ href: site.socials.github, label: 'GitHub', icon: 'github' },
+		{ href: site.socials.linkedin, label: 'LinkedIn', icon: 'linkedin' },
+		{ href: `mailto:${site.email}`, label: 'Email', icon: 'mail' }
+	] as const;
 
-	// Links and the command palette jump to a project by its card's id. If the filter is hiding
-	// that card the jump would land nowhere, so show every project before it scrolls.
-	function reveal(hash: string) {
-		const slug = hash.slice(1);
-		const project = projects.find((p) => p.slug === slug || p.legacySlug === slug);
-		if (project && !shown.includes(project)) {
-			filter = null;
-			flushSync();
-		}
-	}
-
-	// The command palette jumps with goto(), which scrolls to the card once this has run.
-	beforeNavigate(({ to }) => {
-		if (to) reveal(to.url.hash);
-	});
+	const featured = projects.filter((p) => p.featured);
+	const rest = projects.filter((p) => !p.featured);
 </script>
 
 <Seo />
 <DotNav {sections} />
 
-<section id="hero" class="flex flex-col items-center pt-20 pb-16 text-center sm:pt-28">
+<section id="hero" class="flex flex-col items-center pt-12 pb-12 text-center sm:pt-16">
 	<h1 class="sr-only">{site.name}, {site.role}</h1>
 	<div class="mb-6"><StatusBadge /></div>
 	<AsciiName text={site.asciiName} />
@@ -90,62 +71,47 @@
 	</p>
 
 	<div class="mt-6 space-y-1 text-sm leading-relaxed text-fg sm:text-[0.95rem]">
-		{#each typed as { text, delay }, i (text)}
-			<p class={i === typed.length - 1 ? 'cursor text-muted' : ''}>
-				<span
-					class="type"
-					style:--n={text.length}
-					style:--ms="{text.length * msPerChar}ms"
-					style:--delay="{delay}ms">{text}</span
-				>
-			</p>
+		{#each tagline as line (line)}
+			<p>{line}</p>
 		{/each}
+		<p class="cursor text-muted">
+			<span
+				class="type"
+				style:--n={closer.length}
+				style:--ms="{closer.length * msPerChar}ms"
+				style:--delay="400ms">{closer}</span
+			>
+		</p>
 	</div>
 
-	<nav
-		aria-label="Primary"
-		class="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-3 text-sm"
-	>
+	<!-- Projects, the blog and the CV are also in the site header; these are the next two steps. -->
+	<div class="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm">
 		<a
 			href="/why-hire-me"
-			class="inline-flex items-center gap-1.5 rounded border border-fg px-4 py-2 font-semibold text-fg transition-colors hover:bg-fg hover:text-bg"
+			class="inline-flex min-h-11 items-center gap-1.5 rounded border border-fg px-4 font-semibold text-fg transition-colors hover:bg-fg hover:text-bg"
 		>
 			Why hire me <span aria-hidden="true">→</span>
 		</a>
-		<a href="#projects" class="font-semibold underline-offset-4 hover:underline">Projects</a>
-		<span class="text-dim" aria-hidden="true">·</span>
-		<a href="/cv" class="font-semibold underline-offset-4 hover:underline">CV</a>
-		<span class="text-dim" aria-hidden="true">·</span>
-		<a href="/blog" class="font-semibold underline-offset-4 hover:underline">Blog</a>
-		<!-- A keyboard shortcut means nothing on a phone, and here it wrapped onto a line of its
-		     own. Phones reach the same menu from the footer's "Quick menu" button. -->
-		<span class="hidden text-dim sm:inline" aria-hidden="true">·</span>
-		<button
-			type="button"
-			onclick={() => (palette.open = true)}
-			class="hidden items-center gap-1 text-muted hover:text-fg sm:inline-flex"
+		<a
+			href="/cv"
+			class="inline-flex min-h-11 items-center rounded border border-hairline px-4 text-muted transition-colors hover:border-muted hover:text-fg"
 		>
-			<kbd class="rounded border border-hairline px-1.5 text-xs">⌘K</kbd>
-			<span class="sr-only">Open the quick menu</span>
-		</button>
-	</nav>
+			View CV
+		</a>
+	</div>
 
-	<ul class="mt-6 flex gap-5 text-muted" aria-label="Elsewhere">
-		<li>
-			<a href={site.socials.github} class="hover:text-fg" aria-label="GitHub">
-				<Icon name="github" size={18} />
-			</a>
-		</li>
-		<li>
-			<a href={site.socials.linkedin} class="hover:text-fg" aria-label="LinkedIn">
-				<Icon name="linkedin" size={18} />
-			</a>
-		</li>
-		<li>
-			<a href="mailto:{site.email}" class="hover:text-fg" aria-label="Email">
-				<Icon name="mail" size={18} />
-			</a>
-		</li>
+	<ul class="mt-4 flex gap-1 text-muted" aria-label="Elsewhere">
+		{#each elsewhere as { href, label, icon } (label)}
+			<li>
+				<a
+					{href}
+					class="flex h-11 w-11 items-center justify-center rounded-full hover:text-fg"
+					aria-label={label}
+				>
+					<Icon name={icon} size={18} />
+				</a>
+			</li>
+		{/each}
 	</ul>
 </section>
 
@@ -160,8 +126,7 @@
 					href={resolve(caseStudyHref(project))}
 					class="group block h-full rounded-md border border-hairline bg-panel p-4 transition-colors hover:border-accent"
 				>
-					<span class="block text-[11px] tracking-wider text-dim uppercase">{project.category}</span
-					>
+					<span class="block text-xs tracking-wider text-dim uppercase">{project.category}</span>
 					<span
 						class="mt-1 flex items-baseline justify-between gap-2 font-semibold text-fg group-hover:text-accent"
 					>
@@ -179,39 +144,13 @@
 <section id="projects" aria-labelledby="projects-heading" class="py-12">
 	<SectionHeading id="projects" index={1} title="Projects" meta={String(projects.length)} />
 
-	<div class="rounded-md border border-dashed border-hairline p-5 text-sm leading-relaxed">
-		<p class="mb-3 text-[11px] tracking-[0.2em] text-dim uppercase">Honest bit</p>
-		<p class="font-sans text-fg">
-			Everything below is real work with code you can read. Most of it ships with an API, tests, and
-			a written list of its own limitations, a model that hides its weaknesses isn't one I'd trust
-			with a loan decision.
-		</p>
-		<p class="mt-3 font-sans text-muted italic">
-			The numbers are measured on data the model never trained on, or in simulation where it says
-			so. Click through and check them.
-		</p>
-	</div>
-
-	<div class="mt-8 flex flex-wrap gap-2 text-xs" role="group" aria-label="Filter projects">
-		{#each [null, ...filters] as option (option)}
-			<button
-				type="button"
-				aria-pressed={filter === option}
-				onclick={() => (filter = option)}
-				class="rounded-full border px-3 py-1 transition-colors {filter === option
-					? 'border-fg bg-fg text-bg'
-					: 'border-hairline text-muted hover:border-muted hover:text-fg'}"
-			>
-				{option ?? 'All'}
-				<span class="ml-1 tabular-nums opacity-60"
-					>{option ? projects.filter((p) => p.category === option).length : projects.length}</span
-				>
-			</button>
-		{/each}
-	</div>
+	<p class="max-w-prose font-sans text-sm leading-relaxed text-muted">
+		Everything below is real work with code you can read. The numbers are measured on data the model
+		never trained on, or in simulation where it says so.
+	</p>
 
 	{#if featured.length}
-		<h3 class="mt-8 mb-4 text-[11px] tracking-[0.2em] text-dim uppercase">Featured</h3>
+		<h3 class="mt-8 mb-4 text-xs tracking-[0.2em] text-dim uppercase">Featured</h3>
 		<ol class="space-y-5">
 			{#each featured as project (project.slug)}
 				<li><ProjectCard {project} index={projects.indexOf(project)} featured /></li>
@@ -220,7 +159,7 @@
 	{/if}
 
 	{#if rest.length}
-		<h3 class="mt-10 mb-4 text-[11px] tracking-[0.2em] text-dim uppercase">
+		<h3 class="mt-10 mb-4 text-xs tracking-[0.2em] text-dim uppercase">
 			{featured.length ? 'More projects' : 'Projects'}
 		</h3>
 		<ol class="grid gap-4 sm:grid-cols-2">
@@ -263,7 +202,6 @@
 				{#if job.project}
 					<a
 						href="#{job.project}"
-						onclick={(e) => reveal(e.currentTarget.hash)}
 						class="mt-3 inline-block text-sm text-fg underline-offset-4 hover:underline"
 					>
 						See the project ↑
@@ -293,7 +231,7 @@
 			<dt class="text-xs tracking-wider text-dim uppercase sm:pt-1">
 				{group}
 				{#if note}
-					<span class="mt-1 block font-sans text-[0.7rem] tracking-normal text-dim normal-case"
+					<span class="mt-1 block font-sans text-xs tracking-normal text-dim normal-case"
 						>{note}</span
 					>
 				{/if}

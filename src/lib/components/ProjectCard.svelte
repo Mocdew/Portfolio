@@ -52,9 +52,18 @@
 
 	<header class="flex items-baseline gap-3">
 		<span class="text-sm text-dim tabular-nums">{number}</span>
-		<h3 class="font-semibold text-fg {featured ? 'text-lg' : 'text-base'}">{project.title}</h3>
+		<h3 class="font-semibold text-fg {featured ? 'text-xl' : 'text-base'}">
+			<!-- People click a project's name first, so on a case study it goes there too. -->
+			{#if project.caseStudy}
+				<a href={caseStudyHref(project)} class="underline-offset-4 hover:underline"
+					>{project.title}</a
+				>
+			{:else}
+				{project.title}
+			{/if}
+		</h3>
 		{#if project.private}
-			<span class="rounded border border-hairline px-1.5 text-[11px] text-muted">private</span>
+			<span class="rounded border border-hairline px-1.5 text-xs text-muted">private</span>
 		{/if}
 		<span class="ml-auto text-xs whitespace-nowrap text-muted">{project.language}</span>
 	</header>
@@ -74,8 +83,9 @@
 	{/if}
 
 	<details class="group/details mt-4">
+		<!-- The padding makes a 40px-tall target; the matching negative margin keeps the layout. -->
 		<summary
-			class="inline-flex cursor-pointer list-none items-center gap-1.5 text-xs tracking-wider text-muted uppercase select-none hover:text-fg [&::-webkit-details-marker]:hidden"
+			class="-my-3 inline-flex cursor-pointer list-none items-center gap-1.5 py-3 text-xs tracking-wider text-muted uppercase select-none hover:text-fg [&::-webkit-details-marker]:hidden"
 		>
 			<span
 				class="inline-block transition-transform group-open/details:rotate-90"
@@ -89,7 +99,7 @@
 		{/if}
 		<ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tech">
 			{#each project.tags as tag (tag)}
-				<li class="rounded bg-hairline/60 px-2 py-0.5 text-[11px] text-muted">{tag}</li>
+				<li class="rounded bg-hairline/60 px-2 py-0.5 text-xs text-muted">{tag}</li>
 			{/each}
 		</ul>
 	</details>
@@ -99,7 +109,7 @@
 			{#if project.caseStudy}
 				<a
 					href={caseStudyHref(project)}
-					class="mr-auto inline-flex items-center gap-1 font-semibold text-accent underline-offset-4 hover:underline"
+					class="-my-2 mr-auto inline-flex items-center gap-1 py-2 font-semibold text-accent underline-offset-4 hover:underline"
 				>
 					Read the case study <span aria-hidden="true">→</span>
 				</a>
@@ -109,7 +119,7 @@
 					{href}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center gap-1 text-fg underline-offset-4 hover:underline"
+					class="-my-2 inline-flex items-center gap-1 py-2 text-fg underline-offset-4 hover:underline"
 				>
 					{label}<Icon name="arrow-up-right" size={13} />
 					<span class="sr-only">(opens in a new tab)</span>

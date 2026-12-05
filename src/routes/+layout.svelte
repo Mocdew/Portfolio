@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	import favicon from '$lib/assets/favicon.svg';
 	import CommandPalette from '$lib/components/CommandPalette.svelte';
-	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
+	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import Toast from '$lib/components/Toast.svelte';
 	import { site } from '$lib/data/site';
 	import { palette } from '$lib/ui.svelte';
@@ -29,11 +29,7 @@
 		? 'max-w-[85rem]'
 		: 'max-w-3xl'}"
 >
-	{#if !isCv}
-		<header class="absolute top-4 right-4 z-10 sm:right-8">
-			<ThemeToggle />
-		</header>
-	{/if}
+	<SiteHeader />
 
 	<main id="main" aria-label="Portfolio content" class="flex-1 {isCv ? '' : 'px-4 sm:px-8'}">
 		{@render children()}

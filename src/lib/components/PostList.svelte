@@ -34,7 +34,7 @@
 				</p>
 				<ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Tags">
 					{#each post.tags as tag (tag)}
-						<li class="rounded border border-hairline px-2 py-0.5 text-[11px] text-muted">
+						<li class="rounded border border-hairline px-2 py-0.5 text-xs text-muted">
 							{tag}
 						</li>
 					{/each}

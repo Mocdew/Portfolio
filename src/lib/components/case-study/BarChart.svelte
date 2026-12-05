@@ -41,7 +41,7 @@
 					</span>
 				</span>
 				{#if row.note}
-					<span class="text-[11px] text-dim sm:col-start-2">{row.note}</span>
+					<span class="text-xs text-dim sm:col-start-2">{row.note}</span>
 				{/if}
 			</li>
 		{/each}

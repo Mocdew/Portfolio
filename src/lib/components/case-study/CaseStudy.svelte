@@ -33,7 +33,7 @@
 <article class="py-16 sm:py-20">
 	<a href="/#{project.slug}" class="text-sm text-muted hover:text-fg">← all projects</a>
 
-	<p class="mt-10 text-[11px] tracking-[0.2em] text-dim uppercase">
+	<p class="mt-10 text-xs tracking-[0.2em] text-dim uppercase">
 		Case study <span aria-hidden="true">·</span>
 		{project.category}
 	</p>
@@ -69,7 +69,7 @@
 
 	<footer class="mt-16 border-t border-hairline pt-8">
 		{#if others.length}
-			<p class="text-[11px] tracking-[0.2em] text-dim uppercase">
+			<p class="text-xs tracking-[0.2em] text-dim uppercase">
 				{others.length > 1 ? 'More case studies' : 'Next case study'}
 			</p>
 			<ul class="mt-3 space-y-2">

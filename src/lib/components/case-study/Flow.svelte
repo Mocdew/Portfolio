@@ -11,7 +11,7 @@
 		{#each steps as step, i (step.title)}
 			<li class="relative flex flex-col sm:flex-row">
 				<div class="flex-1 rounded-md border border-hairline bg-panel p-3">
-					<p class="text-[11px] text-dim tabular-nums">{String(i + 1).padStart(2, '0')}</p>
+					<p class="text-xs text-dim tabular-nums">{String(i + 1).padStart(2, '0')}</p>
 					<p class="mt-1 text-sm font-semibold text-fg">{step.title}</p>
 					<p class="mt-1 font-sans text-xs leading-relaxed text-muted">{step.body}</p>
 				</div>
