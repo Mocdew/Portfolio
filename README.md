@@ -6,15 +6,15 @@ Built with SvelteKit 2 (Svelte 5), TypeScript and Tailwind CSS v4. Every page is
 
 ## Editing content
 
-| What                                   | Where                                  |
-| -------------------------------------- | -------------------------------------- |
-| Project cards                          | `src/lib/data/projects.ts`             |
-| Name, links, email, skills, experience | `src/lib/data/site.ts`                 |
-| Home page layout and copy              | `src/routes/+page.svelte`              |
-| Why hire me page                       | `src/routes/why-hire-me/+page.svelte`  |
-| Web CV                                 | `src/routes/cv/+page.svelte`           |
-| Blog posts                             | `src/content/blog/<slug>.md`           |
-| Résumé PDF                             | `static/Olumide_Erinfolami_Resume.pdf` |
+| What                                    | Where                                 |
+| --------------------------------------- | ------------------------------------- |
+| Project cards                           | `src/lib/data/projects.ts`            |
+| Name, links, email, skills, experience  | `src/lib/data/site.ts`                |
+| Home page layout and copy               | `src/routes/+page.svelte`             |
+| Why hire me page                        | `src/routes/why-hire-me/+page.svelte` |
+| Web CV                                  | `src/routes/cv/+page.svelte`          |
+| Blog posts                              | `src/content/blog/<slug>.md`          |
+| Résumé PDF (rebuild with `pnpm resume`) | `scripts/resume.ts`                   |
 
 Each post starts with frontmatter (`title`, `description`, `date: YYYY-MM-DD`, `tags: [..]`,
 optional `draft: true`). The file name becomes the URL, and the build fails on missing or

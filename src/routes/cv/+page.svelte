@@ -11,9 +11,24 @@
 			body: 'Built a loan default risk engine that calibrates risk estimates, explains individual predictions and records how each model version was trained. Both models reached about 0.76 ROC-AUC on 51,070 held-out loans.'
 		},
 		{
+			slug: 'paytrace',
+			label: 'Payments AI agent',
+			body: 'Built an AI agent that traces a payment across a Nigerian shop’s bank, Paystack and OPay records, then explains where the money is and drafts the next step. Its self-trained matcher linked 3,965 of 3,968 simulated payments with no wrong links, and its checks caught 25 of 26 fake receipts.'
+		},
+		{
+			slug: 'sentinel',
+			label: 'Anti-money laundering',
+			body: 'Built an AML engine that checks a bank’s records against 12 FATF-based policies and explains every finding. On held-out synthetic data, adding anomaly, network and name-matching flags and a LightGBM ranker to the rules raised recall on suspicious customers from 38% to 94% with 51% fewer alerts.'
+		},
+		{
 			slug: 'credipulse',
 			label: 'Credit scorecards',
 			body: 'Built a scorecard whose point contributions explain each decision. Set cutoffs by expected loss for each loan-size band and benchmarked the scorecard against a LightGBM challenger.'
+		},
+		{
+			slug: 'lendtrial',
+			label: 'Credit policy',
+			body: 'Built a browser tool that replays a proposed repeat-loan cap (₦50,000 to ₦75,000) on the same applications as the current one, then simulates a randomized rollout that pauses if first-payment misses rise past a set threshold. It can load reference scores exported from Can I borrow.ai.'
 		},
 		{
 			slug: 'dsn-hackathon',
@@ -21,16 +36,32 @@
 			body: 'Placed 27th in the DSN Bootcamp qualification hackathon. Error analysis led to a store-ratio model that beat three tuned boosting models in repeated cross-validation.'
 		},
 		{
+			slug: 'naira-volatility',
+			label: 'FX volatility',
+			body: 'Modelled 66 years of naira–dollar volatility with GARCH-family and Markov-switching models. Showed that most of its apparent volatility persistence comes from policy regimes, and backtested a 1-day Value-at-Risk that passes at 95% and 99%.'
+		},
+		{
 			slug: 'brent-volatility',
 			label: 'Financial time series',
 			body: 'Forecast Brent crude volatility from 39 years of price data. Gradient boosting on lagged features reached 4.6% MAPE versus 60% for the GARCH baseline on the same horizon.'
+		},
+		{
+			slug: 'clipsmith',
+			label: 'Open source',
+			body: 'Built and maintain an open-source Claude Code plugin that turns long videos into captioned vertical clips, using faster-whisper transcription, LLM moment scoring and OpenCV face tracking. Outside contributors have had pull requests merged.'
 		}
 	].map((entry) => ({ ...entry, project: projects.find((p) => p.slug === entry.slug)! }));
 
 	const skillGroups = [
 		{
 			label: 'Modeling',
-			items: ['Tabular ML', 'Credit scorecards', 'Survival analysis', 'Time series']
+			items: [
+				'Tabular ML',
+				'Credit scorecards',
+				'Survival analysis',
+				'Time series',
+				'Anomaly detection'
+			]
 		},
 		{
 			label: 'Evaluation',
@@ -89,9 +120,9 @@
 				</p>
 				<p>
 					At Notzero Technologies, I built Recoup, a failed-payment recovery system with an operator
-					console and a rollout gate. My independent work includes loan scoring APIs, versioned
-					model cards, and forecasting experiments that compare new models against established
-					baselines.
+					console and a rollout gate. My independent work includes loan scoring APIs with versioned
+					model cards, an AI agent that traces payments, an anti-money-laundering engine, and
+					forecasting experiments that compare new models against established baselines.
 				</p>
 			</section>
 

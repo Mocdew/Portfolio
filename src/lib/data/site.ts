@@ -16,7 +16,7 @@ export const site = {
 		github: 'https://github.com/Mocdew',
 		linkedin: 'https://www.linkedin.com/in/olumide-erinfolami-532b32276/'
 	},
-	// Keep the public PDF in /static and the web CV in sync.
+	// The PDF is built by scripts/resume.ts (pnpm resume); keep it and the web CV in sync.
 	resume: '/Olumide_Erinfolami_Resume.pdf' as string | null
 };
 
