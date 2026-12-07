@@ -27,6 +27,7 @@ export type Project = {
 export const categories = [
 	'Credit risk',
 	'Payments',
+	'Financial crime',
 	'Forecasting',
 	'Segmentation',
 	'Product'
@@ -118,6 +119,42 @@ export const projects: Project[] = [
 		featured: true
 	},
 	{
+		slug: 'paytrace',
+		title: 'PayTrace',
+		language: 'Python',
+		hook: 'Where did this payment go, and what should the shop do next?',
+		// Numbers from the repo README's results table, scored against the simulator's hidden answer key.
+		description:
+			'An AI agent that investigates payments for small Nigerian businesses. Given a transaction ID, it traces the payment across the shop’s bank account, Paystack and OPay, says where the money is now, whether it is really late and why, and drafts the next step. Records are linked by a logistic-regression matcher that trains itself without hand labels: exact-reference matches are its positives, then it sees them again with the reference hidden, so it learns to match mangled references from the account, name, amount, fees and timing. A protect mode stops duplicate bill payments, fake “I’ve paid” receipts and emails asking to change a supplier’s bank details. The investigation is plain Python; Claude only writes up the finished report. Scored on six months of simulated payments.',
+		metrics: [
+			'3,965 of 3,968 payments linked (simulation)',
+			'no wrong links',
+			'168 of 168 failure causes',
+			'25 of 26 fake receipts caught'
+		],
+		tags: ['scikit-learn', 'Record linkage', 'FastAPI', 'Claude API', 'pytest'],
+		links: { github: gh('PayTrace'), demo: 'https://paytrace-rose.vercel.app/' },
+		category: 'Payments'
+	},
+	{
+		slug: 'sentinel',
+		title: 'Sentinel',
+		language: 'Python',
+		hook: 'An anti-money-laundering check that shows its work.',
+		// Numbers from the repo README's Gate 2 and Gate 3 results on its synthetic bank.
+		description:
+			'Checks whether a bank’s anti-money-laundering programme follows its own policies, with the FATF Recommendations as the baseline. Twelve policies written as YAML run over customers, accounts, transactions, alerts and cases, and every finding carries its reason, evidence and fix. Rules decide; machine learning only flags and ranks: Isolation Forest anomaly detection, payment-network patterns such as cycles and fan-in hubs, fuzzy sanctions-name matching, and a LightGBM ranker trained on analyst decisions, with SHAP reasons. A model runs only once its model card is approved, every run is hashed into a tamper-evident audit log, a watcher drafts policy updates from FATF and UN list changes for an officer to approve, and a Streamlit dashboard gives each role only its own tools. Measured on the last 15 days of a synthetic bank with 112,566 transactions, held out from training.',
+		metrics: [
+			'recall 38% → 94% vs rules alone',
+			'51% fewer alerts',
+			'99 of 99 planted breaches caught',
+			'227 tests'
+		],
+		tags: ['LightGBM', 'Isolation Forest', 'NetworkX', 'SHAP', 'Streamlit', 'pytest'],
+		links: { github: gh('Sentinel') },
+		category: 'Financial crime'
+	},
+	{
 		slug: 'dsn-hackathon',
 		title: 'DSN Hackathon 2026',
 		language: 'Python',
@@ -194,6 +231,23 @@ export const projects: Project[] = [
 		category: 'Forecasting'
 	},
 	{
+		slug: 'naira-volatility',
+		title: 'Naira–Dollar Volatility',
+		language: 'Python',
+		hook: 'The naira doesn’t slide. It falls off cliffs.',
+		// Written up on the blog as "The naira falls off cliffs" and "The naira is calm. Will it last?".
+		description:
+			'Models 66 years of the naira against the US dollar, 1960–2026. Ten policy regimes are dated and tested for structural breaks (CUSUM, ICSS, Bai-Perron). GARCH, EGARCH and GJR-GARCH with three error distributions, a two-state Markov-switching model and a GARCH-X with oil and inflation are then fitted and compared. Adding regime dummies drops estimated persistence from 1.000 to 0.96 (GARCH) and 0.86 (GJR), so most of the naira’s apparent volatility persistence is regime persistence. After the 2023 unification, GJR-GARCH gave the best rolling daily forecasts, and its 1-day Value-at-Risk passes the Kupiec and Christoffersen backtests at 95% and 99%.',
+		metrics: [
+			'66 years of FX data',
+			'GJR persistence 1.00 → 0.86 with regime dummies',
+			'1-day VaR passes backtests at 95% and 99%'
+		],
+		tags: ['arch', 'statsmodels', 'GARCH', 'Markov switching', 'Value-at-Risk'],
+		links: { github: gh('Naira-to-Dollar-Volatility-Forecasting') },
+		category: 'Forecasting'
+	},
+	{
 		slug: 'tax-draft-assistant',
 		title: 'Tax Draft Assistant',
 		language: 'Python',
@@ -221,6 +275,18 @@ export const projects: Project[] = [
 		metrics: ['Google OAuth', 'encrypted tokens', 'pytest suite'],
 		tags: ['Flask', 'OAuth 2.0', 'YouTube API', 'SQLAlchemy', 'pytest'],
 		links: { github: gh('MVP') },
+		category: 'Product'
+	},
+	{
+		slug: 'clipsmith',
+		title: 'Clipsmith',
+		language: 'Python',
+		hook: 'Turn a long video into captioned Shorts with one command.',
+		description:
+			'Open-source Claude Code plugin that finds the best moments in a podcast, interview or stream and renders them as captioned vertical clips; the videos never leave the user’s computer. faster-whisper transcribes, transcript and audio cues such as laughter and raised voices shortlist candidate moments, and an LLM scores them for hook, payoff and emotion, then double-checks each pick. OpenCV face tracking keeps whoever is talking in frame, filler words and dead air are cut, and every clip is checked for black frames, silence, loudness and caption problems before review. Approvals and trims in the review editor build a local taste profile for later runs. MIT-licensed and tested in CI, with pull requests merged from outside contributors.',
+		metrics: ['open source (MIT)', 'runs locally', 'outside contributors'],
+		tags: ['faster-whisper', 'OpenCV', 'ffmpeg', 'Claude Code plugin', 'pytest', 'Docker'],
+		links: { github: gh('ai-clipper') },
 		category: 'Product'
 	},
 	{
