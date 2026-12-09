@@ -11,7 +11,8 @@
 		| 'sun'
 		| 'moon'
 		| 'monitor'
-		| 'menu';
+		| 'menu'
+		| 'arrow-right';
 </script>
 
 <script lang="ts">
@@ -78,6 +79,8 @@
 			<path d="M8 21h8M12 17v4" />
 		{:else if name === 'arrow-down'}
 			<path d="M12 5v14M19 12l-7 7-7-7" />
+		{:else if name === 'arrow-right'}
+			<path d="M5 12h14M13 5l7 7-7 7" />
 		{:else if name === 'menu'}
 			<path d="M4 6h16M4 12h16M4 18h16" />
 		{:else}

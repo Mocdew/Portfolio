@@ -18,7 +18,9 @@
 		image?: { src: string; alt: string };
 	} = $props();
 
-	const fullTitle = $derived(title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`);
+	const fullTitle = $derived(
+		title ? `${title} | ${site.name}` : `${site.name} | ${site.role} for fintech`
+	);
 	const canonical = $derived(new URL(page.url.pathname, site.url).href);
 	// The default card: regenerate with `pnpm og` (scripts/og-image.ts) when the name or
 	// description changes.

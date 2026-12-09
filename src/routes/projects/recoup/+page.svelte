@@ -38,7 +38,7 @@
 	summary="When a subscription payment fails, most businesses retry on a fixed timetable. Recoup works out the best moment to retry each payment, when to stop, and refuses to go live until the evidence says it is actually better. Built during my machine learning internship at Notzero Technologies."
 >
 	<section id="problem" aria-labelledby="problem-heading">
-		<SectionHeading id="problem" index={1} title="The problem" />
+		<SectionHeading id="problem" title="The problem" />
 		<p>
 			A customer's card is declined on their monthly subscription. The business has three bad
 			options: retry too soon and it fails again, retry too often and the customer gets annoyed and
@@ -52,7 +52,7 @@
 	</section>
 
 	<section id="approach" aria-labelledby="approach-heading">
-		<SectionHeading id="approach" index={2} title="The approach" />
+		<SectionHeading id="approach" title="The approach" />
 		<p>Recoup replaces the ladder with five steps that run on every failed payment:</p>
 		<Flow
 			caption="From a failed payment to a retry decision, and the gate that decides which policy is live."
@@ -96,7 +96,7 @@
 	</section>
 
 	<section id="results" aria-labelledby="results-heading">
-		<SectionHeading id="results" index={3} title="Results" />
+		<SectionHeading id="results" title="Results" />
 		<p>
 			Measured on a simulated business: 9,000 failed invoices, 3,300 recurring customers, 12
 			merchants and 6 markets. The percentages belong to the simulator; what transfers to a real
@@ -151,7 +151,7 @@
 	</section>
 
 	<section id="rollout" aria-labelledby="rollout-heading">
-		<SectionHeading id="rollout" index={4} title="Shipping it safely" />
+		<SectionHeading id="rollout" title="Shipping it safely" />
 		<p>
 			On historical data alone, the gate says <strong>HOLD</strong>, and that is the correct answer.
 			The old ladder almost never tried the timings the planner prefers, so old logs cannot prove it
@@ -159,7 +159,7 @@
 		</p>
 		<div class="my-6 overflow-x-auto rounded-md border border-hairline">
 			<table class="w-full text-left text-sm">
-				<thead class="bg-panel text-xs tracking-wider text-dim uppercase">
+				<thead class="bg-panel text-xs font-medium text-dim">
 					<tr>
 						<th scope="col" class="px-4 py-2 font-normal">When</th>
 						<th scope="col" class="px-4 py-2 font-normal">Gate</th>
@@ -190,7 +190,7 @@
 	</section>
 
 	<section id="limits" aria-labelledby="limits-heading">
-		<SectionHeading id="limits" index={5} title="Limitations and next steps" />
+		<SectionHeading id="limits" title="Limitations and next steps" />
 		<ul>
 			<li>
 				<strong>Everything is simulated.</strong> The method transfers; the percentages are the simulator's.

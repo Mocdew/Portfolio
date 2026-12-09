@@ -31,19 +31,21 @@
 <Seo title="{project.title} case study" description="{project.hook} {summary}" />
 
 <article class="py-16 sm:py-20">
-	<a href="/#{project.slug}" class="text-sm text-muted hover:text-fg">← all projects</a>
-
-	<p class="mt-10 text-xs tracking-[0.2em] text-dim uppercase">
-		Case study <span aria-hidden="true">·</span>
-		{project.category}
+	<p class="text-sm text-muted">
+		<a href="/#{project.slug}" class="transition-colors hover:text-fg">← All projects</a>
+		<span class="text-dim" aria-hidden="true">/</span>
+		<span class="text-dim">{project.category} case study</span>
 	</p>
-	<h1 class="mt-3 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{project.title}</h1>
-	<p class="mt-4 font-sans text-lg font-medium text-fg">{project.hook}</p>
+
+	<h1 class="mt-10 text-4xl font-bold tracking-[-0.04em] text-balance text-fg sm:text-5xl">
+		{project.title}
+	</h1>
+	<p class="mt-4 text-xl leading-snug font-medium text-fg">{project.hook}</p>
 	<p class="mt-3 max-w-prose font-sans leading-relaxed text-muted">{summary}</p>
 
 	<ul class="mt-6 flex flex-wrap gap-2" aria-label="Results">
 		{#each project.metrics as metric (metric)}
-			<li class="rounded border border-accent/30 bg-accent/5 px-2 py-0.5 text-xs text-accent">
+			<li class="rounded-full bg-panel px-2.5 py-1 text-xs font-medium text-fg tabular-nums">
 				{metric}
 			</li>
 		{/each}
@@ -55,7 +57,7 @@
 				{href}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="inline-flex items-center gap-1.5 rounded border border-hairline px-3 py-1.5 text-fg hover:border-muted"
+				class="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-hairline px-4 text-fg transition-colors hover:border-fg/30 hover:bg-panel"
 			>
 				{label}<Icon name="arrow-up-right" size={13} />
 				<span class="sr-only">(opens in a new tab)</span>
@@ -69,14 +71,16 @@
 
 	<footer class="mt-16 border-t border-hairline pt-8">
 		{#if others.length}
-			<p class="text-xs tracking-[0.2em] text-dim uppercase">
+			<h2 class="text-lg font-semibold tracking-tight text-fg">
 				{others.length > 1 ? 'More case studies' : 'Next case study'}
-			</p>
+			</h2>
 			<ul class="mt-3 space-y-2">
 				{#each others as other (other.slug)}
 					<li>
 						<a href={caseStudyHref(other)} class="group inline-flex items-baseline gap-2">
-							<span class="font-semibold text-fg group-hover:underline">{other.title}</span>
+							<span class="font-semibold text-fg transition-colors group-hover:text-accent"
+								>{other.title}</span
+							>
 							<span class="font-sans text-sm text-muted">{other.hook}</span>
 						</a>
 					</li>
@@ -86,13 +90,13 @@
 		<div class="mt-8 flex flex-wrap gap-3 text-sm">
 			<a
 				href="mailto:{site.email}"
-				class="inline-flex items-center gap-2 rounded border border-fg px-4 py-2 font-semibold text-fg transition-colors hover:bg-fg hover:text-bg"
+				class="inline-flex min-h-11 items-center gap-2 rounded-full bg-fg px-5 font-semibold text-bg transition-transform duration-300 ease-out-expo hover:-translate-y-0.5"
 			>
 				<Icon name="mail" size={15} /> Talk to me about this
 			</a>
 			<a
 				href="/why-hire-me"
-				class="inline-flex items-center rounded border border-hairline px-4 py-2 text-muted hover:border-muted hover:text-fg"
+				class="inline-flex min-h-11 items-center rounded-full border border-hairline px-5 font-medium text-muted transition-colors hover:border-fg/30 hover:text-fg"
 			>
 				Why hire me
 			</a>

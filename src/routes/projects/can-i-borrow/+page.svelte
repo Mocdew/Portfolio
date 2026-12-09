@@ -40,7 +40,7 @@
 	</section>
 
 	<section id="problem" aria-labelledby="problem-heading">
-		<SectionHeading id="problem" index={1} title="The problem" />
+		<SectionHeading id="problem" title="The problem" />
 		<p>
 			A lender has to decide, applicant by applicant, whether to lend. A model that helps with that
 			has to do more than score well on a test set:
@@ -64,7 +64,7 @@
 	</section>
 
 	<section id="approach" aria-labelledby="approach-heading">
-		<SectionHeading id="approach" index={2} title="The approach" />
+		<SectionHeading id="approach" title="The approach" />
 		<Flow
 			caption="How one application is scored. The serving code loads a single versioned bundle, so training and scoring cannot disagree."
 			steps={[
@@ -110,7 +110,7 @@
 	</section>
 
 	<section id="results" aria-labelledby="results-heading">
-		<SectionHeading id="results" index={3} title="Results" />
+		<SectionHeading id="results" title="Results" />
 		<p>
 			Measured on <strong>51,070 loans the models never saw</strong>. About 11.6% of borrowers in
 			this data default, so a model that simply says "nobody defaults" is 88.4% accurate and
@@ -135,7 +135,7 @@
 				<caption class="bg-panel px-3 py-2 text-left font-sans text-sm text-fg">
 					Held-out test results for both models
 				</caption>
-				<thead class="bg-panel text-xs tracking-wider text-dim uppercase">
+				<thead class="bg-panel text-xs font-medium text-dim">
 					<tr>
 						<th scope="col" class="px-3 py-2 font-normal">Model</th>
 						<th scope="col" class="px-3 py-2 font-normal">ROC-AUC</th>
@@ -170,7 +170,7 @@
 	</section>
 
 	<section id="engineering" aria-labelledby="engineering-heading">
-		<SectionHeading id="engineering" index={4} title="Built as software" />
+		<SectionHeading id="engineering" title="Built as software" />
 		<ul>
 			<li>
 				<strong>Versioned model bundles.</strong> Each training run writes one artifact holding the preprocessing,
@@ -198,7 +198,7 @@
 	</section>
 
 	<section id="limits" aria-labelledby="limits-heading">
-		<SectionHeading id="limits" index={5} title="Limitations" />
+		<SectionHeading id="limits" title="Limitations" />
 		<ul>
 			<li>
 				<strong>No out-of-time test.</strong> The data has no dates, so performance on future loans is

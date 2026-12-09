@@ -45,7 +45,7 @@
 		<span aria-hidden="true">·</span>
 		<span>{post.minutes} min read</span>
 		{#if post.draft}
-			<span class="rounded border border-accent/40 px-1.5 text-accent">draft</span>
+			<span class="rounded-full border border-accent/40 px-2 text-accent">draft</span>
 		{/if}
 	</p>
 	<h1 class="mt-3 text-3xl font-semibold tracking-tight text-balance text-fg sm:text-4xl">
@@ -54,7 +54,7 @@
 	<p class="mt-4 max-w-prose font-sans text-lg leading-relaxed text-muted">{post.description}</p>
 	<ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Tags">
 		{#each post.tags as tag (tag)}
-			<li class="rounded border border-hairline px-2 py-0.5 text-xs text-muted">{tag}</li>
+			<li class="rounded-full bg-panel px-2.5 py-0.5 text-xs text-muted">{tag}</li>
 		{/each}
 	</ul>
 
@@ -74,7 +74,7 @@
 							class="group rounded-md border border-hairline p-4 transition-colors hover:border-accent
 								{label === 'Older' ? 'sm:col-start-2 sm:text-right' : ''}"
 						>
-							<span class="block text-xs tracking-[0.2em] text-dim uppercase">
+							<span class="block text-xs text-dim">
 								{label === 'Newer' ? '← Newer' : 'Older →'}
 							</span>
 							<span class="mt-1 block font-semibold text-fg group-hover:text-accent">
@@ -88,13 +88,13 @@
 		<div class="mt-8 flex flex-wrap gap-3 text-sm">
 			<a
 				href="mailto:{site.email}"
-				class="inline-flex items-center gap-2 rounded border border-fg px-4 py-2 font-semibold text-fg transition-colors hover:bg-fg hover:text-bg"
+				class="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 font-semibold text-bg transition-transform duration-300 ease-out-expo hover:-translate-y-0.5"
 			>
 				<Icon name="mail" size={15} /> Talk to me about this
 			</a>
 			<a
 				href="/#projects"
-				class="inline-flex items-center rounded border border-hairline px-4 py-2 text-muted hover:border-muted hover:text-fg"
+				class="inline-flex items-center rounded-full border border-hairline px-5 py-2.5 text-muted hover:border-muted hover:text-fg"
 			>
 				See the projects
 			</a>

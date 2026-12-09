@@ -13,7 +13,7 @@
 	summary="For the DSN AI Bootcamp qualification hackathon, I built a retail sales model that uses a product’s price and the store’s sales history. It placed 27th on Kaggle and beat three tuned boosting models in repeated cross-validation."
 >
 	<section id="problem" aria-labelledby="problem-heading">
-		<SectionHeading id="problem" index={1} title="The problem" />
+		<SectionHeading id="problem" title="The problem" />
 		<p>
 			The competition asked for a prediction of total sales for each product at a store. A product
 			can have the same shelf price in a corner shop and a supermarket, but those stores sell very
@@ -23,7 +23,7 @@
 	</section>
 
 	<section id="approach" aria-labelledby="approach-heading">
-		<SectionHeading id="approach" index={2} title="What the errors revealed" />
+		<SectionHeading id="approach" title="What the errors revealed" />
 		<p>
 			I divided observed sales by product price to compare turnover across stores. The two corner
 			shops recorded sales around 2.4 to 2.5 times the product price. The eight larger stores ranged
@@ -57,7 +57,7 @@
 	</section>
 
 	<section id="results" aria-labelledby="results-heading">
-		<SectionHeading id="results" index={3} title="How I checked it" />
+		<SectionHeading id="results" title="How I checked it" />
 		<p>
 			I compared the store-ratio model with tuned LightGBM, XGBoost and CatBoost on the same
 			validation folds, repeating the five-fold split. The store-ratio model reached
@@ -82,7 +82,7 @@
 	</section>
 
 	<section id="limits" aria-labelledby="limits-heading">
-		<SectionHeading id="limits" index={4} title="What I’d test next" />
+		<SectionHeading id="limits" title="What I’d test next" />
 		<p>
 			The store chart covers ten locations, including only two corner shops. The format rate is a
 			starting estimate for a new store. With more stores and dated observations, I’d check error

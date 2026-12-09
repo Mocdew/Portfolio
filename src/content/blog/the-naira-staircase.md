@@ -7,7 +7,7 @@ image: /blog/the-naira-staircase/preview.png
 imageAlt: Chart of the naira price of one US dollar from 1960 to 2026, climbing in sudden steps from ₦0.71 to ₦1,353.
 ---
 
-I'm based in Lagos, and I've forecast the volatility of [Brent crude](/#brent-volatility) and [EUR/USD](/#eurusd-volatility). The naira against the dollar was the obvious next one to study. So I pulled every month of the official rate back to independence, along with daily market prices and oil prices, and ran the same kind of models on it. The shape of the answer surprised me: the naira doesn't slide, it falls off cliffs.
+I'm based in Lagos, and I've forecast the volatility of [Brent crude](https://github.com/Mocdew/Brent-Crude-Oil-Price-Volatility-Forecasting) and [EUR/USD](https://github.com/Mocdew/EUR-USD-Volatility-Forecasting-with-Deep-Learning). The naira against the dollar was the obvious next one to study. So I pulled every month of the official rate back to independence, along with daily market prices and oil prices, and ran the same kind of models on it. The shape of the answer surprised me: the naira doesn't slide, it falls off cliffs.
 
 <figure>
 	<img

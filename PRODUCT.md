@@ -1,0 +1,59 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Two audiences, weighted equally (confirmed):
+
+- **Recruiters and hiring managers** at fintechs and startups hiring machine learning engineers. They skim fast, usually from a link in an application or LinkedIn, and look for proof: shipped work, real numbers, readable code.
+- **Founders and clients** who might hire Olumide for freelance or contract ML work. They want to know he can take a messy business problem (credit, payments, forecasting) to a working, tested system.
+
+## Product Purpose
+
+A personal portfolio for Olumide Erinfolami, a machine learning engineer in Lagos focused on applied ML for fintech. It exists to turn a visit into a conversation: an email, a LinkedIn message, a CV download or an interview. Success is a visitor who understands within seconds what he builds and has a clear next step.
+
+## Positioning
+
+He builds machine learning for fintech and ships it as software: APIs, tests and model cards, not just notebooks. Every number on the site is measured on held-out data or labelled as simulation.
+
+## Operating Context
+
+- Home page with hero, selected work, projects, experience timeline, toolkit, latest writing and contact.
+- Case-study pages under `/projects/*`, a blog with Markdown posts, a web CV at `/cv` plus a PDF résumé, and a `/why-hire-me` page.
+- A ⌘K command palette, light/dark/system theme switch, RSS and sitemap.
+
+## Capabilities and Constraints
+
+- SvelteKit 2 + Svelte 5, Tailwind CSS v4, prerendered and hosted on Vercel.
+- Playwright e2e tests (with axe accessibility checks) and Vitest unit tests must keep passing.
+- Requested features (confirmed): animated stat counters from real metrics, project filter chips, an interactive hero, scroll reveals and page transitions.
+
+## Brand Commitments
+
+- Name: Olumide Erinfolami. Role: Machine Learning Engineer, fintech.
+- Voice: plain, direct, slightly self-aware; claims backed by numbers; honest about limits ("in simulation", "test set").
+- The user asked for a brand-new look (the previous mono/ASCII terminal look is not binding), with colour that attracts attention without being overwhelming, and plenty of motion.
+
+## Evidence on Hand
+
+- Projects, metrics and descriptions: `src/lib/data/projects.ts`.
+- Experience, education and skills: `src/lib/data/site.ts`.
+- Real charts and screenshots: `static/projects/*.webp`, blog figures under `static/blog/`.
+- Résumé PDF: `static/Olumide_Erinfolami_Resume.pdf`.
+- No testimonials, client logos or headshot exist. Do not invent them.
+
+## Product Principles
+
+1. Proof before pitch: show the measured result, then the claim.
+2. Every number is real and labelled with how it was measured.
+3. One clear next step on every screen: read a case study, see the CV, or get in touch.
+4. Fast and accessible for every visitor, including reduced-motion and keyboard users.
+
+## Accessibility & Inclusion
+
+WCAG AA contrast in both themes, full keyboard access, and every animation disabled or reduced under `prefers-reduced-motion` (existing axe checks in the e2e suite enforce part of this).
