@@ -42,7 +42,7 @@ function apply() {
 	else document.documentElement.removeAttribute('data-theme');
 	document
 		.querySelector('meta[name="theme-color"]')
-		?.setAttribute('content', dark ? '#050404' : '#f6f6f3');
+		?.setAttribute('content', dark ? '#121212' : '#ffffff');
 }
 
 export function setTheme(choice: ThemeChoice) {

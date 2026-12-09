@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { caseStudyHref, projects } from '$lib/data/projects';
+	import { caseStudyHref, homeProjects, projects } from '$lib/data/projects';
 	import { site } from '$lib/data/site';
 	import { copy, palette, setTheme } from '$lib/ui.svelte';
 
@@ -51,7 +51,7 @@
 				hint: p.hook,
 				run: () => goto(resolve(caseStudyHref(p)))
 			})),
-		...projects.map((p) => ({
+		...homeProjects.map((p) => ({
 			id: `project-${p.slug}`,
 			group: 'Projects',
 			label: p.title,
@@ -150,10 +150,18 @@
 		// A click on the backdrop lands on the dialog element itself.
 		if (e.target === dialog) palette.open = false;
 	}}
-	class="palette mx-auto mt-[12vh] w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-lg border border-hairline bg-panel p-0 text-fg shadow-2xl shadow-black/60"
+	class="palette mx-auto mt-[12vh] w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-2xl border border-hairline bg-bg p-0 text-fg shadow-[0_24px_80px_-20px_rgb(0_0_0/0.45)]"
 >
 	<div class="flex items-center gap-3 border-b border-hairline px-4">
-		<span class="text-accent" aria-hidden="true">›</span>
+		<svg
+			class="h-4 w-4 shrink-0 text-accent"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg
+		>
 		<input
 			bind:this={input}
 			bind:value={query}
@@ -168,7 +176,7 @@
 			placeholder="Jump to a project, copy my email…"
 			autocomplete="off"
 			spellcheck="false"
-			class="w-full bg-transparent py-3.5 text-sm outline-none placeholder:text-dim"
+			class="w-full bg-transparent py-4 text-[0.95rem] outline-none placeholder:text-dim"
 		/>
 		<kbd class="rounded border border-hairline px-1.5 py-0.5 text-xs text-dim">esc</kbd>
 	</div>
@@ -176,7 +184,7 @@
 	<ul id="cmd-list" role="listbox" aria-label="Results" class="max-h-[50vh] overflow-y-auto p-2">
 		{#each results as command, i (command.id)}
 			{#if i === 0 || results[i - 1].group !== command.group}
-				<li role="presentation" class="px-2 pt-3 pb-1 text-xs tracking-[0.2em] text-dim uppercase">
+				<li role="presentation" class="px-2 pt-3 pb-1 text-xs font-medium text-dim">
 					{command.group}
 				</li>
 			{/if}
@@ -186,8 +194,8 @@
 				id="cmd-{command.id}"
 				role="option"
 				aria-selected={i === active}
-				class="flex cursor-pointer items-baseline gap-3 rounded px-2 py-2 text-sm {i === active
-					? 'bg-hairline text-fg'
+				class="flex cursor-pointer items-baseline gap-3 rounded-lg px-2.5 py-2 text-sm {i === active
+					? 'bg-panel text-fg'
 					: 'text-muted'}"
 				onclick={() => run(command)}
 				onmousemove={() => (active = i)}
@@ -212,8 +220,8 @@
 
 <style>
 	.palette::backdrop {
-		background: rgb(0 0 0 / 0.6);
-		backdrop-filter: blur(2px);
+		background: rgb(10 10 10 / 0.35);
+		backdrop-filter: blur(6px);
 	}
 	kbd {
 		font-family: var(--font-mono);

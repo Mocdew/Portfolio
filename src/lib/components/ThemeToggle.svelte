@@ -3,7 +3,6 @@
 	import { setTheme, theme, watchTheme, type ThemeChoice } from '$lib/ui.svelte';
 	import Icon, { type IconName } from './Icon.svelte';
 
-	// Same three-way switch as the Recoup console.
 	const options: { value: ThemeChoice; label: string; icon: IconName }[] = [
 		{ value: 'light', label: 'Light theme', icon: 'sun' },
 		{ value: 'dark', label: 'Dark theme', icon: 'moon' },
@@ -16,7 +15,7 @@
 <div
 	role="group"
 	aria-label="Colour theme"
-	class="inline-flex gap-0.5 rounded-lg border border-hairline bg-panel p-0.5"
+	class="inline-flex gap-0.5 rounded-full border border-hairline bg-bg/60 p-0.5"
 >
 	{#each options as option (option.value)}
 		<button
@@ -25,9 +24,9 @@
 			aria-label={option.label}
 			title={option.label}
 			onclick={() => setTheme(option.value)}
-			class="flex h-8 w-8 items-center justify-center rounded-md transition-colors {theme.choice ===
+			class="flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-300 {theme.choice ===
 			option.value
-				? 'bg-hairline text-fg'
+				? 'bg-panel text-fg shadow-sm'
 				: 'text-dim hover:text-fg'}"
 		>
 			<Icon name={option.icon} size={14} />

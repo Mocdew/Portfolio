@@ -89,12 +89,6 @@
 <div class="cv-page">
 	<div class="cv-grid">
 		<header class="cv-identity cv-pad">
-			<div class="cv-mark" aria-hidden="true">
-				<span class="cv-mark-command">&gt;_</span>
-				<span class="cv-mark-initials">OE</span>
-				<span class="cv-mark-caption">ML / NG</span>
-			</div>
-			<p class="cv-kicker">Curriculum vitae</p>
 			<h1>{site.name}</h1>
 			<p class="cv-role">{site.role}</p>
 			<p class="cv-intro">{site.focus} · {site.location}</p>
@@ -156,8 +150,8 @@
 				<h2 id="cv-projects">Selected projects</h2>
 				{#each selected as { project, label, body } (project.slug)}
 					<article class="cv-entry">
-						<p class="cv-kicker">{label}</p>
 						<h3>{project.title}</h3>
+						<p class="cv-entry-meta">{label}</p>
 						<p>{body}</p>
 						{#if project.caseStudy}
 							<a href={caseStudyHref(project)} class="cv-link"
@@ -195,7 +189,7 @@
 					<dl class="cv-groups">
 						{#each groups as { label, items } (label)}
 							<div>
-								<dt class="cv-kicker">{label}</dt>
+								<dt class="cv-group-label">{label}</dt>
 								<dd>{items.join(' · ')}</dd>
 							</div>
 						{/each}
@@ -236,31 +230,27 @@
 	.cv-actions .cv-link {
 		margin-top: 0;
 	}
-	.cv-download,
-	.cv-kicker,
 	.cv-entry-meta {
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-	}
-
-	.cv-download,
-	.cv-kicker {
-		font-weight: 600;
-		letter-spacing: 0.075em;
-		text-transform: uppercase;
+		font-size: 0.85rem;
+		font-variant-numeric: tabular-nums;
 	}
 	.cv-download {
-		gap: 0.4rem;
-		min-height: 2.5rem;
-		padding: 0.35rem 0.7rem;
-		border: 1px solid var(--color-fg);
+		gap: 0.45rem;
+		min-height: 2.75rem;
+		padding: 0 1.25rem;
+		border-radius: 999px;
 		background: var(--color-fg);
 		color: var(--color-bg);
-		box-shadow: 2px 2px 0 var(--color-accent);
+		font-size: 0.875rem;
+		font-weight: 600;
+		transition: translate 300ms var(--ease-out-expo);
 	}
-
 	.cv-download:hover {
-		box-shadow: 3px 3px 0 var(--color-accent);
+		translate: 0 -2px;
+	}
+	.cv-group-label {
+		font-weight: 600;
+		color: var(--color-fg);
 	}
 	.cv-grid {
 		display: grid;
@@ -287,32 +277,6 @@
 	.cv-section {
 		border-top: 1px solid var(--cv-rule);
 	}
-	.cv-mark {
-		display: grid;
-		align-content: space-between;
-		width: 6.25rem;
-		aspect-ratio: 1;
-		margin-bottom: 1.45rem;
-		padding: 0.6rem;
-		border: 1px solid var(--color-fg);
-		background: var(--color-fg);
-		color: var(--color-bg);
-		box-shadow: 3px 3px 0 var(--color-accent);
-		font-family: var(--font-mono);
-		line-height: 1;
-	}
-
-	.cv-mark-command,
-	.cv-mark-caption {
-		font-size: 0.62rem;
-		letter-spacing: 0.1em;
-	}
-	.cv-mark-initials {
-		font-size: 2.3rem;
-		font-weight: 650;
-		letter-spacing: -0.1em;
-	}
-	.cv-kicker,
 	.cv-entry-meta {
 		color: var(--color-muted);
 	}
@@ -343,7 +307,7 @@
 	h3 {
 		font-size: 1.05rem;
 	}
-	.cv-body p:not(.cv-kicker, .cv-entry-meta),
+	.cv-body p:not(.cv-entry-meta),
 	.cv-bullets,
 	.cv-details dd,
 	.cv-details section > p {
@@ -359,8 +323,8 @@
 		margin-top: 1.25rem;
 		padding-top: 1.25rem;
 	}
-	.cv-entry h3 + p:not(.cv-entry-meta),
-	.cv-entry .cv-kicker + h3 {
+	.cv-entry h3 + p,
+	.cv-entry .cv-entry-meta + p {
 		margin-top: 0.35rem;
 	}
 	.cv-entry-head {
@@ -387,14 +351,19 @@
 	.cv-link {
 		display: inline-block;
 		margin-top: 0.75rem;
-		color: var(--color-accent);
+		color: var(--color-fg);
 		font-size: 0.9rem;
 		font-weight: 600;
 		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, var(--color-fg) 25%, transparent);
 		text-underline-offset: 0.2em;
+		transition:
+			color 200ms,
+			text-decoration-color 200ms;
 	}
 	.cv-link:hover {
-		text-decoration-thickness: 2px;
+		color: var(--color-accent);
+		text-decoration-color: var(--color-accent);
 	}
 	.cv-contact,
 	.cv-groups {

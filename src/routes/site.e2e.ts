@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { caseStudyHref, projects } from '../lib/data/projects';
+import { caseStudyHref, homeProjects, projects } from '../lib/data/projects';
 
 test('home page shows the name, every project and no console errors', async ({ page }) => {
 	const errors: string[] = [];
@@ -13,7 +13,7 @@ test('home page shows the name, every project and no console errors', async ({ p
 
 	await page.goto('/');
 	await expect(page.getByRole('heading', { level: 1 })).toContainText('Olumide Erinfolami');
-	await expect(page.locator('#projects article')).toHaveCount(projects.length);
+	await expect(page.locator('#projects article')).toHaveCount(homeProjects.length);
 	expect(errors).toEqual([]);
 });
 

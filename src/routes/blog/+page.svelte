@@ -27,7 +27,7 @@
 	<a href="/" class="text-sm text-muted hover:text-fg">← home</a>
 
 	<div class="mt-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-		<h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Blog</h1>
+		<h1 class="text-4xl font-bold tracking-[-0.04em] sm:text-5xl">Blog</h1>
 		<a href="/rss.xml" class="text-xs text-muted underline-offset-4 hover:text-fg hover:underline">
 			RSS feed
 		</a>

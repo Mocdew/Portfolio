@@ -22,22 +22,37 @@
 	}
 </script>
 
-<!-- Phones get the name and a menu button; the menu (the command palette) lists every page. -->
-<header class="nav-glass sticky top-0 z-40 border-b border-hairline">
-	<div class="flex h-14 items-center gap-2 px-4 sm:gap-3 sm:px-8">
-		<a href="/" class="mr-auto min-w-0 truncate py-2 text-sm font-semibold text-fg">{site.name}</a>
+<!-- A floating pill that stays on screen. Phones get the name and a menu button; the menu (the
+     command palette) lists every page. Links swell a little under the pointer, like a dock. -->
+<header class="sticky top-3 z-40 px-3 sm:top-4 sm:px-5">
+	<div
+		class="nav-glass mx-auto flex h-14 max-w-3xl items-center gap-1.5 rounded-full border border-hairline pr-2 pl-5 sm:gap-2"
+	>
+		<a
+			href="/"
+			class="mr-auto min-w-0 truncate pt-1 font-sign text-[1.45rem] leading-none text-fg transition-colors hover:text-accent sm:text-[1.7rem]"
+			>{site.name}</a
+		>
 		<nav aria-label="Site" class="hidden sm:block">
-			<ul class="flex items-center">
+			<ul class="dock flex items-center">
 				{#each links as { href, label, section } (label)}
 					{@const mark = current(href, section)}
 					<li>
 						<a
 							{href}
 							aria-current={mark}
-							class="flex h-9 items-center rounded px-2.5 text-sm underline-offset-[6px] transition-colors hover:text-fg {mark
-								? 'text-fg underline'
-								: 'text-muted'}">{label}</a
+							class="relative flex h-9 items-center rounded-full px-3 text-sm font-medium transition-[color,background-color,scale] duration-300 ease-out-expo hover:bg-panel hover:text-fg {mark
+								? 'text-fg'
+								: 'text-muted'}"
 						>
+							{label}
+							{#if mark}
+								<span
+									class="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-signal"
+									aria-hidden="true"
+								></span>
+							{/if}
+						</a>
 					</li>
 				{/each}
 			</ul>
@@ -47,11 +62,23 @@
 			type="button"
 			onclick={() => (palette.open = true)}
 			title="Quick menu (⌘K)"
-			class="flex h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-hairline bg-panel px-2 text-muted transition-colors hover:text-fg"
+			class="flex h-9 min-w-9 items-center justify-center rounded-full bg-fg px-3 text-bg transition-transform duration-300 ease-out-expo hover:scale-105 active:scale-95"
 		>
 			<Icon name="menu" size={16} class="sm:hidden" />
-			<kbd class="hidden text-xs sm:inline">⌘K</kbd>
+			<kbd class="hidden font-sans text-xs font-medium sm:inline">⌘K</kbd>
 			<span class="sr-only">Open the quick menu</span>
 		</button>
 	</div>
 </header>
+
+<style>
+	@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+		.dock li:hover a {
+			scale: 1.08;
+		}
+		.dock li:has(+ li:hover) a,
+		.dock li:hover + li a {
+			scale: 1.03;
+		}
+	}
+</style>

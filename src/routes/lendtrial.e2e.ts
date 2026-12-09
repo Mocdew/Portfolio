@@ -29,8 +29,10 @@ test('the project card and case study link to the standalone app and repository'
 	await expect(page).toHaveURL(new RegExp(`${path}$`));
 	const demo = page.locator('#try-it').getByTitle('Interactive LendTrial demo');
 	await expect(demo).toHaveAttribute('src', demoUrl);
-	await expect(page.getByRole('link', { name: /live demo/i })).toHaveAttribute('href', demoUrl);
-	await expect(page.getByRole('link', { name: /github/i })).toHaveAttribute('href', githubUrl);
+	// Scoped to the page body: the site footer has its own GitHub profile link.
+	const main = page.getByRole('main');
+	await expect(main.getByRole('link', { name: /live demo/i })).toHaveAttribute('href', demoUrl);
+	await expect(main.getByRole('link', { name: /github/i })).toHaveAttribute('href', githubUrl);
 	await page.goto('/projects/can-i-borrow');
 	await expect(page.getByRole('link', { name: 'Try LendTrial' })).toHaveAttribute('href', demoUrl);
 });

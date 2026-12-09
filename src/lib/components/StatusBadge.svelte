@@ -1,11 +1,11 @@
 <script lang="ts">
-	let { label = 'Open to ML roles' }: { label?: string } = $props();
+	let { label = 'Open to ML roles and contract work' }: { label?: string } = $props();
 </script>
 
 <span
-	class="inline-flex items-center gap-2 rounded-full border border-hairline bg-panel px-3 py-1 text-xs text-muted"
+	class="inline-flex items-center gap-2 rounded-full border border-hairline bg-bg/70 px-3 py-1 text-xs font-medium text-muted backdrop-blur-sm"
 >
-	<!-- Green is the colour people read as "available", in both themes. -->
+	<!-- A soft slate dot marks "available". -->
 	<span class="relative flex h-2 w-2" aria-hidden="true">
 		<!-- The ping is motion-safe so it never fires under prefers-reduced-motion. -->
 		<span
