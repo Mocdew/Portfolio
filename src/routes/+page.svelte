@@ -81,6 +81,13 @@
 	});
 
 	const motion = (ms: number) => (prefersReducedMotion() ? 0 : ms);
+
+	// Where to find me, right under the intro so nobody has to scroll for it.
+	const findMe = [
+		{ href: site.socials.linkedin, label: 'LinkedIn', icon: 'linkedin', external: true },
+		{ href: site.socials.github, label: 'GitHub', icon: 'github', external: true },
+		{ href: `mailto:${site.email}`, label: site.email, icon: 'mail', external: false }
+	] as const;
 </script>
 
 <Seo />
@@ -131,6 +138,26 @@
 		</a>
 		<span class="w-full sm:ml-1 sm:w-auto"><StatusBadge /></span>
 	</div>
+
+	<ul class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm" aria-label="Find me online">
+		{#each findMe as { href, label, icon, external } (label)}
+			<li>
+				<a
+					{href}
+					target={external ? '_blank' : undefined}
+					rel={external ? 'noopener noreferrer' : undefined}
+					class="group inline-flex min-h-11 items-center gap-2 font-medium text-muted transition-colors hover:text-fg"
+				>
+					<span
+						class="flex h-8 w-8 items-center justify-center rounded-full border border-hairline transition-[background-color,border-color,translate] duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:border-fg/30 group-hover:bg-panel"
+						><Icon name={icon} size={15} /></span
+					>
+					<span class="break-all">{label}</span>
+					{#if external}<span class="sr-only">(opens in a new tab)</span>{/if}
+				</a>
+			</li>
+		{/each}
+	</ul>
 </section>
 
 <section aria-labelledby="start-here-heading" class="pb-6">
