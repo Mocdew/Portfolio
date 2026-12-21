@@ -27,8 +27,8 @@
 		},
 		{
 			slug: 'lendtrial',
-			label: 'Credit policy',
-			body: 'Built a browser tool that replays a proposed repeat-loan cap (₦50,000 to ₦75,000) on the same applications as the current one, then simulates a randomized rollout that pauses if first-payment misses rise past a set threshold. It can load reference scores exported from Can I borrow.ai.'
+			label: 'Credit policy & experimentation',
+			body: 'Built a lender policy-testing workspace and public simulator that replays a proposed repeat-loan cap (₦50,000 to ₦75,000) side-by-side on historical snapshots (integrating pinned Can I borrow.ai scores), assigns live borrowers across policy arms, and tracks first-payment misses in SQLite with pause guardrails and CSV audit exports.'
 		},
 		{
 			slug: 'dsn-hackathon',
@@ -59,6 +59,7 @@
 				'Tabular ML',
 				'Credit scorecards',
 				'Survival analysis',
+				'Policy experimentation',
 				'Time series',
 				'Anomaly detection'
 			]
@@ -77,7 +78,20 @@
 			label: 'ML and data',
 			items: ['scikit-learn', 'LightGBM', 'PyTorch', 'SciPy', 'statsmodels', 'pandas']
 		},
-		{ label: 'Delivery', items: ['Flask', 'FastAPI', 'React', 'pytest', 'GitHub Actions'] }
+		{
+			label: 'Delivery',
+			items: [
+				'FastAPI',
+				'Flask',
+				'TypeScript',
+				'React',
+				'SvelteKit',
+				'SQLite',
+				'Docker',
+				'pytest',
+				'GitHub Actions'
+			]
+		}
 	];
 </script>
 

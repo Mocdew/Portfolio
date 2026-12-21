@@ -167,9 +167,9 @@ export const projects: Project[] = [
 		pitch:
 			'Replay two loan limits on the same applicants, then simulate a careful rollout that pauses itself if missed payments start to climb. Every decision exports to a CSV audit trail. Try it in the browser with sample data, or load scores from Can I borrow.ai.',
 		description:
-			'Compare two repeat-loan caps on the same applications, then simulate a randomized rollout. The console tracks offers, funding and first-payment misses and can pause candidate offers at a preset threshold. Try the synthetic demo or load reference scores exported from Can I borrow.ai.',
-		metrics: ['policy replay', 'rollout simulation', 'CSV audit export'],
-		tags: ['Credit policy', 'Experiment design', 'SvelteKit', 'Python'],
+			'Compare two repeat-loan caps on historical application snapshots, assign eligible live borrowers across control and candidate policies, and monitor funding and first-payment misses in SQLite with pause guardrails and CSV audit exports. Try the synthetic browser demo or score snapshots through Can I borrow.ai.',
+		metrics: ['policy replay', 'live pilot monitor', 'CSV audit export'],
+		tags: ['Credit policy', 'Experiment design', 'SvelteKit', 'SQLite', 'Python'],
 		links: { github: gh('LendTrial'), demo: lendTrialUrl },
 		featured: true,
 		category: 'Credit risk',
