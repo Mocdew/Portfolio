@@ -4,7 +4,9 @@
 	import CaseStudy from '$lib/components/case-study/CaseStudy.svelte';
 	import Flow from '$lib/components/case-study/Flow.svelte';
 	import SectionHeading from '$lib/components/SectionHeading.svelte';
-	import { lendTrialUrl } from '$lib/data/projects';
+	import { lendTrialUrl, projects } from '$lib/data/projects';
+
+	const consoleVisual = projects.find((p) => p.slug === 'can-i-borrow')?.image;
 
 	// The validation results come from the Can-I-Borrow README (held-out test cohort of
 	// 51,070 loans; 163,421 fit / 40,856 calibration / 51,070 test, stratified, seed 42).
@@ -195,6 +197,25 @@
 				portfolio scoring and the model card.
 			</li>
 		</ul>
+		{#if consoleVisual}
+			<figure class="my-8 overflow-hidden rounded-xl border border-hairline bg-panel">
+				{#each consoleVisual.srcLight ? [[consoleVisual.src, 'dark-only'], [consoleVisual.srcLight, 'light-only']] : [[consoleVisual.src, '']] as [src, theme] (src)}
+					<img
+						{src}
+						alt={consoleVisual.alt}
+						width={consoleVisual.width}
+						height={consoleVisual.height}
+						loading="lazy"
+						decoding="async"
+						class="h-auto w-full {theme}"
+					/>
+				{/each}
+				<figcaption class="px-4 py-3 text-sm text-muted">
+					Underwriter review view pairing the calibrated default risk and cost-tuned cutoff with
+					exact TreeSHAP adverse-action attributions.
+				</figcaption>
+			</figure>
+		{/if}
 	</section>
 
 	<section id="limits" aria-labelledby="limits-heading">

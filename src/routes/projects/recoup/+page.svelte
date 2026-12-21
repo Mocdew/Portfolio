@@ -2,7 +2,11 @@
 	import BarChart from '$lib/components/case-study/BarChart.svelte';
 	import CaseStudy from '$lib/components/case-study/CaseStudy.svelte';
 	import Flow from '$lib/components/case-study/Flow.svelte';
+	import RecoupWalkthrough from '$lib/components/case-study/RecoupWalkthrough.svelte';
 	import SectionHeading from '$lib/components/SectionHeading.svelte';
+	import { projects } from '$lib/data/projects';
+
+	const consoleVisual = projects.find((p) => p.slug === 'recoup')?.image;
 
 	// Every number on this page comes from the Recoup README (python benchmark.py and the
 	// reference run of recoup-ops demo). All of it is simulated.
@@ -37,6 +41,11 @@
 	slug="recoup"
 	summary="When a subscription payment fails, most businesses retry on a fixed timetable. Recoup works out the best moment to retry each payment, when to stop, and refuses to go live until the evidence says it is actually better. Built during my machine learning internship at Notzero Technologies."
 >
+	<section id="try-it" aria-labelledby="try-it-heading">
+		<SectionHeading id="try-it" title="Try the planner and rollout gate" />
+		<RecoupWalkthrough />
+	</section>
+
 	<section id="problem" aria-labelledby="problem-heading">
 		<SectionHeading id="problem" title="The problem" />
 		<p>
@@ -187,6 +196,25 @@
 			(retrain, plan, gate) and an operator console where you can see the gate's verdict, every
 			logged decision, and why the planner chose a particular delay for an invoice.
 		</p>
+		{#if consoleVisual}
+			<figure class="my-8 overflow-hidden rounded-xl border border-hairline bg-panel">
+				{#each consoleVisual.srcLight ? [[consoleVisual.src, 'dark-only'], [consoleVisual.srcLight, 'light-only']] : [[consoleVisual.src, '']] as [src, theme] (src)}
+					<img
+						{src}
+						alt={consoleVisual.alt}
+						width={consoleVisual.width}
+						height={consoleVisual.height}
+						loading="lazy"
+						decoding="async"
+						class="h-auto w-full {theme}"
+					/>
+				{/each}
+				<figcaption class="px-4 py-3 text-sm text-muted">
+					Operator console design comparing the closed-form retry planner against the fixed ladder
+					and tracking the 45-day doubly-robust deployment gate.
+				</figcaption>
+			</figure>
+		{/if}
 	</section>
 
 	<section id="limits" aria-labelledby="limits-heading">

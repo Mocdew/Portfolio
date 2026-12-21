@@ -221,6 +221,43 @@ test('the sample applicant what-if can cross the review threshold with the keybo
 	await expect(result).toContainText('Below review threshold');
 });
 
+test('the Recoup console specimen switches modes, scrubs the rollout gate and passes axe', async ({
+	page
+}) => {
+	await page.goto('/projects/recoup');
+	const specimen = page.locator('#try-it');
+	await specimen.getByRole('button', { name: 'Rollout gate' }).click();
+	const gateSlider = specimen.getByRole('slider', { name: 'Simulated rollout checkpoint' });
+	await expect(gateSlider).toBeEnabled();
+	await expect(specimen).toContainText('SWITCH');
+	await gateSlider.press('ArrowLeft');
+	await expect(gateSlider).toHaveAttribute('aria-valuetext', 'Day 35: HOLD');
+	await expect(specimen).toContainText('HOLD');
+	const { violations } = await new AxeBuilder({ page }).include('#try-it').analyze();
+	expect(violations.map((v) => v.id)).toEqual([]);
+});
+
+test('inline project UI specimens open, respond to interaction and pass axe', async ({ page }) => {
+	await page.goto('/');
+	const sentinel = page.locator('#sentinel');
+	await sentinel.locator('summary', { hasText: 'Try interactive UI' }).click();
+	await expect(sentinel).toContainText('Rank score 97/100');
+	await sentinel.getByRole('button', { name: /Rules only/ }).click();
+	await expect(sentinel).toContainText('Missed by static threshold');
+
+	const credipulse = page.locator('#credipulse');
+	await credipulse.locator('summary', { hasText: 'Try interactive UI' }).click();
+	await expect(credipulse).toContainText('Approve');
+	await credipulse.locator('label').filter({ hasText: 'Large ticket' }).click();
+	await expect(credipulse).toContainText('Decline');
+
+	const { violations } = await new AxeBuilder({ page })
+		.include('#sentinel')
+		.include('#credipulse')
+		.analyze();
+	expect(violations.map((v) => v.id)).toEqual([]);
+});
+
 test('light is the default, whatever the system prefers', async ({ page }) => {
 	await page.emulateMedia({ colorScheme: 'dark' });
 	await page.goto('/');

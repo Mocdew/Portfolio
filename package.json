@@ -13,6 +13,7 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"og": "node scripts/og-image.ts",
+		"designs": "node scripts/project-designs.ts",
 		"resume": "node scripts/resume.ts",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run && npm run test:e2e",

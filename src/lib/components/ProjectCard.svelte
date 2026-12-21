@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { caseStudyHref, type Project } from '$lib/data/projects';
+	import ScorecardWalkthrough from './case-study/ScorecardWalkthrough.svelte';
+	import SentinelWalkthrough from './case-study/SentinelWalkthrough.svelte';
 	import Icon from './Icon.svelte';
 	import ProjectPreview from './ProjectPreview.svelte';
 
@@ -50,7 +52,7 @@
 	{#if project.legacySlug}
 		<span id={project.legacySlug} aria-hidden="true" class="block h-0"></span>
 	{/if}
-	{#if featured && project.image}
+	{#if featured && project.image && !preview}
 		<div class="mb-5">{@render figure(project.image)}</div>
 	{/if}
 
@@ -113,12 +115,36 @@
 							</li>
 						{/each}
 					</ul>
+					{#if project.image && preview}
+						<div class="mt-4">{@render figure(project.image)}</div>
+					{/if}
 				</details>
 			{:else}
 				<p class="mt-1.5 max-w-[60ch] text-[0.95rem] leading-relaxed text-muted">{project.pitch}</p>
 			{/if}
 		</div>
 	</div>
+
+	{#if project.specimen}
+		<details class="group/specimen mt-4">
+			<summary
+				class="-my-2 inline-flex cursor-pointer list-none items-center gap-1.5 py-2 text-sm font-medium text-fg select-none hover:text-accent [&::-webkit-details-marker]:hidden"
+			>
+				<span
+					class="inline-flex transition-transform duration-300 ease-out-expo group-open/specimen:rotate-90"
+					aria-hidden="true"><Icon name="arrow-right" size={13} /></span
+				>
+				Try interactive UI
+			</summary>
+			<div class="mt-3">
+				{#if project.specimen === 'sentinel'}
+					<SentinelWalkthrough />
+				{:else if project.specimen === 'credipulse'}
+					<ScorecardWalkthrough />
+				{/if}
+			</div>
+		</details>
+	{/if}
 
 	{#if links.length || project.caseStudy}
 		<div
