@@ -1,5 +1,6 @@
 import { site } from '@/lib/data/site';
 import { Icon } from './Icon';
+import { Logo } from './Logo';
 import { QuickMenuButton } from './QuickMenuButton';
 
 const elsewhere = [
@@ -11,6 +12,7 @@ const elsewhere = [
 export function SiteFooter() {
 	return (
 		<footer className="mx-auto flex w-full max-w-3xl flex-col items-center gap-4 px-5 pt-10 pb-12 text-sm">
+			<Logo size={44} className="text-fg" />
 			<p className="text-dim">
 				© {new Date().getFullYear()} <span className="text-fg">{site.name}</span>{' '}
 				<span aria-hidden="true">·</span> Lagos
