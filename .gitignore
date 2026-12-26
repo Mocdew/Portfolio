@@ -6,6 +6,7 @@ node_modules
 .netlify
 .wrangler
 /.next
+/out
 next-env.d.ts
 *.tsbuildinfo
 

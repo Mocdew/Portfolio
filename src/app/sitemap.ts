@@ -3,6 +3,8 @@ import { caseStudyHref, projects } from '@/lib/data/projects';
 import { site } from '@/lib/data/site';
 import { getPosts } from '@/lib/posts';
 
+export const dynamic = 'force-static';
+
 const url = (path: string) => new URL(path, site.url).href;
 
 /** Every public page. */
