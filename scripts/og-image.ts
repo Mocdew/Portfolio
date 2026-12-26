@@ -1,4 +1,4 @@
-// Renders static/og.png, the 1200×630 card shown when the site is shared on LinkedIn, X, etc.
+// Renders public/og.png, the 1200×630 card shown when the site is shared on LinkedIn, X, etc.
 // Run after changing the name, role or description:  pnpm og
 // Uses Playwright's Chromium; set PW_CHANNEL=chrome (or msedge) to use an installed browser.
 import { readFileSync } from 'node:fs';
@@ -45,6 +45,6 @@ const browser = await chromium.launch({ channel: process.env.PW_CHANNEL });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(html, { waitUntil: 'load' });
 await page.evaluate(() => document.fonts.ready);
-await page.screenshot({ path: 'static/og.png' });
+await page.screenshot({ path: 'public/og.png' });
 await browser.close();
-console.log('wrote static/og.png');
+console.log('wrote public/og.png');

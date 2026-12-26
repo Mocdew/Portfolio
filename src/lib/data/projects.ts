@@ -19,9 +19,9 @@ export type Project = {
 	category: Category;
 	/** Featured projects get the full-width card at the top of the list. */
 	featured?: boolean;
-	/** Has a long-form write-up at /projects/<slug> (src/routes/projects/<slug>/+page.svelte). */
+	/** Has a long-form write-up at /projects/<slug> (src/app/projects/<slug>/page.tsx). */
 	caseStudy?: boolean;
-	/** A real chart or screenshot from the project, served from /static/projects. `srcLight` is
+	/** A real chart or screenshot from the project, served from /public/projects. `srcLight` is
 	 * the same image for the light theme, at the same size. */
 	image?: { src: string; srcLight?: string; alt: string; width: number; height: number };
 	/** Optional interactive UI specimen shown inside the card on the home page. */
@@ -45,7 +45,7 @@ const gh = (repo: string) => `https://github.com/Mocdew/${repo}`;
 
 export const lendTrialUrl = 'https://mocdew.github.io/LendTrial/';
 
-// Case studies are static routes under src/routes/projects/, so the path is typed as one of them.
+// Case studies are static routes under src/app/projects/, so the path is typed as one of them.
 export const caseStudyHref = (p: Pick<Project, 'slug'>) =>
 	`/projects/${p.slug}` as
 		| '/projects/recoup'

@@ -6,7 +6,7 @@ bun.lock
 bun.lockb
 
 # Miscellaneous
-/static/
+/public/
 
 # Impeccable design-tool working files
 /.impeccable/

@@ -1,8 +1,8 @@
 ---
 version: 1
 slug: "src-routes-page-svelte"
-primary_target: "src/routes/+page.svelte"
-related_targets: ["src/routes/+layout.svelte","src/routes/layout.css"]
+primary_target: "src/app/page.tsx"
+related_targets: ["src/app/layout.tsx","src/app/globals.css"]
 ---
 
 # Home page (and site shell)

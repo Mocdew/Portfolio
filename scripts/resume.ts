@@ -1,4 +1,4 @@
-// Renders static/Olumide_Erinfolami_Resume.pdf, the one-page résumé the web CV links to.
+// Renders public/Olumide_Erinfolami_Resume.pdf, the one-page résumé the web CV links to.
 // Edit the copy below, then run:  pnpm resume
 // Name, contact details, the job title, dates and project links come from src/lib/data/, so they
 // stay in step with the site. Copy strings are HTML: use <b> for emphasis and &amp; for "&".
@@ -9,7 +9,7 @@ import { chromium } from '@playwright/test';
 import { projects } from '../src/lib/data/projects.ts';
 import { education, experience, site } from '../src/lib/data/site.ts';
 
-const out = process.argv[2] ?? 'static/Olumide_Erinfolami_Resume.pdf';
+const out = process.argv[2] ?? 'public/Olumide_Erinfolami_Resume.pdf';
 
 const summary =
 	'Machine Learning Engineer focused on fintech and tabular ML: credit risk, payments, financial crime and forecasting. I build calibrated models tied to cost-based decisions, explain every prediction, and ship them as tested software.';

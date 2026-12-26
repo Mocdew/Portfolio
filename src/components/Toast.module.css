@@ -1,0 +1,9 @@
+.toast {
+	animation: rise 180ms ease-out;
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}

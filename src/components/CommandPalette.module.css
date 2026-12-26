@@ -1,0 +1,7 @@
+.palette::backdrop {
+	background: rgb(10 10 10 / 0.35);
+	backdrop-filter: blur(6px);
+}
+.palette kbd {
+	font-family: var(--font-mono);
+}

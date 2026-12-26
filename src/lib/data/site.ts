@@ -6,7 +6,7 @@ export const site = {
 	focus: 'Applied ML for fintech',
 	location: 'Lagos, Nigeria',
 	// Production address; used for canonical and social-preview URLs and the sitemap. If a custom
-	// domain is added, update this and the Sitemap line in static/robots.txt.
+	// domain is added, update this and the Sitemap line in public/robots.txt.
 	url: 'https://olumide-erinfolami.vercel.app',
 	description:
 		'I build credit, payments and anti-fraud models for fintech, and ship them as tested software.',

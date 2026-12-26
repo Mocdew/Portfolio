@@ -1,0 +1,80 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "files": [
+          "scripts/project-designs.ts"
+        ],
+        "createdAt": "2026-12-26T10:15:52.663Z",
+        "reason": "Claude triage: DESIGN.md typography specifies Geist Variable and Geist Mono Variable; same families, static alias in an image script"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "files": [
+          "scripts/project-designs.ts"
+        ],
+        "createdAt": "2026-12-26T10:15:52.684Z",
+        "reason": "Claude triage: DESIGN.md typography specifies Geist Variable and Geist Mono Variable; same families, static alias in an image script"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "geist",
+        "files": [
+          "scripts/project-designs.ts"
+        ],
+        "createdAt": "2026-12-26T10:15:52.699Z",
+        "reason": "Claude triage: DESIGN.md typography specifies Geist Variable and Geist Mono Variable; same families, static alias in an image script"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "geist mono",
+        "files": [
+          "scripts/project-designs.ts"
+        ],
+        "createdAt": "2026-12-26T10:15:52.713Z",
+        "reason": "Claude triage: DESIGN.md typography specifies Geist Variable and Geist Mono Variable; same families, static alias in an image script"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "files": [
+          "scripts/og-image.ts"
+        ],
+        "createdAt": "2026-12-26T10:15:52.727Z",
+        "reason": "Claude triage: DESIGN.md typography specifies Geist Variable and Geist Mono Variable; same families, static alias in an image script"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "files": [
+          "scripts/og-image.ts"
+        ],
+        "createdAt": "2026-12-26T10:15:52.744Z",
+        "reason": "Claude triage: DESIGN.md typography specifies Geist Variable and Geist Mono Variable; same families, static alias in an image script"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "geist",
+        "files": [
+          "scripts/og-image.ts"
+        ],
+        "createdAt": "2026-12-26T10:15:52.759Z",
+        "reason": "Claude triage: DESIGN.md typography specifies Geist Variable and Geist Mono Variable; same families, static alias in an image script"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "geist mono",
+        "files": [
+          "scripts/og-image.ts"
+        ],
+        "createdAt": "2026-12-26T10:15:52.773Z",
+        "reason": "Claude triage: DESIGN.md typography specifies Geist Variable and Geist Mono Variable; same families, static alias in an image script"
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-// Renders dual-theme (dark + light) product UI cards into static/projects/<slug>[-light].webp.
+// Renders dual-theme (dark + light) product UI cards into public/projects/<slug>[-light].webp.
 // Run with: pnpm designs
 // Uses Playwright's Chromium; set PW_CHANNEL=chrome (or msedge) if needed.
 import { execFileSync } from 'node:child_process';
@@ -679,7 +679,7 @@ try {
 			const pngPath = join(tmp, `${slug}-${theme}.png`);
 			const outPath = join(
 				root,
-				`static/projects/${slug}${theme === 'light' ? '-light' : ''}.webp`
+				`public/projects/${slug}${theme === 'light' ? '-light' : ''}.webp`
 			);
 			await page.setContent(shell(theme, render()), { waitUntil: 'load' });
 			await page.evaluate(() => document.fonts.ready);
