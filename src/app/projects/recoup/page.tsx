@@ -1,8 +1,13 @@
 import { BarChart } from '@/components/case-study/BarChart';
 import { Flow } from '@/components/case-study/Flow';
 import { SectionHeading } from '@/components/SectionHeading';
+import { ConsoleFigure } from '@/components/case-study/ConsoleFigure';
 import { CaseStudy } from '@/components/case-study/CaseStudy';
+import { RecoupWalkthrough } from '@/components/case-study/RecoupWalkthrough';
+import { projects } from '@/lib/data/projects';
 import { caseStudyMetadata } from '@/lib/metadata';
+
+const consoleVisual = projects.find((p) => p.slug === 'recoup')?.image;
 
 const summary =
 	'When a subscription payment fails, most businesses retry on a fixed timetable. Recoup works out the best moment to retry each payment, when to stop, and refuses to go live until the evidence says it is actually better. Built during my machine learning internship at Notzero Technologies.';
@@ -40,6 +45,10 @@ const gate = [
 export default function Recoup() {
 	return (
 		<CaseStudy slug="recoup" summary={summary}>
+			<section id="try-it" aria-labelledby="try-it-heading">
+				<SectionHeading id="try-it" title="Try the planner and rollout gate" />
+				<RecoupWalkthrough />
+			</section>
 			<section id="problem" aria-labelledby="problem-heading">
 				<SectionHeading id="problem" title="The problem" />
 				<p>
@@ -202,6 +211,10 @@ export default function Recoup() {
 					jobs (retrain, plan, gate) and an operator console where you can see the gate's verdict,
 					every logged decision, and why the planner chose a particular delay for an invoice.
 				</p>
+				<ConsoleFigure image={consoleVisual}>
+					Operator console design comparing the closed-form retry planner against the fixed ladder
+					and tracking the 45-day doubly-robust deployment gate.
+				</ConsoleFigure>
 			</section>
 
 			<section id="limits" aria-labelledby="limits-heading">

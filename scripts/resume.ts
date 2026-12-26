@@ -21,14 +21,14 @@ const skills = [
 	],
 	[
 		'Tech Stack',
-		'scikit-learn, LightGBM, XGBoost, CatBoost, Optuna, SHAP, PyTorch, statsmodels, arch, SciPy, NetworkX, pandas, Flask, FastAPI, React, Streamlit, pytest, GitHub Actions (CI), Docker, Claude API'
+		'scikit-learn, LightGBM, XGBoost, CatBoost, Optuna, SHAP, PyTorch, statsmodels, arch, SciPy, NetworkX, pandas, Flask, FastAPI, React, SvelteKit, SQLite, Streamlit, pytest, GitHub Actions (CI), Docker, Claude API'
 	]
 ];
 
 const job = {
 	...experience[0],
 	bullets: [
-		'Built <b><a href="https://github.com/Mocdew/Recoup">Recoup</a></b>, a failed-payment recovery system that decides when to retry a failed subscription payment, how many times, and when to ask for a new card, replacing the fixed “retry after 1, 3 and 7 days” rule.',
+		`Built <b><a href="${site.url}/projects/recoup">Recoup</a></b> (<a href="https://recoup-zeta-ten.vercel.app/">Demo</a>), a failed-payment recovery system that decides when to retry a failed subscription payment, how many times, and when to ask for a new card, replacing the fixed “retry after 1, 3 and 7 days” rule.`,
 		'Modeled each customer’s chance of paying at each retry time with a hierarchical mixture-cure hazard model in Python and SciPy, sharing strength across merchants so small businesses with little history still get good estimates.',
 		'In simulation, recovered <b>31% more revenue per failed payment</b> than the fixed rule ($15.93 vs. $12.12), with gains of 20–35% across six stress-test scenarios and +19% for small merchants.',
 		'Wrote an exact planner that values every retry schedule in closed form, logged Thompson-sampling exploration for doubly-robust off-policy evaluation, and shipped an ops CLI, a FastAPI + React console and a rollout safety gate.'
@@ -74,10 +74,10 @@ const projectEntries = [
 	},
 	{
 		slug: 'lendtrial',
-		title: 'LendTrial: Loan Policy Testing Tool',
-		stack: 'TypeScript, SvelteKit, Python',
+		title: 'LendTrial: Credit Policy Replay &amp; Pilot Monitor',
+		stack: 'TypeScript, SvelteKit, SQLite, Python',
 		bullets: [
-			'Replays a loan-limit change on the same applicants and simulates a randomized rollout with a pause rule.'
+			'Replays repeat-loan cap changes on historical snapshots (with pinned <i>Can I borrow.ai</i> scores and CSV audit exports), assigns live borrowers across policy arms, and tracks first-payment misses with pause guardrails.'
 		]
 	},
 	{
@@ -131,14 +131,14 @@ const html = `<!doctype html>
 	h1 { font-size: 22pt; line-height: 1.2; color: #1f3864; text-align: center; }
 	.role { margin-top: 2px; font-size: 12pt; line-height: 1.2; color: #555; text-align: center; }
 	h2 {
-		margin: 7px 0 3px; padding-bottom: 2px; border-bottom: 1px solid #8fa4c8;
+		margin: 5.5px 0 2.5px; padding-bottom: 2px; border-bottom: 1px solid #8fa4c8;
 		font-size: 1.07em; letter-spacing: 0.06em; text-transform: uppercase; color: #1f3864;
 	}
 	.summary { text-align: justify; }
 	dl { display: grid; grid-template-columns: 86px 1fr; row-gap: 3px; }
 	dt { font-weight: bold; color: #1f3864; }
-	.item { margin-top: 5px; }
-	.item + .item { margin-top: 6px; }
+	.item { margin-top: 4.5px; }
+	.item + .item { margin-top: 5px; }
 	.row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 	.row > :last-child { white-space: nowrap; color: #333; }
 	.row a { color: #333; }

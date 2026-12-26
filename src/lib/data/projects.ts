@@ -24,6 +24,8 @@ export type Project = {
 	/** A real chart or screenshot from the project, served from /public/projects. `srcLight` is
 	 * the same image for the light theme, at the same size. */
 	image?: { src: string; srcLight?: string; alt: string; width: number; height: number };
+	/** Optional interactive UI specimen shown inside the card on the home page. */
+	specimen?: 'sentinel' | 'credipulse';
 	private?: boolean;
 	/** Kept for the CV and old links, but left off the home page and the quick menu. */
 	archived?: boolean;
@@ -66,7 +68,14 @@ export const projects: Project[] = [
 		links: { github: gh('Can-I-Borrow') },
 		featured: true,
 		category: 'Credit risk',
-		caseStudy: true
+		caseStudy: true,
+		image: {
+			src: '/projects/can-i-borrow.webp',
+			srcLight: '/projects/can-i-borrow-light.webp',
+			alt: 'Can I borrow.ai underwriter review console showing a 10.1% calibrated default probability against the 8.5% cost-tuned cutoff alongside TreeSHAP adverse-action reason bars.',
+			width: 1200,
+			height: 640
+		}
 	},
 	{
 		slug: 'recoup',
@@ -97,7 +106,14 @@ export const projects: Project[] = [
 		featured: true,
 		category: 'Payments',
 		caseStudy: true,
-		private: true
+		private: true,
+		image: {
+			src: '/projects/recoup.webp',
+			srcLight: '/projects/recoup-light.webp',
+			alt: 'Recoup operator console comparing $15.93 recovered per failed invoice against $12.12 for the fixed 1/3/7-day ladder, alongside the 45-day rollout gate switching on Day 42.',
+			width: 1200,
+			height: 640
+		}
 	},
 	{
 		slug: 'sentinel',
@@ -118,7 +134,8 @@ export const projects: Project[] = [
 		tags: ['LightGBM', 'Isolation Forest', 'NetworkX', 'SHAP', 'Streamlit', 'pytest'],
 		links: { github: gh('Sentinel') },
 		featured: true,
-		category: 'Financial crime'
+		category: 'Financial crime',
+		specimen: 'sentinel'
 	},
 	{
 		slug: 'paytrace',
@@ -150,13 +167,20 @@ export const projects: Project[] = [
 		pitch:
 			'Replay two loan limits on the same applicants, then simulate a careful rollout that pauses itself if missed payments start to climb. Every decision exports to a CSV audit trail. Try it in the browser with sample data, or load scores from Can I borrow.ai.',
 		description:
-			'Compare two repeat-loan caps on the same applications, then simulate a randomized rollout. The console tracks offers, funding and first-payment misses and can pause candidate offers at a preset threshold. Try the synthetic demo or load reference scores exported from Can I borrow.ai.',
-		metrics: ['policy replay', 'rollout simulation', 'CSV audit export'],
-		tags: ['Credit policy', 'Experiment design', 'SvelteKit', 'Python'],
+			'Compare two repeat-loan caps on historical application snapshots, assign eligible live borrowers across control and candidate policies, and monitor funding and first-payment misses in SQLite with pause guardrails and CSV audit exports. Try the synthetic browser demo or score snapshots through Can I borrow.ai.',
+		metrics: ['policy replay', 'live pilot monitor', 'CSV audit export'],
+		tags: ['Credit policy', 'Experiment design', 'SvelteKit', 'SQLite', 'Python'],
 		links: { github: gh('LendTrial'), demo: lendTrialUrl },
 		featured: true,
 		category: 'Credit risk',
-		caseStudy: true
+		caseStudy: true,
+		image: {
+			src: '/projects/lendtrial.webp',
+			srcLight: '/projects/lendtrial-light.webp',
+			alt: 'LendTrial policy sandbox comparing ₦50,000 and ₦75,000 repeat-loan caps before launch and tracking Day 54 first-payment miss rates against a 5 percentage point pause rule.',
+			width: 1200,
+			height: 640
+		}
 	},
 	{
 		slug: 'dsn-hackathon',
@@ -195,7 +219,15 @@ export const projects: Project[] = [
 		metrics: ['exact reason codes', 'money-based cutoffs', 'DeLong-tested challenger'],
 		tags: ['Scorecard / WOE', 'LightGBM', 'SHAP', 'Flask', 'JavaScript'],
 		links: { github: gh('CrediPulse-Explainable-Credit-Scoring-Platform') },
-		category: 'Credit risk'
+		category: 'Credit risk',
+		specimen: 'credipulse',
+		image: {
+			src: '/projects/credipulse.webp',
+			srcLight: '/projects/credipulse-light.webp',
+			alt: 'CrediPulse scorecard dashboard showing signed WOE feature points summing to 632 alongside money-based loan-band cutoffs and auto-generated adverse-action reasons.',
+			width: 1200,
+			height: 640
+		}
 	},
 	{
 		slug: 'naira-volatility',
@@ -339,6 +371,13 @@ export const projects: Project[] = [
 		links: {},
 		category: 'Product',
 		private: true,
+		image: {
+			src: '/projects/tax-draft-assistant.webp',
+			srcLight: '/projects/tax-draft-assistant-light.webp',
+			alt: 'Tax Draft Assistant verification view pairing a highlighted NGN 1,800,000 rent receipt span against an unconfirmed NGN 1,800,800 OCR suggestion.',
+			width: 1200,
+			height: 640
+		},
 		archived: true
 	}
 ];

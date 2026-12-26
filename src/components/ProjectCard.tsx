@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { caseStudyHref, type Project } from '@/lib/data/projects';
+import { ScorecardWalkthrough } from './case-study/ScorecardWalkthrough';
+import { SentinelWalkthrough } from './case-study/SentinelWalkthrough';
 import { Icon } from './Icon';
 import { ProjectPreview } from './ProjectPreview';
 
@@ -66,7 +68,7 @@ export function ProjectCard({
 			{project.legacySlug && (
 				<span id={project.legacySlug} aria-hidden="true" className="block h-0" />
 			)}
-			{featured && project.image && (
+			{featured && project.image && !preview && (
 				<div className="mb-5">
 					<Figure image={project.image} />
 				</div>
@@ -121,7 +123,7 @@ export function ProjectCard({
 								<p className="mt-3 text-[0.93rem] leading-relaxed text-muted">
 									{project.description}
 								</p>
-								{project.metrics.length && (
+								{project.metrics.length > 0 && (
 									<ul className="mt-4 flex flex-wrap gap-2" aria-label="Results">
 										{project.metrics.map((metric) => (
 											<li
@@ -143,6 +145,11 @@ export function ProjectCard({
 										</li>
 									))}
 								</ul>
+								{project.image && preview && (
+									<div className="mt-4">
+										<Figure image={project.image} />
+									</div>
+								)}
 							</details>
 						</>
 					) : (
@@ -152,6 +159,22 @@ export function ProjectCard({
 					)}
 				</div>
 			</div>
+			{project.specimen && (
+				<details className="group/specimen mt-4">
+					<summary className="-my-2 inline-flex cursor-pointer list-none items-center gap-1.5 py-2 text-sm font-medium text-fg select-none hover:text-accent [&::-webkit-details-marker]:hidden">
+						<span
+							className="inline-flex transition-transform duration-300 ease-out-expo group-open/specimen:rotate-90"
+							aria-hidden="true"
+						>
+							<Icon name="arrow-right" size={13} />
+						</span>{' '}
+						Try interactive UI
+					</summary>
+					<div className="mt-3">
+						{project.specimen === 'sentinel' ? <SentinelWalkthrough /> : <ScorecardWalkthrough />}
+					</div>
+				</details>
+			)}
 			{(links.length > 0 || project.caseStudy) && (
 				<div
 					className={`flex flex-wrap items-center gap-x-4 gap-y-2 text-sm ${featured ? 'mt-auto justify-end pt-5' : 'mt-3'}`}

@@ -36,6 +36,21 @@ describe('projects', () => {
 			expect(p.tags.length, p.slug).toBeGreaterThan(0);
 		}
 	});
+
+	it('serves every referenced project design image from public/projects', () => {
+		for (const p of projects) {
+			if (!p.image) continue;
+			expect(existsSync(`public${p.image.src}`), `${p.slug}: ${p.image.src}`).toBe(true);
+			if (p.image.srcLight) {
+				expect(existsSync(`public${p.image.srcLight}`), `${p.slug}: ${p.image.srcLight}`).toBe(
+					true
+				);
+			}
+			expect(p.image.width, p.slug).toBeGreaterThan(0);
+			expect(p.image.height, p.slug).toBeGreaterThan(0);
+			expect(p.image.alt.length, p.slug).toBeGreaterThan(10);
+		}
+	});
 });
 
 describe('renderAscii', () => {

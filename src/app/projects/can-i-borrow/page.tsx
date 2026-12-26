@@ -2,9 +2,12 @@ import { BarChart } from '@/components/case-study/BarChart';
 import { Flow } from '@/components/case-study/Flow';
 import { SectionHeading } from '@/components/SectionHeading';
 import { ApplicantWalkthrough } from '@/components/case-study/ApplicantWalkthrough';
-import { lendTrialUrl } from '@/lib/data/projects';
+import { lendTrialUrl, projects } from '@/lib/data/projects';
+import { ConsoleFigure } from '@/components/case-study/ConsoleFigure';
 import { CaseStudy } from '@/components/case-study/CaseStudy';
 import { caseStudyMetadata } from '@/lib/metadata';
+
+const consoleVisual = projects.find((p) => p.slug === 'can-i-borrow')?.image;
 
 const summary =
 	'A loan default risk engine trained on 255,000 consumer loans. It gives an underwriter an honest probability that a borrower will default, a recommendation priced in money, and the top reasons behind every decision, with the attributes the law forbids kept out of the model.';
@@ -220,6 +223,10 @@ export default function CanIBorrow() {
 						sensitivity, portfolio scoring and the model card.
 					</li>
 				</ul>
+				<ConsoleFigure image={consoleVisual}>
+					Underwriter review view pairing the calibrated default risk and cost-tuned cutoff with
+					exact TreeSHAP adverse-action attributions.
+				</ConsoleFigure>
 			</section>
 
 			<section id="limits" aria-labelledby="limits-heading">
