@@ -1,4 +1,4 @@
-// Shared by the blog pages and the server-side post loader in $lib/server/posts.ts.
+// Shared by the blog pages and the post loader in posts.ts.
 
 /** Frontmatter at the top of every file in src/content/blog. */
 export type PostMeta = {
@@ -10,7 +10,7 @@ export type PostMeta = {
 	tags: string[];
 	/** Drafts show up in `pnpm dev` but are left out of the build. */
 	draft?: boolean;
-	/** Link-preview image for LinkedIn, X etc.: a 1200×630 PNG or JPG under /static, e.g.
+	/** Link-preview image for LinkedIn, X etc.: a 1200×630 PNG or JPG under /public, e.g.
 	 * /blog/<slug>/preview.png. Without one, the site-wide /og.png is used. */
 	image?: string;
 	/** Describes `image` for screen readers. Required when `image` is set. */

@@ -1,0 +1,6 @@
+/* One column on phones; the inline column count only applies from the sm breakpoint. */
+@media (width < 40rem) {
+	.flow {
+		grid-template-columns: 1fr !important;
+	}
+}

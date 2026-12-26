@@ -29,7 +29,7 @@ He builds machine learning for fintech and ships it as software: APIs, tests and
 
 ## Capabilities and Constraints
 
-- SvelteKit 2 + Svelte 5, Tailwind CSS v4, prerendered and hosted on Vercel.
+- Next.js 16 (App Router) + React 19, Tailwind CSS v4, prerendered and hosted on Vercel.
 - Playwright e2e tests (with axe accessibility checks) and Vitest unit tests must keep passing.
 - Requested features (confirmed): animated stat counters from real metrics, project filter chips, an interactive hero, scroll reveals and page transitions.
 
@@ -43,8 +43,8 @@ He builds machine learning for fintech and ships it as software: APIs, tests and
 
 - Projects, metrics and descriptions: `src/lib/data/projects.ts`.
 - Experience, education and skills: `src/lib/data/site.ts`.
-- Real charts and screenshots: `static/projects/*.webp`, blog figures under `static/blog/`.
-- Résumé PDF: `static/Olumide_Erinfolami_Resume.pdf`.
+- Real charts and screenshots: `public/projects/*.webp`, blog figures under `public/blog/`.
+- Résumé PDF: `public/Olumide_Erinfolami_Resume.pdf`.
 - No testimonials, client logos or headshot exist. Do not invent them.
 
 ## Product Principles

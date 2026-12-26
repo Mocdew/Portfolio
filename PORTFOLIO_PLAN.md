@@ -1,5 +1,8 @@
 # Portfolio Build Plan
 
+> This is the original plan, kept for history. The site was first built with SvelteKit and moved to Next.js in
+> December 2026; see README.md for the current stack.
+
 Reference site: <https://devuthman.vercel.app/>
 Goal: a fast, dark, terminal-style developer portfolio with a project showcase, a built-in blog, a résumé download and a "why hire me" page. It uses the reference site's structure and feel, with our own content and code.
 

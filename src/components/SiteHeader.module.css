@@ -1,0 +1,9 @@
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+	.dock li:hover a {
+		scale: 1.08;
+	}
+	.dock li:has(+ li:hover) a,
+	.dock li:hover + li a {
+		scale: 1.03;
+	}
+}

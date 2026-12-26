@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { renderAscii } from '$lib/ascii';
+import { renderAscii } from '@/lib/ascii';
 import { projects } from './projects';
 import { site } from './site';
 
@@ -26,7 +26,7 @@ describe('projects', () => {
 
 	it('has a route for every project marked as a case study', () => {
 		for (const p of projects.filter((p) => p.caseStudy)) {
-			expect(existsSync(`src/routes/projects/${p.slug}/+page.svelte`), p.slug).toBe(true);
+			expect(existsSync(`src/app/projects/${p.slug}/page.tsx`), p.slug).toBe(true);
 		}
 	});
 

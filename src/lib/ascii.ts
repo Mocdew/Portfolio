@@ -1,6 +1,6 @@
 // "ANSI Shadow" figlet glyphs. Each glyph is 6 rows of equal width.
 // Add letters here if the name changes (generate with: figlet -f "ANSI Shadow" X).
-// Plain TS (no Svelte) so scripts/og-image.ts can import it too.
+// Plain TS so scripts/og-image.ts can import it too.
 const GLYPHS: Record<string, string[]> = {
 	D: ['██████╗ ', '██╔══██╗', '██║  ██║', '██║  ██║', '██████╔╝', '╚═════╝ '],
 	E: ['███████╗', '██╔════╝', '█████╗  ', '██╔══╝  ', '███████╗', '╚══════╝'],

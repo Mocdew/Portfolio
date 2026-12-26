@@ -1,0 +1,85 @@
+.pv {
+	--ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Held at the start until the preview is in view. */
+.pv[data-play='armed'] .a,
+.pv[data-play='armed'] .p {
+	opacity: 0;
+}
+.pv[data-play='armed'] .g {
+	transform: scaleX(0);
+}
+.pv[data-play='armed'] .dr {
+	stroke-dashoffset: 1;
+}
+.g {
+	transform-origin: left center;
+}
+.dr {
+	stroke-dasharray: 1;
+}
+.pv[data-play='run'] .a {
+	animation: rise 700ms var(--ease) var(--d, 0ms) both;
+}
+.pv[data-play='run'] .p {
+	animation: pop 600ms var(--ease) var(--d, 0ms) both;
+}
+.pv[data-play='run'] .g {
+	animation: grow 1100ms var(--ease) var(--d, 0ms) both;
+}
+.pv[data-play='run'] .dr {
+	animation: draw 1400ms var(--ease) var(--d, 0ms) both;
+}
+/* The PayTrace dot runs along the line once, then rests on the bank. */
+.t {
+	left: 84%;
+}
+.pv[data-play='run'] .t {
+	animation: travel 1300ms var(--ease) 400ms both;
+}
+/* The flagged Sentinel row lights up after the scan passes it. */
+.flag {
+	background: var(--color-panel);
+	outline: 1px solid color-mix(in srgb, var(--color-fg) 20%, transparent);
+}
+.pv[data-play='run'] .flag {
+	animation:
+		rise 700ms var(--ease) var(--d, 0ms) both,
+		flag 500ms ease-out 1100ms both;
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+@keyframes pop {
+	from {
+		opacity: 0;
+		transform: scale(0.85);
+	}
+}
+@keyframes grow {
+	from {
+		transform: scaleX(0);
+	}
+}
+@keyframes draw {
+	from {
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes travel {
+	from {
+		left: 16%;
+	}
+}
+@keyframes flag {
+	from {
+		background: transparent;
+		outline-color: transparent;
+	}
+}
