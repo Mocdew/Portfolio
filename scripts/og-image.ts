@@ -3,42 +3,37 @@
 // Uses Playwright's Chromium; set PW_CHANNEL=chrome (or msedge) to use an installed browser.
 import { readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { renderAscii } from '../src/lib/ascii.ts';
 import { site } from '../src/lib/data/site.ts';
 
-const font = (pkg: string, file: string) =>
-	readFileSync(`node_modules/@fontsource-variable/${pkg}/files/${file}`).toString('base64');
+const base64 = (path: string) => readFileSync(path).toString('base64');
+const geist = base64('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2');
+const hurricane = base64('src/assets/fonts/hurricane-400-latin.woff2');
+const icon = base64('src/app/icon.svg');
 
 const escape = (s: string) =>
 	s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
+// The same page as the site: white paper, the signed name over its slate underline, one sentence.
 const html = `<!doctype html>
 <html><head><meta charset="utf-8"><style>
-	@font-face { font-family: 'Geist Mono'; src: url(data:font/woff2;base64,${font('geist-mono', 'geist-mono-latin-wght-normal.woff2')}); font-weight: 100 900; }
-	@font-face { font-family: 'Geist'; src: url(data:font/woff2;base64,${font('geist', 'geist-latin-wght-normal.woff2')}); font-weight: 100 900; }
+	@font-face { font-family: 'Geist'; src: url(data:font/woff2;base64,${geist}); font-weight: 100 900; }
+	@font-face { font-family: 'Hurricane'; src: url(data:font/woff2;base64,${hurricane}); }
 	* { margin: 0; box-sizing: border-box; }
 	body {
-		width: 1200px; height: 630px; padding: 64px 72px;
-		background: #050404; color: #e4e0e0; font-family: 'Geist Mono', ui-monospace, Menlo, monospace;
+		width: 1200px; height: 630px; padding: 64px 80px 56px;
+		background: #ffffff; color: #121212; font-family: 'Geist', sans-serif;
 		display: flex; flex-direction: column; justify-content: space-between;
-		background-image: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(255 255 255 / 0.025) 3px);
-		border: 1px solid #1f1c1c;
 	}
-	.kicker { font-size: 20px; letter-spacing: 0.3em; text-transform: uppercase; color: #9a9494; }
-	.kicker b { color: #f2b84b; font-weight: 500; }
-	pre {
-		font-family: Menlo, 'Geist Mono', monospace; font-size: 25px; line-height: 1.05;
-		text-shadow: -2px 0 rgb(255 70 70 / 0.45), 2px 0 rgb(70 200 255 / 0.45);
-	}
-	.desc { font-family: 'Geist', sans-serif; font-size: 27px; line-height: 1.45; color: #cfcaca; max-width: 940px; }
-	.foot { display: flex; justify-content: space-between; font-size: 20px; color: #5f5959; }
-	.foot span:first-child { color: #9a9494; }
-	.cursor { color: #f2b84b; }
+	.name { position: relative; width: max-content; font: 400 158px/0.95 'Hurricane', cursive; white-space: nowrap; }
+	.name svg { position: absolute; left: 1%; bottom: -26px; width: 98%; height: 22px; overflow: visible; }
+	.desc { font-size: 40px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; max-width: 960px; text-wrap: balance; }
+	.foot { display: flex; align-items: center; gap: 20px; padding-top: 32px; border-top: 2px solid #e3e7eb; font-size: 26px; color: #55595e; }
+	.foot b { color: #121212; font-weight: 600; }
+	.foot span { margin-left: auto; }
 </style></head><body>
-	<div class="kicker">${escape(site.role)} <b>·</b> fintech</div>
-	<pre>${escape(renderAscii(site.asciiName) ?? site.name)}</pre>
+	<div class="name">${escape(site.name)}<svg viewBox="0 0 600 12" preserveAspectRatio="none"><path d="M3 9 C 140 5, 300 3, 450 5 S 575 8, 597 5" fill="none" stroke="#0e1a24" stroke-width="3.5" stroke-linecap="round"/></svg></div>
 	<p class="desc">${escape(site.description)}</p>
-	<div class="foot"><span>${escape(site.name)}<span class="cursor">▍</span></span><span>${escape(new URL(site.url).host)}</span></div>
+	<div class="foot"><img src="data:image/svg+xml;base64,${icon}" width="64" height="64" alt=""><b>${escape(site.role)}</b><span>${escape(new URL(site.url).host)}</span></div>
 </body></html>`;
 
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL });

@@ -275,11 +275,15 @@ Solid, rounded and quiet until touched.
 ### Navigation
 
 - **Header pill:** sticky 12px to 16px from the top, 56px tall, frosted paper with hairline border and Float shadow. Signed name at left (hover turns it accent), then Projects, Blog, CV, Contact as 36px pill links in muted; hover fills panel and turns ink. The current section shows a 4px signal dot under the label. Links swell like a dock under the pointer (1.08 for the hovered link, 1.03 for neighbours; off under reduced motion). The theme switch (light, dark, system) and an ink ⌘K pill close the row.
-- **Footer:** centred, muted, 44px round icon links that rise 2px on hover, and a ⌘K hint.
+- **Footer:** centred, muted, the logo mark at 44px on top, then 44px round icon links that rise 2px on hover, and a ⌘K hint.
 
 ### Signature
 
 The name in Hurricane with a slate SVG underline. On the first home visit in a session it signs itself: a left-to-right clip wipe over 1.7s on cubic-bezier(0.45, 0.05, 0.3, 1), then the underline draws in over 0.9s on the expo ease. Later visits show it already signed.
+
+### Logo
+
+The O of the signature over its slate underline (`src/components/Logo.tsx`, `public/logo.svg`): ink on paper, following the theme. On a slate tile, with a white O and a Night Slate underline, it is the browser and home-screen icon (`src/app/icon.svg`, `src/app/apple-icon.png`), drawn heavier so it reads at 16px. The header keeps the full signed name and does not repeat the mark beside it.
 
 ### Proof Row
 
