@@ -1,144 +1,142 @@
 ---
 name: Olumide Erinfolami
-description: A plain white page, signed by hand, where the proof is set in bold numbers inside plain sentences.
+description: A black page of small, quiet type, where the only loud things are the work and the stickers.
 colors:
-  paper: '#ffffff'
-  panel: '#f0f3f6'
-  hairline: '#e3e7eb'
-  ink: '#121212'
-  muted: '#55595e'
-  dim: '#686c72'
-  slate: '#0e1a24'
-  night-paper: '#121212'
-  night-panel: '#0e1a24'
-  night-hairline: '#24303a'
-  night-ink: '#eeeeee'
-  night-muted: '#a6abb0'
-  night-dim: '#8e949a'
-  night-slate: '#a9bccd'
-  night-slate-signal: '#5f7d96'
+  bg: '#0e0e0e'
+  card: '#151515'
+  panel: '#171717'
+  hairline: 'rgb(255 255 255 / 0.1)'
+  fg: '#ffffff'
+  muted: '#b6b6b6'
+  dim: '#888888'
+  accent: '#35b2f7'
+  mark: '#facc15'
+  on-mark: '#09090b'
+  light-bg: '#ffffff'
+  light-card: '#ffffff'
+  light-panel: '#f6f6f6'
+  light-hairline: 'rgb(0 0 0 / 0.08)'
+  light-fg: '#0e0e0e'
+  light-muted: '#4f4f4f'
+  light-dim: '#707070'
+  light-accent: '#1a6fa8'
+  light-mark: '#fde047'
+  light-on-mark: '#111827'
+  logo: '#0329b4'
 typography:
-  signature:
-    fontFamily: "Hurricane, 'Snell Roundhand', cursive"
-    fontSize: 'clamp(2.6rem, 11.5vw, 6.25rem)'
-    fontWeight: 400
-    lineHeight: 0.95
-    letterSpacing: '0.005em'
-  display:
-    fontFamily: "'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-    fontSize: '2.75rem'
-    fontWeight: 700
-    lineHeight: 1.05
-    letterSpacing: '-0.04em'
-  headline:
-    fontFamily: "'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-    fontSize: '1.65rem'
-    fontWeight: 500
-    lineHeight: 1.25
-    letterSpacing: '-0.02em'
-  proof-number:
-    fontFamily: "'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-    fontSize: '1.55em'
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: '-0.045em'
-    fontFeature: "'tnum'"
   title:
-    fontFamily: "'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-    fontSize: '1.125rem'
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', Roboto, sans-serif"
+    fontSize: 'clamp(2.75rem, 11.3vw, 5rem)'
     fontWeight: 600
-    lineHeight: 1.4
-    letterSpacing: '-0.02em'
+    lineHeight: 0.95
+  headline:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', Roboto, sans-serif"
+    fontSize: 'clamp(2.25rem, 9vw, 4rem)'
+    fontWeight: 600
+    lineHeight: 1.05
+  section:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', Roboto, sans-serif"
+    fontSize: '1.65rem'
+    fontWeight: 600
+    lineHeight: 1.25
+  entry:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', Roboto, sans-serif"
+    fontSize: '21.6px'
+    fontWeight: 600
+    lineHeight: '28px'
+  article:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', Roboto, sans-serif"
+    fontSize: '1.04rem'
+    fontWeight: 400
+    lineHeight: 1.85
   body:
-    fontFamily: "'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-    fontSize: '1.0625rem'
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', Roboto, sans-serif"
+    fontSize: '13.5px'
     fontWeight: 400
-    lineHeight: 1.625
-    fontFeature: "'ss01', 'cv11'"
-  label:
-    fontFamily: "'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-    fontSize: '0.875rem'
-    fontWeight: 500
-    lineHeight: 1.4
-  data:
-    fontFamily: "'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-    fontSize: '0.75rem'
+    lineHeight: '21px'
+  small:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', Roboto, sans-serif"
+    fontSize: '12.48px'
     fontWeight: 400
-    lineHeight: 1.4
+    lineHeight: '21px'
+  stat:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', Roboto, sans-serif"
+    fontSize: '17px'
+    fontWeight: 700
+    letterSpacing: '-0.01em'
     fontFeature: "'tnum'"
+  name:
+    fontFamily: "Georgia, 'Times New Roman', serif"
+    fontSize: '21.6px'
+    fontWeight: 400
+    lineHeight: 1
+  code:
+    fontFamily: "'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    fontSize: '0.85rem'
+    fontWeight: 400
+    lineHeight: 1.6
 rounded:
-  focus: '6px'
-  figure: '12px'
-  card: '16px'
-  pill: '9999px'
+  mark: '3px'
+  focus: '4px'
+  card: '8px'
+  stat: '12px'
+  menu: '16px'
+  pill: '999px'
 spacing:
-  chip-gap: '0.5rem'
-  control-gap: '0.75rem'
-  row: '1.5rem'
-  block: '2.5rem'
-  section: '4rem'
-  gutter-mobile: '1.25rem'
-  gutter: '2rem'
-  column: '48rem'
+  chip-gap: '6px'
+  row: '10px'
+  card-gap: '14px'
+  card: '18px'
+  section: '36px'
+  gutter-mobile: '16px'
+  gutter: '24px'
+  column: '560px'
+  wide: '720px'
 components:
-  button-primary:
-    backgroundColor: '{colors.ink}'
-    textColor: '{colors.paper}'
-    typography: '{typography.label}'
+  button:
+    backgroundColor: '{colors.fg}'
+    textColor: '{colors.bg}'
     rounded: '{rounded.pill}'
     padding: '0 20px'
     height: '44px'
-  button-secondary:
+  chip:
     backgroundColor: 'transparent'
-    textColor: '{colors.ink}'
-    typography: '{typography.label}'
-    rounded: '{rounded.pill}'
-    padding: '0 20px'
-    height: '44px'
-  button-secondary-hover:
-    backgroundColor: '{colors.panel}'
-  filter-chip:
-    backgroundColor: 'transparent'
-    textColor: '{colors.muted}'
-    typography: '{typography.label}'
+    textColor: '{colors.dim}'
     rounded: '{rounded.pill}'
     padding: '0 14px'
-    height: '36px'
-  filter-chip-active:
-    backgroundColor: '{colors.slate}'
-    textColor: '{colors.paper}'
-  metric-chip:
-    backgroundColor: '{colors.paper}'
-    textColor: '{colors.ink}'
+    height: '35px'
+  chip-picked:
+    backgroundColor: '{colors.fg}'
+    textColor: '{colors.bg}'
+  pill:
+    backgroundColor: 'transparent'
+    textColor: '{colors.fg}'
     rounded: '{rounded.pill}'
-    padding: '4px 10px'
-  tag-chip:
-    backgroundColor: '{colors.panel}'
-    textColor: '{colors.muted}'
-    rounded: '{rounded.pill}'
-    padding: '4px 10px'
-  nav-pill:
-    backgroundColor: '{colors.paper}'
-    textColor: '{colors.ink}'
-    rounded: '{rounded.pill}'
-    height: '56px'
-  nav-link:
-    textColor: '{colors.muted}'
-    typography: '{typography.label}'
-    rounded: '{rounded.pill}'
-    padding: '0 12px'
-    height: '36px'
-  nav-link-hover:
-    backgroundColor: '{colors.panel}'
-    textColor: '{colors.ink}'
-  featured-card:
-    backgroundColor: '{colors.paper}'
+    padding: '3px 8px'
+  row:
+    backgroundColor: 'transparent'
+    textColor: '{colors.fg}'
     rounded: '{rounded.card}'
-    padding: '28px'
-  command-palette:
-    backgroundColor: '{colors.paper}'
-    textColor: '{colors.ink}'
+    padding: '10px'
+  row-hover:
+    backgroundColor: '{colors.panel}'
+  work-card:
+    textColor: '#ffffff'
     rounded: '{rounded.card}'
+    padding: '18px'
+    width: '240px'
+    height: '296px'
+  stat:
+    backgroundColor: 'rgb(10 10 10 / 0.56)'
+    textColor: '#ffffff'
+    typography: '{typography.stat}'
+    rounded: '{rounded.stat}'
+    padding: '0 14px'
+    height: '48px'
+  quick-menu:
+    backgroundColor: '{colors.bg}'
+    textColor: '{colors.fg}'
+    rounded: '{rounded.menu}'
     width: '32rem'
 ---
 
@@ -146,185 +144,169 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Signed Ledger"**
+**Creative North Star: "The Stickered Laptop"**
 
-A plain white page that a person signed by hand. The name is written once in a bold brush script and underlined in slate; everything after it is set in one sans, heavy and tightly tracked where it needs to carry weight, quiet grey where it explains. The proof is not in cards or dashboards: it is a number set in bold inside a plain sentence, with a small note saying how it was measured. Structure comes from hairline rules and whitespace, the way a ledger is ruled, not from boxes.
+A plain black laptop lid, covered in stickers that say whose it is. The page is one narrow column of small type in white and greys. Colour turns up in two places only: behind the work, where every project has slow-moving colours of its own, and on the stickers down both sides, which you can pick up and move. The rest stays quiet so that the numbers get read.
 
-Black and white are the main colours; slate (#0e1a24) is the one accent. It marks what is live or chosen (the signature stroke, the availability dot, the active filter, a link under the pointer) and tints the panels, so featured project cards sit on a faint slate wash. Dark mode is the same page at night, not a different world: a soft black page, off-white ink, the panels become slate itself, and the accent lifts to a pale slate-blue so text in it still reads.
+Dark comes first. Light is the same page on white, one press of the half-filled circle away. Printed pages always use the light colours.
 
-Featured projects carry a small moving picture of what they do, played once on entering view and labelled "example".
-
-Motion is a pen, not a show. The name signs itself once per visit, numbers count up once, sections rise into place once. Everything starts visible without JavaScript and goes still under reduced motion. This replaced the earlier monospace terminal look, which is not to return.
+The look follows a reference site its owner picked. The stickers, the moving colours and the code were made for this site. It replaced a white page with a hand-signed name, and before that a monospace terminal; neither is to come back.
 
 **Key Characteristics:**
 
-- White paper and near-black ink as the main colours, neutral greys, slate as the one accent.
-- A hand-signed name (Hurricane) as the only script; Geist for everything else; Geist Mono only for real data.
-- Proof as bold numbers inside sentences, each with how it was measured.
-- Hairline-ruled lists instead of card grids; pills for every control.
-- One exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) behind almost all motion.
+- Black, white and two greys everywhere. Colour belongs to the projects and the stickers.
+- One 560px column of the reader's own system type at 13.5px.
+- Lists are rows: a name on the left, a date or a few words on the right.
+- Every project card shows one number, and the words under it say how it was measured.
+- One yellow highlight, on the one sentence to remember.
 
 ## Colors
 
-Ink and paper with neutral greys, and slate as the single accent: "live, chosen, or here", and the tint behind panels.
+Near-black and white with two greys. Each token has a dark value (the default) and a light one, set in `src/app/globals.css`.
 
 ### Primary
 
-- **Slate** (accent and signal in light): #0e1a24. Links on hover, the active filter chip fill, the focus ring, the caret, the signature underline stroke, the availability and nav "you are here" dots, the timeline dots, the dot-field glow, the email underline wipe. Also aliased as `--color-ok` for the status dot.
-- **Night Slate** (accent in dark): #a9bccd, a pale slate-blue that keeps 4.5:1 for text on the dark page and on slate panels; it fills the active chip under dark text.
-- **Night Slate Signal** (signal in dark): #5f7d96, for strokes, dots and fills without text.
+- **Fg** (white in dark, near-black in light): names, headings, the main button and whatever is picked in a row of chips or tabs.
+- **Accent** (a clear blue): data only. Bars, charts and results in the demos and case studies.
+- **Mark** (marker yellow): the highlighted sentence on the home page, and selected text.
 
 ### Neutral
 
-- **Paper** (bg): the page. Also the text colour on ink buttons.
-- **Panel**: a faint slate wash (#f0f3f6) for featured cards, hover fills, figure backgrounds and inline code. In dark it is slate itself (#0e1a24).
-- **Hairline**: every rule, border and divider, and the resting dot-field.
-- **Ink** (fg): headings, numbers, primary buttons, the signature.
-- **Muted**: body prose, secondary button text, nav links at rest.
-- **Dim**: labels ("Start here", "Featured"), measurement tickets, metadata, list bullets, icons at rest.
+- **Bg**, **Card** and **Panel**: the page, then two small steps up for the player, demos, inline code and a row under the pointer.
+- **Hairline**: every rule and border, as see-through white or black so that it works on any of the three.
+- **Muted**: running text.
+- **Dim**: section labels, dates, notes and links that wait to be reached for.
 
-Dark theme swaps these one-for-one to Night Paper, Night Panel, Night Hairline, Night Ink, Night Muted and Night Dim (`:root[data-theme='dark']`). In dark, dim sits darker than muted; both keep 4.5:1 on bg and panel.
+### Project colours
+
+Each project has eight: four for the top and four deeper ones for the bottom, where the words sit. They drift slowly behind a fine grain. The list is in `src/lib/ink.ts`; a project keeps its colours on its card, on the projects page and on its case study.
 
 ### Named Rules
 
-**The One Colour Rule.** Slate is the only hue. It appears as a stroke, a dot, a hover state, the one chosen chip, and the panel tint; it never becomes a loud section fill. If a second hue seems needed, use weight or ink instead.
+**The Colour Belongs To The Work Rule.** Strong colour sits behind a project or on a sticker. Headings, buttons, chips and links stay black, white and grey.
 
-**The Main Colours Rule.** Black and white carry the page. Slate complements them; it does not replace them as the background in light mode or the ink in either mode.
+**The One Highlight Rule.** The yellow marker goes on one sentence of the home page, once.
 
-**The Two Slates Rule (dark).** Text in the accent uses Night Slate; strokes, dots and fills without text use Night Slate Signal. Never set text in the signal on the page.
+**The Readable Words Rule.** White words sit on the moving colours, so nothing behind them may be brighter than `CAP` in `src/lib/ink.ts`. That keeps the contrast above 4.5:1 at every moment of the movement.
 
 ## Typography
 
-**Signature Font:** Hurricane (self-hosted woff2, with Snell Roundhand, cursive)
-**Display and Body Font:** Geist Variable (with -apple-system, Segoe UI, sans-serif)
-**Data Font:** Geist Mono Variable (with ui-monospace, Menlo)
+**Font:** the reader's own system face (San Francisco on Apple devices)
+**Code Font:** Geist Mono Variable
+**Name Font:** Georgia italic
 
-**Character:** A loose brush signature against a disciplined grotesk. Geist carries all hierarchy by weight and tracking: bold and tight (-0.04em) for headings and numbers, regular and relaxed for prose. Body text sets `ss01` and `cv11` globally.
+**Character:** Small and plain, with one very large line at the top of each inner page. Weight and the two greys do the rest.
 
 ### Hierarchy
 
-- **Signature** (Hurricane 400, clamp(2.6rem, 11.5vw, 6.25rem), 0.95): the person's name, once on the home hero, smaller in the header pill (1.45rem to 1.7rem) and on the CV identity (2.4rem). Never used for anything but the name.
-- **Display** (700, 2rem to 2.75rem, 1.05, -0.04em): section headings, with an optional mono count beside them. Case-study titles use the same weight and tracking at 2.25rem to 3rem.
-- **Headline** (500, 1.35rem to 1.65rem, 1.25, -0.02em): proof sentences on the home page; the number inside is **Proof Number** (700, 1.55em, -0.045em, tabular).
-- **Title** (600, 1.125rem; 1.5rem for featured projects; -0.02em): project names, job roles, post titles.
-- **Body** (400, 1.0625rem, 1.625): hero prose and descriptions in muted. Long-form prose runs 1.7 to 1.75 line-height at max 65ch.
-- **Label** (500, 0.875rem): small sentence-case labels in dim, button text, nav links.
-- **Data** (Geist Mono 400, 0.75rem, tabular): dates, reading times, counts on chips and beside headings. Nothing else.
+- **Title** (600, 44px to 80px, 0.95): the one big line on Projects, Writing, Why hire me and the 404 page.
+- **Headline** (600, 36px to 64px, 1.05): case-study and post titles, and the name on the CV.
+- **Section** (600, 1.65rem, 1.25): headings inside an article. Sub-headings are 1.3rem.
+- **Entry** (600, 21.6px, 28px): a project, post or reason in a list.
+- **Article** (400, 1.04rem, 1.85): posts and case studies, in fg.
+- **Body** (400, 13.5px, 21px): everything else, in muted. Passages of several lines open up to 24.3px.
+- **Small** (400, 12.48px): dates, notes and the footer. Pills are a touch smaller (12.16px).
+- **Stat** (700, 17px, tabular): the number on a project.
 
 ### Named Rules
 
-**The Real Data Rule.** Mono is for values a machine produced: dates, counts, minutes. Never for headings, labels or decoration.
+**The Lowercase Label Rule.** The small labels over a section ("selected work", "toolkit", "experience") are lowercase, dim and body size. Headings that are sentences or names keep their capitals.
 
-**The Number In A Sentence Rule.** A metric is never a stat tile. It is a bold number inside a plain sentence, followed by how it was measured.
+**The Georgia Rule.** Georgia sets the first name in the header and nothing else.
+
+**The Real Data Rule.** Mono is for code and record numbers, never for labels or decoration.
 
 ## Layout
 
-A single left-aligned column, 48rem wide (`max-w-3xl`), with 1.25rem gutters on phones and 2rem from `sm` (640px). Hero prose narrows to 38rem; long prose to 65ch. The CV is the one exception: a full 85rem sheet that splits into a 30% rail and a body column at 54rem.
+One centred column, 560px wide, with 16px either side on phones and 24px from 768px. Home sections sit 36px apart. The project cards start level with the column and run off the right edge of the window, with arrows to move them. In articles, tables, pictures and demos widen to 720px from 768px (`.wide`).
 
-Sections are spaced 4rem apart (`py-16`); the hero opens at 3.5rem to 5rem from the header. Lists are ruled rows with 1.5rem vertical padding between hairlines. Controls sit in wrapping rows with 0.75rem gaps; chips in 0.5rem gaps. Anchor jumps clear the floating header with 5.5rem of scroll padding.
-
-On phones the header collapses to the signed name plus a menu button that opens the command palette; the dot field is hidden; the toolkit's two-column grid (13rem label, values) stacks.
+The stickers hang in the margins from 1041px up. Narrower screens never download them. On phones the menu wraps under the name, and names and notes in a row stack.
 
 ## Elevation & Depth
 
-Flat by default. Depth is reserved for things that float over the page: the header pill and the command palette. The ink call-to-action on the home hero carries a soft lift. Everything else is separated by hairlines and whitespace.
+Flat. Hairlines and space separate things. A shadow means that something lies on top of something else.
 
 ### Shadow Vocabulary
 
-- **Float** (`0 8px 30px rgb(10 10 10 / 0.08), 0 1px 2px rgb(10 10 10 / 0.06)`; dark: `0 8px 30px rgb(0 0 0 / 0.5)` plus a faint inset top highlight): the frosted header pill, together with a 0.78-alpha paper fill and `saturate(1.6) blur(14px)` backdrop.
-- **Overlay** (`0 24px 80px -20px rgb(0 0 0 / 0.45)`): the command palette dialog.
-- **Lift** (`0 6px 20px rgb(0 0 0 / 0.12)`, hover `0 10px 28px rgb(0 0 0 / 0.18)`): the primary hero action, paired with a 2px rise.
+- **Sticker** (`drop-shadow(0 16px 24px rgb(0 0 0 / 0.65))`; lighter in light, with a hairline round the edge): stickers only.
+- **Tile** (`0 16px 34px rgb(0 0 0 / 0.22)`): the stat tile and the small preview on a project's colours, and the toast.
+- **Picked** (`0 8px 18px rgb(0 0 0 / 0.12)`): the chosen part of the home page switch.
+- **Overlay** (`0 24px 80px -20px rgb(0 0 0 / 0.45)`): the quick menu.
 
 ### Named Rules
 
-**The Float Only Rule.** Only surfaces that sit above the scroll (header, palette) cast shadows. Content cards use a hairline border, never a shadow.
+**The On Top Rule.** Cards, rows and demos never cast a shadow. Only what lies on them does.
 
 ## Shapes
 
-Pills everywhere a hand touches: buttons, chips, tags, nav links, the theme switch, the header itself (`rounded-full`). Containers are softly rounded: featured project cards and the palette at 16px, figures and code blocks at 12px. The focus ring rounds at 6px. Bullets are 4px dots, list markers in prose are en dashes, and the signature underline is a single hand-drawn SVG curve with round caps.
+What you press is a pill or a circle. What holds something has 8px corners. The stat tile has 12px and the quick menu 16px. The focus ring is 2px of fg, 3px away.
 
 ## Components
 
 ### Buttons
 
-Solid, rounded and quiet until touched.
-
-- **Shape:** full pill, 44px tall, 20px side padding, 0.875rem text.
-- **Primary:** ink fill, paper text, semibold. On the home hero it leads with a small signal dot and ends with an arrow icon that slides 2px on hover. Hover lifts the button 2px over 300ms on the expo ease.
-- **Secondary:** transparent with a hairline border, ink or muted text. Hover darkens the border to 30% ink and fills with panel.
-- **Focus:** a 2px accent outline at 3px offset (global).
+One kind: a solid fg pill, 44px tall, for asking for something (email me, take the PDF). It fades slightly on hover. Everything else that leads somewhere is a link: underlined with a hairline in text (`.link`), or dim until pointed at (`.quiet`).
 
 ### Chips
 
-- **Filter chip:** 36px pill, hairline border, muted text, with a mono count. Active: accent fill, paper text and count. Pressing scales to 0.95. Hovering or focusing a chip previews the filter by dimming non-matching projects to 30% opacity; clicking re-sorts the list with FLIP motion (500ms).
-- **Metric chip:** paper fill (it sits on a panel card), ink medium text, tabular. Holds a project's measured results, inside "How it works".
-- **Tag chip:** panel fill or hairline border, muted text, 0.75rem. Tech tags, post tags, toolkit items (toolkit items warm to a 40% accent border on hover).
+- **Filter chip:** 35px pill with a hairline border, dim text and a count. The picked one is solid fg. "All" comes first. Used on Projects and Writing.
+- **Pill:** a small bordered pill that does nothing when pressed: tools, results, tags.
 
-### Cards / Containers
+### View Switch
 
-- **Featured project:** 16px corners, hairline border, panel fill, 20px to 28px padding, no shadow. Hook in ink, a plain-English pitch in muted, technical detail behind "How it works". From 768px its preview sits in a 17rem column at right; below that, above the text. Hover darkens the border to 20% ink.
-- **Project preview:** a 12px-cornered paper box inside the featured card, marked "example" at top right, `aria-hidden`. A scripted picture of the project (a scored applicant, a retry timeline, a flagged transfer, a traced payment, a policy pilot) built from rise, pop, grow and draw steps on the expo ease, played once at 50% in view. Without JavaScript or under reduced motion it shows the final frame.
-- **Also built row:** title and a one-line pitch with its links, a ruled row between hairlines.
-- **Case-study figures:** panel fill, hairline border, modest corners.
+Four equal parts in one pill under the introduction: All, Credit, Payments, Fraud. It changes the second paragraph, the cards, the toolkit, the smaller projects, the posts and the stickers. What each view keeps is in `src/lib/data/home.ts`.
 
-### Inputs / Fields
+### Cards
 
-- **Command palette search:** borderless input inside the palette, accent search icon, dim placeholder, an `esc` key cap. Results are 8px-cornered rows with a highlighted active row.
-- **Caret:** accent everywhere.
+- **Work card:** 240px wide (up to 300px on phones), at least 296px tall. The project's colours fill it. The number sits on a dark glass tile at the top; the name, a hook and the proof sit at the bottom in white. It lifts 2px on hover. Tabbing to one brings it fully into view.
+- **Banner:** the same colours and number across the column, at the top of a project entry and a case study. On the projects page, five of them show a small scripted picture of what the project does instead of its number, marked "example".
+
+### Rows
+
+A name in fg and a note in dim on one line, sometimes with a sentence below. Rows that are links fill with panel under the pointer.
+
+### Project Entries
+
+Banner, area, name, one or two plain sentences, links. "How it works" and "Try interactive UI" open in place.
+
+### Demos
+
+A panel with a hairline border, pill tabs and fg outlines round what is picked. Blue marks the results. Each says that it is an example or a simulation.
+
+### Naira Player
+
+A music player with one track: 66 years of the dollar rate as notes. The card opens the post it comes from. It only makes a sound when asked.
+
+### Stickers
+
+White-edged drawings tilted a few degrees: the tools behind the projects, and things from the work (a Lagos danfo, a card machine, a FAKE stamp, a barcode that reads HIRE OLUMIDE). They float a little and can be dragged. Decoration only, hidden from screen readers.
 
 ### Navigation
 
-- **Header pill:** sticky 12px to 16px from the top, 56px tall, frosted paper with hairline border and Float shadow. Signed name at left (hover turns it accent), then Projects, Blog, CV, Contact as 36px pill links in muted; hover fills panel and turns ink. The current section shows a 4px signal dot under the label. Links swell like a dock under the pointer (1.08 for the hovered link, 1.03 for neighbours; off under reduced motion). The theme switch (light, dark, system) and an ink ⌘K pill close the row.
-- **Footer:** centred, muted, the logo mark at 44px on top, then 44px round icon links that rise 2px on hover, and a ⌘K hint.
+- **Header:** the logo in a white circle, the first name in Georgia italic tilted 8 degrees, then plain links. It scrolls away with the page. The current section is in fg.
+- **Theme button:** a half-filled circle in the top right corner, always dark or light. It stays on screen from 768px.
+- **Quick menu (⌘K):** jumps to any page, case study or main project, copies the email address and sets the theme, including "match the system". The footer has a button for it.
 
-### Signature
+### Motion
 
-The name in Hurricane with a slate SVG underline. On the first home visit in a session it signs itself: a left-to-right clip wipe over 1.7s on cubic-bezier(0.45, 0.05, 0.3, 1), then the underline draws in over 0.9s on the expo ease. Later visits show it already signed.
-
-### Logo
-
-The O of the signature over its slate underline (`src/components/Logo.tsx`, `public/logo.svg`): ink on paper, following the theme. On a slate tile, with a white O and a Night Slate underline, it is the browser and home-screen icon (`src/app/icon.svg`, `src/app/apple-icon.png`), drawn heavier so it reads at 16px. The header keeps the full signed name and does not repeat the mark beside it.
-
-### Proof Row
-
-A full-width link between hairlines: a headline sentence with a bold counting number, then the project name in ink and how it was measured in dim, then an arrow at right. Hover turns the number and arrow accent and slides the arrow 4px. Numbers count up once on entering view (1.4s exponential ease-out), with the final value in the HTML for no-JS and screen readers.
-
-### Status Badge
-
-A small pill with hairline border and translucent paper, muted text, and a signal dot with a soft ping. The ping is motion-safe.
-
-### Timeline
-
-A hairline left rule with signal dots per role (ping, motion-safe) and a dim dot for education; dates in mono at right.
-
-### Dot Field
-
-A faint 22px grid of hairline dots behind the hero (desktop only). Within 170px of the pointer the dots swell, push away and turn signal slate, then cool down; one intro sweep runs after the signature. Masked to an ellipse so it never shows a hard edge; skipped under reduced motion and on touch.
-
-### Motion grammar
-
-- **Reveal:** sections and rows below the fold rise 16px from a 6px blur over 900ms on the expo ease, staggered 50ms to 70ms. Content above the fold is never hidden.
-- **Route change:** View Transitions cross-fade on `main`, out 220ms (rise 6px, blur), in 520ms.
-- **Inline link:** a 1px underline at 25% ink that turns accent with its text over 200ms.
-- **Contact email:** a 3px signal underline wipes in from the left on hover over 500ms.
-- **Reduced motion:** every transition and animation collapses to near zero; no wipe, no count, no field, no ping.
+- The header, introduction and cards rise 12px as a page loads (550ms).
+- Page changes cross-fade (160ms out, 420ms in).
+- Hover and press take 180ms to 200ms.
+- Under reduced motion the colours and stickers hold still, and everything else changes at once.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** keep slate to strokes, dots, hover states, the one chosen control and panel tints; in dark use the accent (#a9bccd) for slate text and the signal (#5f7d96) for slate marks.
-- **Do** set every metric as a bold number in a sentence, followed by how it was measured in dim text.
-- **Do** separate content with hairline rules and 4rem section spacing before reaching for a card.
-- **Do** make every control a pill of at least 36px (44px for primary actions).
-- **Do** use cubic-bezier(0.16, 1, 0.3, 1) for state changes and reveals, and make every motion optional under prefers-reduced-motion.
-- **Do** render content visible by default; motion only animates what JavaScript has hidden below the fold.
+- **Do** give every new project colours of its own, and check that white words stay readable on them.
+- **Do** put one number on a card and say in the same card how it was measured.
+- **Do** build lists from rows with a name and a note before reaching for a box.
+- **Do** keep chips, tabs and players disabled until they work, and give small controls a larger area to press.
 
 ### Don't:
 
-- **Don't** add a second accent hue or gradients, or make slate the main page colour in light mode.
-- **Don't** use Hurricane for anything but the person's name.
-- **Don't** use Geist Mono for headings or labels; it is for dates, counts and data only.
-- **Don't** build stat tiles, bento grids or dashboard cards for proof.
-- **Don't** put shadows on content cards; shadows belong to the floating header and palette.
-- **Don't** bring back the monospace terminal costume (ASCII art, prompts, scanlines).
+- **Don't** colour headings, buttons, chips or links.
+- **Don't** add a second highlight to a page.
+- **Don't** put a shadow on a card.
+- **Don't** make anything depend on the stickers: phones and screen readers never get them.
+- **Don't** bring back the signed name in brush script or the terminal look.

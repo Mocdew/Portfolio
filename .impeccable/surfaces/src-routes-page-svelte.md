@@ -2,29 +2,28 @@
 version: 1
 slug: "src-routes-page-svelte"
 primary_target: "src/app/page.tsx"
-related_targets: ["src/app/layout.tsx","src/app/globals.css"]
+related_targets: ["src/app/layout.tsx","src/app/globals.css","src/components/home/Home.tsx"]
 ---
 
 # Home page (and site shell)
 
-Scope: `/` home page plus the shared shell (header, footer, tokens) that every route inherits. Visitor mode: Experience (a portfolio: the work leads). Audience: recruiters/hiring managers and founders/clients, equally. Action: read a case study, view the CV, or get in touch. Constraints: keep every existing id, region and link the e2e suite relies on; WCAG AA in light and dark; everything honours prefers-reduced-motion.
+Scope: `/` home page plus the shared shell (header, footer, tokens) that every route inherits. Visitor mode: Experience (a portfolio: the work leads). Audience: recruiters/hiring managers and founders/clients, equally. Action: read a case study, view the CV, or get in touch. Constraints: keep the ids, regions and links the e2e suite relies on, and the old `/#<project>` links; WCAG AA in dark and light; everything honours prefers-reduced-motion.
 
 ## Direction contract
 
-THESIS: A plain white page that a person signed by hand, where the proof is set in bold numbers inside plain sentences. It refuses both the terminal costume the site had and the bento-grid dev portfolio.
+THESIS: A plain black laptop lid, covered in stickers that say whose it is. Small, quiet type in one narrow column; the only loud things are the work and the stickers. It replaced a white page with a hand-signed name, and a terminal costume before that.
 
-OWN-WORLD: White ground, near-black ink, warm-neutral greys for prose, and one colour only: Nigerian green, used for the signature underline, live numbers, the status dot, links on hover and the active filter. Hand-signed display name in a bold brush script (Hurricane); everything else in Geist, heavy and tightly tracked for numbers and headings, Geist Mono only for real data (dates, metric values in chips). Hairline rules, soft offset shadows, generous whitespace, no cards-as-structure on the hero.
+OWN-WORLD: Near-black ground (white in the light theme), white text and two greys, the reader's own system type at 13.5px. Every project has slow-moving colours of its own. A yellow marker on one sentence, blue for data. Hairlines and space instead of boxes.
 
-STORY: The visitor sees the name sign itself, reads one sentence about what Olumide builds, sees three proof sentences whose numbers count up and link to case studies, then scans a filterable project list, the experience timeline, toolkit and writing, and leaves through Get in touch, the CV, or a case study.
+STORY: The visitor reads who Olumide is in two short paragraphs, can narrow the page to credit, payments or fraud, then runs along the project cards, each led by one number and how it was measured. Below: toolkit, experience, smaller projects, writing, and the naira played as music. They leave through a case study, the CV or an email.
 
-FIRST VIEWPORT: Left-aligned column ~46rem wide. Floating pill header at top (name, Projects, Blog, CV, Contact, theme, ⌘K). Status pill with a green pulse. The signed name at ~5.5rem with a green underline stroke drawing beneath it. Two grey sentences with underlined inline links. "Start here": three proof rows, each a big bold counting number plus a plain sentence and a ticket of origin (test set / simulation / leaderboard), each row a link. Primary action: a solid ink "Get in touch" pill, then "View CV". Behind the hero, a faint cursor-reactive dot field that greens near the pointer.
+FIRST VIEWPORT: The 560px column, centred. Header: logo, first name in Georgia italic, plain links. Two paragraphs, the switch, and the top of the project cards running off the right edge. Stickers in both margins on wide screens. The theme button in the top right corner.
 
-FORM: user-pinned reference, revamped. seed: none (pinned) "use this as reference, but give it a revamp: https://bolabanjo.com/" and "Make it plain and bold, not too many colors".
+FORM: pinned by the user to a reference site, in its style, type and colours, with the user's own content. Before that they turned down minimal designs, and a black-and-white version.
 
-SIGNATURE INTERACTION AND MOTION GRAMMAR: The name signs itself on first load (left-to-right mask wipe with a pen-speed ease, then the green underline strokes in). Numbers count up once when they enter view. Sections rise 16px with a slight blur-to-sharp on first reveal, staggered 60ms, exponential ease-out (cubic-bezier(0.16,1,0.3,1)), from an already-visible default without JS. Project filters re-sort the list with FLIP motion. Route changes cross-fade through the View Transitions API. Header links magnify slightly on hover like a dock. Reduced motion: no wipe, no counting, no field, instant state changes.
-
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+SIGNATURE INTERACTION AND MOTION GRAMMAR: The switch changes the whole page at once, stickers included. Stickers can be picked up and moved. Project colours drift while on screen. The header, introduction and cards rise 12px on load; pages cross-fade. Reduced motion: colours and stickers hold still, everything else changes at once.
 
 ## Unresolved
 
 - No headshot exists; none is invented.
+- The browser icon and the link-preview image still come from the white, signed design.

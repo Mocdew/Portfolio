@@ -30,9 +30,9 @@ export function ApplicantWalkthrough() {
 	}
 
 	return (
-		<div className="rounded-md border border-hairline bg-panel p-4 sm:p-6">
+		<div className="wide rounded-lg border border-hairline bg-panel p-4 sm:p-6">
 			<div className="mb-6 max-w-prose">
-				<p className="text-sm text-fg">Choose an applicant, then change only the loan amount.</p>
+				<p className="text-fg">Choose an applicant, then change only the loan amount.</p>
 				<p id="sample-disclosure" className="mt-2 text-xs text-muted">
 					This walkthrough uses fictional applicants and hand-authored risk estimates to show how
 					the scoring interface works.
@@ -51,7 +51,7 @@ export function ApplicantWalkthrough() {
 								onChange={() => selectApplicant(profile)}
 								className="peer sr-only"
 							/>
-							<span className="flex min-h-11 items-center justify-center rounded-lg border border-hairline px-3 py-2 text-center text-xs text-muted peer-checked:border-accent peer-checked:bg-accent/5 peer-checked:font-semibold peer-checked:text-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-muted">
+							<span className="flex min-h-11 items-center justify-center rounded-lg border border-hairline bg-bg px-3 py-2 text-center text-xs text-muted peer-checked:border-fg peer-checked:font-semibold peer-checked:text-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fg hover:border-fg/24">
 								{profile.label}
 							</span>
 						</label>
@@ -60,7 +60,7 @@ export function ApplicantWalkthrough() {
 			</fieldset>
 			<div className="mt-6 grid gap-5 sm:grid-cols-2">
 				<div className="min-w-0">
-					<dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-2 font-sans text-sm">
+					<dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-2">
 						<dt className="text-muted">Annual income</dt>
 						<dd className="text-right text-fg tabular-nums">{dollars.format(applicant.income)}</dd>
 						<dt className="text-muted">Credit score</dt>
@@ -120,9 +120,9 @@ export function ApplicantWalkthrough() {
 							)}
 						</p>
 					</div>
-					<div className="relative mt-3 h-2 rounded-sm bg-hairline" aria-hidden="true">
+					<div className="relative mt-3 h-2 rounded-full bg-hairline" aria-hidden="true">
 						<div
-							className="h-full rounded-sm bg-accent"
+							className="h-full rounded-full bg-accent"
 							style={{ width: `${(risk / scaleMax) * 100}%` }}
 						/>
 						<div

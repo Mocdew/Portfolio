@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import { Icon } from '@/components/Icon';
+import type { ReactNode } from 'react';
+import { NameAndNote } from '@/components/NameAndNote';
+import { PillRows } from '@/components/PillRows';
 import { caseStudyHref, projects } from '@/lib/data/projects';
 import { education, experience, site } from '@/lib/data/site';
 import { pageMetadata } from '@/lib/metadata';
-import './cv.css';
 
 export const metadata = pageMetadata({
 	path: '/cv',
@@ -61,7 +62,7 @@ const selected = [
 
 const skillGroups = [
 	{
-		label: 'Modeling',
+		group: 'Modeling',
 		items: [
 			'Tabular ML',
 			'Credit scorecards',
@@ -72,21 +73,21 @@ const skillGroups = [
 		]
 	},
 	{
-		label: 'Evaluation',
+		group: 'Evaluation',
 		items: ['Calibration', 'Cost-based thresholds', 'SHAP', 'Walk-forward validation']
 	},
 	{
-		label: 'Engineering',
+		group: 'Engineering',
 		items: ['Python', 'SQL', 'REST APIs', 'Model versioning', 'Testing and CI']
 	}
 ];
 const toolGroups = [
 	{
-		label: 'ML and data',
+		group: 'ML and data',
 		items: ['scikit-learn', 'LightGBM', 'PyTorch', 'SciPy', 'statsmodels', 'pandas']
 	},
 	{
-		label: 'Delivery',
+		group: 'Delivery',
 		items: [
 			'FastAPI',
 			'Flask',
@@ -101,144 +102,146 @@ const toolGroups = [
 	}
 ];
 
+const contact = [
+	{ label: 'Email', text: site.email, href: `mailto:${site.email}` },
+	...site.phones.map((phone) => ({
+		label: 'Phone',
+		text: phone,
+		href: `tel:${phone.replaceAll(' ', '')}`
+	})),
+	{ label: 'LinkedIn', text: 'olumide-erinfolami', href: site.socials.linkedin },
+	{ label: 'GitHub', text: 'Mocdew', href: site.socials.github }
+];
+
 export default function Cv() {
 	return (
-		<div className="cv-page">
-			<div className="cv-grid">
-				<header className="cv-identity cv-pad">
-					<h1>{site.name}</h1>
-					<p className="cv-role">{site.role}</p>
-					<p className="cv-intro">
-						{site.focus} · {site.location}
-					</p>
-					<div className="cv-actions">
-						{site.resume && (
-							<a href={site.resume} download className="cv-download">
-								Download PDF <Icon name="arrow-down" size={15} />
-							</a>
-						)}
-						<Link href="/#projects" className="cv-link">
-							Portfolio and case studies <span aria-hidden="true">↗</span>
-						</Link>
-					</div>
-				</header>
-				<div className="cv-body">
-					<section className="cv-pad cv-section" aria-labelledby="cv-summary">
-						<h2 id="cv-summary">Summary</h2>
-						<p>
-							I build machine learning systems for credit risk, payment recovery and forecasting. I
-							focus on calibrated predictions and the decisions that follow them, from the cost of
-							missing a default to when it makes sense to retry a payment.
-						</p>
-						<p>
-							At Notzero Technologies, I built Recoup, a failed-payment recovery system with an
-							operator console and a rollout gate. My independent work includes loan scoring APIs
-							with versioned model cards, an AI agent that traces payments, an anti-money-laundering
-							engine, and forecasting experiments that compare new models against established
-							baselines.
-						</p>
-					</section>
-
-					<section className="cv-pad cv-section" aria-labelledby="cv-experience">
-						<h2 id="cv-experience">Experience</h2>
-						{experience.map((job) => {
-							const project = projects.find((p) => p.slug === job.project);
-							return (
-								<article key={job.org} className="cv-entry">
-									<div className="cv-entry-head">
-										<h3>
-											{job.role} <span>· {job.org}</span>
-										</h3>
-										<p className="cv-entry-meta">{job.dates}</p>
-									</div>
-									<p className="cv-entry-meta">{job.where}</p>
-									<ul className="cv-bullets">
-										{job.highlights.map((highlight) => (
-											<li key={highlight}>{highlight}</li>
-										))}
-									</ul>
-									{project?.caseStudy && (
-										<Link href={caseStudyHref(project)} className="cv-link">
-											{project.title} case study <span aria-hidden="true">↗</span>
-										</Link>
-									)}
-								</article>
-							);
-						})}
-					</section>
-
-					<section className="cv-pad cv-section" aria-labelledby="cv-projects">
-						<h2 id="cv-projects">Selected projects</h2>
-						{selected.map(({ project, label, body }) => (
-							<article key={project.slug} className="cv-entry">
-								<h3>{project.title}</h3>
-								<p className="cv-entry-meta">{label}</p>
-								<p>{body}</p>
-								{project.caseStudy ? (
-									<Link href={caseStudyHref(project)} className="cv-link">
-										{project.title} case study <span aria-hidden="true">↗</span>
-									</Link>
-								) : project.links.github ? (
-									<a href={project.links.github} className="cv-link">
-										{project.title} on GitHub <span aria-hidden="true">↗</span>
-									</a>
-								) : null}
-							</article>
-						))}
-					</section>
+		<>
+			<header>
+				<h1 className="headline">{site.name}</h1>
+				<p className="mt-4 font-semibold text-fg">{site.role}</p>
+				<p className="text-dim">
+					{site.focus}. Based in {site.location}.
+				</p>
+				<div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+					{site.resume && (
+						<a href={site.resume} download className="button">
+							Download PDF
+						</a>
+					)}
+					<Link href="/projects" className="link text-[15.2px]">
+						Portfolio and case studies
+					</Link>
 				</div>
-				<aside className="cv-details" aria-label="Contact, skills and education">
-					<section className="cv-pad cv-section" aria-labelledby="cv-contact">
-						<h2 id="cv-contact">Contact</h2>
-						<ul className="cv-contact">
-							<li>
-								<a href={`mailto:${site.email}`}>
-									<Icon name="mail" size={15} /> {site.email}
+			</header>
+
+			<Section id="contact">
+				<dl className="grid gap-0.5">
+					{contact.map(({ label, text, href }) => (
+						<div
+							key={href}
+							className="grid grid-cols-[104px_minmax(0,1fr)] gap-4 border-t border-hairline py-2"
+						>
+							<dt className="text-dim">{label}</dt>
+							<dd>
+								<a href={href} className="link break-words">
+									{text}
 								</a>
-							</li>
-							{site.phones.map((phone) => (
-								<li key={phone}>
-									<a href={`tel:${phone.replaceAll(' ', '')}`}>
-										<Icon name="phone" size={15} /> {phone}
-									</a>
-								</li>
-							))}
-							<li>
-								<a href={site.socials.linkedin}>
-									<Icon name="linkedin" size={15} /> LinkedIn
-								</a>
-							</li>
-							<li>
-								<a href={site.socials.github}>
-									<Icon name="github" size={15} /> GitHub / Mocdew
-								</a>
-							</li>
-						</ul>
-					</section>
-					{[
-						{ id: 'cv-skills', title: 'Skills', groups: skillGroups },
-						{ id: 'cv-tools', title: 'Tools', groups: toolGroups }
-					].map(({ id, title, groups }) => (
-						<section key={id} className="cv-pad cv-section" aria-labelledby={id}>
-							<h2 id={id}>{title}</h2>
-							<dl className="cv-groups">
-								{groups.map(({ label, items }) => (
-									<div key={label}>
-										<dt className="cv-group-label">{label}</dt>
-										<dd>{items.join(' · ')}</dd>
-									</div>
-								))}
-							</dl>
-						</section>
+							</dd>
+						</div>
 					))}
-					<section className="cv-pad cv-section" aria-labelledby="cv-education">
-						<h2 id="cv-education">Education</h2>
-						<h3>{education.school}</h3>
-						<p>{education.degree}</p>
-						<p className="cv-entry-meta">{education.dates}</p>
-					</section>
-				</aside>
-			</div>
-		</div>
+				</dl>
+			</Section>
+
+			<Section id="summary">
+				<div className="grid gap-4 leading-[24.3px]">
+					<p>
+						I build machine learning systems for credit risk, payment recovery and forecasting. I
+						focus on calibrated predictions and the decisions that follow them, from the cost of
+						missing a default to when it makes sense to retry a payment.
+					</p>
+					<p>
+						At Notzero Technologies, I built Recoup, a failed-payment recovery system with an
+						operator console and a rollout gate. My independent work includes loan scoring APIs with
+						versioned model cards, an AI agent that traces payments, an anti-money-laundering
+						engine, and forecasting experiments that compare new models against established
+						baselines.
+					</p>
+				</div>
+			</Section>
+
+			<Section id="experience">
+				{experience.map((job) => {
+					const project = projects.find((p) => p.slug === job.project);
+					return (
+						<article key={job.org}>
+							<NameAndNote name={`${job.role}, ${job.org}`} note={job.dates} />
+							<p className="mt-1 text-[12.48px] text-dim">{job.where}</p>
+							<ul className="my-3 grid list-disc gap-2 pl-4 leading-[24.3px] marker:text-dim">
+								{job.highlights.map((highlight) => (
+									<li key={highlight}>{highlight}</li>
+								))}
+							</ul>
+							{project?.caseStudy && (
+								<Link href={caseStudyHref(project)} className="link">
+									{project.title} case study
+								</Link>
+							)}
+						</article>
+					);
+				})}
+			</Section>
+
+			<Section id="projects" title="selected projects">
+				<div className="grid gap-7">
+					{selected.map(({ project, label, body }) => (
+						<article key={project.slug}>
+							<NameAndNote name={project.title} note={label} />
+							<p className="mt-2 mb-2.5 leading-[24.3px]">{body}</p>
+							{project.caseStudy ? (
+								<Link href={caseStudyHref(project)} className="link">
+									{project.title} case study
+								</Link>
+							) : (
+								<a href={project.links.github} className="link">
+									{project.title} on GitHub
+								</a>
+							)}
+						</article>
+					))}
+				</div>
+			</Section>
+
+			<Section id="skills">
+				<PillRows groups={skillGroups} />
+			</Section>
+
+			<Section id="tools">
+				<PillRows groups={toolGroups} />
+			</Section>
+
+			<Section id="education">
+				<NameAndNote name={education.school} note={education.dates} />
+				<p className="mt-1">{education.degree}</p>
+			</Section>
+		</>
+	);
+}
+
+function Section({
+	id,
+	title = id,
+	children
+}: {
+	id: string;
+	title?: string;
+	children: ReactNode;
+}) {
+	return (
+		<section id={id} aria-labelledby={`${id}-heading`} className="mt-9">
+			<h2 id={`${id}-heading`} className="mb-2.5 text-dim">
+				{title}
+			</h2>
+			{children}
+		</section>
 	);
 }

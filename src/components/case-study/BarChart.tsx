@@ -13,8 +13,8 @@ type Props = {
 export function BarChart({ rows, caption, format = String, max }: Props) {
 	const top = max ?? Math.max(...rows.map((r) => r.value));
 	return (
-		<figure className="my-8 rounded-md border border-hairline bg-panel p-4 sm:p-5">
-			<figcaption className="mb-4 font-sans text-sm text-fg">{caption}</figcaption>
+		<figure className="my-8 rounded-lg border border-hairline bg-card p-4 sm:p-5">
+			<figcaption className="mb-4 font-semibold text-fg">{caption}</figcaption>
 			<ol className="space-y-3">
 				{rows.map((row) => (
 					<li
@@ -25,12 +25,9 @@ export function BarChart({ rows, caption, format = String, max }: Props) {
 							{row.label}
 						</span>{' '}
 						<span className="flex items-center gap-3">
-							<span
-								className="h-3 flex-1 overflow-hidden rounded-sm bg-hairline/50"
-								aria-hidden="true"
-							>
+							<span className="h-2 flex-1 overflow-hidden rounded-full bg-panel" aria-hidden="true">
 								<span
-									className={`block h-full rounded-sm ${row.highlight ? 'bg-accent' : 'bg-muted/50'}`}
+									className={`block h-full rounded-full ${row.highlight ? 'bg-accent' : 'bg-dim'}`}
 									style={{ width: `${Math.max(0, (row.value / top) * 100)}%` }}
 								/>
 							</span>{' '}

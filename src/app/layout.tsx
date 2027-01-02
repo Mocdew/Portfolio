@@ -1,4 +1,3 @@
-import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -10,21 +9,21 @@ import { SiteMain } from '@/components/SiteMain';
 import { Toast } from '@/components/Toast';
 import './globals.css';
 
-// Applies the theme before first paint, so a reload never flashes the wrong one. Light is the
-// default; a saved "dark" or "system" changes it. Kept in step with apply() in lib/ui.ts.
+// Applies the theme before first paint, so a reload never flashes the wrong one. Dark is the
+// default; a saved "light" or "system" changes it. Kept in step with apply() in lib/ui.ts.
 const themeScript = `try {
 	var t = localStorage.getItem('theme');
 	if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-	if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+	if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
 } catch (e) {}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
 		// The theme script changes <html> before React loads, hence suppressHydrationWarning.
-		<html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+		<html lang="en" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
 			<head>
 				<meta name="text-scale" content="scale" />
-				<meta name="theme-color" content="#ffffff" />
+				<meta name="theme-color" content="#0e0e0e" />
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
 			</head>
 			<body>
@@ -34,10 +33,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 				>
 					Skip to content
 				</a>
-				<div className="relative flex min-h-screen flex-col overflow-x-clip">
-					<SiteHeader />
-					<SiteMain>{children}</SiteMain>
-					<SiteFooter />
+				{/* The page itself is what the stickers and the theme button are placed against. */}
+				<div className="relative min-h-screen overflow-clip">
+					<div className="mx-auto w-[min(560px,100%-32px)] pt-[72px] pb-14 md:w-[min(560px,100%-48px)] md:pt-[88px] md:pb-[72px]">
+						<SiteHeader />
+						<SiteMain>{children}</SiteMain>
+						<SiteFooter />
+					</div>
 				</div>
 				<CommandPalette />
 				<Toast />

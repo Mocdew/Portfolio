@@ -1,13 +1,13 @@
 import { BarChart } from '@/components/case-study/BarChart';
 import { Flow } from '@/components/case-study/Flow';
+import { ProjectFigure } from '@/components/ProjectFigure';
 import { SectionHeading } from '@/components/SectionHeading';
-import { ConsoleFigure } from '@/components/case-study/ConsoleFigure';
 import { CaseStudy } from '@/components/case-study/CaseStudy';
 import { RecoupWalkthrough } from '@/components/case-study/RecoupWalkthrough';
-import { projects } from '@/lib/data/projects';
+import { findProject } from '@/lib/data/projects';
 import { caseStudyMetadata } from '@/lib/metadata';
 
-const consoleVisual = projects.find((p) => p.slug === 'recoup')?.image;
+const consoleVisual = findProject('recoup').image;
 
 const summary =
 	'When a subscription payment fails, most businesses retry on a fixed timetable. Recoup works out the best moment to retry each payment, when to stop, and refuses to go live until the evidence says it is actually better. Built during my machine learning internship at Notzero Technologies.';
@@ -175,9 +175,9 @@ export default function Recoup() {
 					cannot prove it is better. In a 45-day simulated rollout the gate held while evidence
 					built up, then switched:
 				</p>
-				<div className="my-6 overflow-x-auto rounded-md border border-hairline">
-					<table className="w-full text-left text-sm">
-						<thead className="bg-panel text-xs font-medium text-dim">
+				<div className="wide my-8 overflow-x-auto rounded-lg border border-hairline">
+					<table className="w-full text-left">
+						<thead className="bg-panel text-[12.48px] text-dim">
 							<tr>
 								<th scope="col" className="px-4 py-2 font-normal">
 									When
@@ -199,7 +199,7 @@ export default function Recoup() {
 									>
 										{row.decision}
 									</td>
-									<td className="px-4 py-3 font-sans text-muted">{row.why}</td>
+									<td className="px-4 py-3 text-muted">{row.why}</td>
 								</tr>
 							))}
 						</tbody>
@@ -211,10 +211,10 @@ export default function Recoup() {
 					jobs (retrain, plan, gate) and an operator console where you can see the gate's verdict,
 					every logged decision, and why the planner chose a particular delay for an invoice.
 				</p>
-				<ConsoleFigure image={consoleVisual}>
+				<ProjectFigure image={consoleVisual}>
 					Operator console design comparing the closed-form retry planner against the fixed ladder
 					and tracking the 45-day doubly-robust deployment gate.
-				</ConsoleFigure>
+				</ProjectFigure>
 			</section>
 
 			<section id="limits" aria-labelledby="limits-heading">

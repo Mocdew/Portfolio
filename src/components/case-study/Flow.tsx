@@ -1,6 +1,4 @@
-import styles from './Flow.module.css';
-
-// A left-to-right pipeline on wide screens, top-to-bottom on phones.
+/** The steps of a pipeline, in order, one to a row. */
 export function Flow({
 	steps,
 	caption
@@ -10,30 +8,23 @@ export function Flow({
 }) {
 	return (
 		<figure className="my-8">
-			<ol
-				className={`${styles.flow} grid gap-2 sm:gap-0`}
-				style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}
-			>
+			<ol className="grid gap-0.5">
 				{steps.map((step, i) => (
-					<li key={step.title} className="relative flex flex-col sm:flex-row">
-						<div className="flex-1 rounded-md border border-hairline bg-panel p-3">
-							<p className="text-xs text-dim tabular-nums">{String(i + 1).padStart(2, '0')}</p>
-							<p className="mt-1 text-sm font-semibold text-fg">{step.title}</p>
-							<p className="mt-1 font-sans text-xs leading-relaxed text-muted">{step.body}</p>
-						</div>
-						{i < steps.length - 1 && (
-							<span
-								className="flex items-center justify-center py-1 text-dim sm:w-5 sm:py-0"
-								aria-hidden="true"
-							>
-								<span className="sm:hidden">↓</span>
-								<span className="hidden sm:inline">→</span>
-							</span>
-						)}
+					<li
+						key={step.title}
+						className="grid gap-x-4 gap-y-1 border-t border-hairline py-2.5 sm:grid-cols-[120px_minmax(0,1fr)]"
+					>
+						<p className="font-semibold text-fg">
+							<span className="mr-2 font-normal text-dim tabular-nums">{i + 1}</span>
+							{step.title}
+						</p>
+						<p>{step.body}</p>
 					</li>
 				))}
 			</ol>
-			<figcaption className="mt-3 text-xs text-dim">{caption}</figcaption>
+			<figcaption className="mt-2.5 border-t border-hairline pt-3 text-[12.48px] text-dim">
+				{caption}
+			</figcaption>
 		</figure>
 	);
 }

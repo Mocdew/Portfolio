@@ -24,10 +24,12 @@ export type Post = PostMeta & {
 	minutes: number;
 };
 
+const inWords = (date: string, parts: Intl.DateTimeFormatOptions) =>
+	new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { ...parts, timeZone: 'UTC' });
+
+/** "23 Dec 2026" */
 export const formatDate = (date: string) =>
-	new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
-		day: 'numeric',
-		month: 'short',
-		year: 'numeric',
-		timeZone: 'UTC'
-	});
+	inWords(date, { day: 'numeric', month: 'short', year: 'numeric' });
+
+/** "Dec 2026" */
+export const formatMonth = (date: string) => inWords(date, { month: 'short', year: 'numeric' });

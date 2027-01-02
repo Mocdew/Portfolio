@@ -18,7 +18,7 @@ test('old case study links retain their query and demo anchor', async ({ page })
 test('the project card and case study link to the standalone app and repository', async ({
 	page
 }) => {
-	await page.goto('/');
+	await page.goto('/projects');
 	await expect(page.getByRole('link', { name: 'Try the LendTrial demo', exact: true })).toHaveCount(
 		0
 	);

@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Fragment } from 'react';
-import { Icon } from '@/components/Icon';
 import { PostBody } from '@/components/PostBody';
 import { formatDate } from '@/lib/blog';
 import { site } from '@/lib/data/site';
@@ -42,69 +40,54 @@ export default async function BlogPost({ params }: Props) {
 	const html = await renderMarkdown(getPostBody(slug));
 
 	return (
-		<article className="py-16 sm:py-20">
-			<Link href="/blog" className="text-sm text-muted hover:text-fg">
-				← all posts
+		<article>
+			<Link href="/blog" className="link text-[15.2px]">
+				Back to writing
 			</Link>
-			<p className="mt-10 flex flex-wrap items-center gap-x-2 text-xs text-dim tabular-nums">
-				<time dateTime={post.date}>{formatDate(post.date)}</time> <span aria-hidden="true">·</span>{' '}
-				<span>{post.minutes} min read</span>{' '}
-				{post.draft && (
-					<span className="rounded-full border border-accent/40 px-2 text-accent">draft</span>
-				)}
-			</p>
-			<h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-fg sm:text-4xl">
-				{post.title}
-			</h1>
-			<p className="mt-4 max-w-prose font-sans text-lg leading-relaxed text-muted">
-				{post.description}
-			</p>
-			<ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tags">
-				{post.tags.map((tag) => (
-					<li key={tag} className="rounded-full bg-panel px-2.5 py-0.5 text-xs text-muted">
-						{tag}
-					</li>
-				))}
-			</ul>
+			<header className="mt-6 mb-10 grid gap-4 border-b border-hairline pb-10">
+				<p className="text-[14.08px] text-dim tabular-nums">
+					<time dateTime={post.date}>{formatDate(post.date)}</time>, {post.minutes} min read
+					{post.draft && ', draft'}
+				</p>
+				<h1 className="headline">{post.title}</h1>
+				<p className="text-[1.08rem] leading-[1.8] text-dim">{post.description}</p>
+				<ul className="flex flex-wrap gap-1.5" aria-label="Tags">
+					{post.tags.map((tag) => (
+						<li key={tag} className="pill">
+							{tag}
+						</li>
+					))}
+				</ul>
+			</header>
 			<PostBody key={slug} html={html} />
-			<footer className="mt-16 border-t border-hairline pt-8">
-				{(newer || older) && (
-					<nav aria-label="More posts" className="grid gap-4 sm:grid-cols-2">
+			<footer className="mt-12 border-t border-hairline pt-8">
+				<nav aria-label="More posts">
+					<ul className="grid gap-0.5">
 						{(
 							[
 								['Newer', newer],
 								['Older', older]
 							] as const
-						).map(([label, other]) => (
-							<Fragment key={label}>
-								{other && (
-									<Link
-										href={`/blog/${other.slug}`}
-										className={`group rounded-md border border-hairline p-4 transition-colors hover:border-accent ${label === 'Older' ? 'sm:col-start-2 sm:text-right' : ''}`}
-									>
-										<span className="block text-xs text-dim">
-											{label === 'Newer' ? '← Newer' : 'Older →'}
-										</span>{' '}
-										<span className="mt-1 block font-semibold text-fg group-hover:text-accent">
-											{other.title}
-										</span>
-									</Link>
-								)}
-							</Fragment>
-						))}
-					</nav>
-				)}
-				<div className="mt-8 flex flex-wrap gap-3 text-sm">
-					<a
-						href={`mailto:${site.email}`}
-						className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 font-semibold text-bg transition-transform duration-300 ease-out-expo hover:-translate-y-0.5"
-					>
-						<Icon name="mail" size={15} /> Talk to me about this
+						).map(
+							([label, other]) =>
+								other && (
+									<li key={label}>
+										<Link href={`/blog/${other.slug}`} className="row">
+											<span className="grid gap-1 md:grid-cols-[104px_minmax(0,1fr)] md:gap-4">
+												<span className="text-dim">{label}</span>{' '}
+												<span className="font-semibold text-fg">{other.title}</span>
+											</span>
+										</Link>
+									</li>
+								)
+						)}
+					</ul>
+				</nav>
+				<div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+					<a href={`mailto:${site.email}`} className="button">
+						Talk to me about this
 					</a>
-					<Link
-						href="/#projects"
-						className="inline-flex items-center rounded-full border border-hairline px-5 py-2.5 text-muted hover:border-muted hover:text-fg"
-					>
+					<Link href="/projects" className="link text-[15.2px]">
 						See the projects
 					</Link>
 				</div>

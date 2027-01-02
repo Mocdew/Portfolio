@@ -8,7 +8,7 @@ import {
 	useState,
 	type KeyboardEvent as ReactKeyboardEvent
 } from 'react';
-import { caseStudyHref, homeProjects, projects } from '@/lib/data/projects';
+import { caseStudyHref, mainProjects, projects } from '@/lib/data/projects';
 import { site } from '@/lib/data/site';
 import { copy, jumpTo, paletteOpen, setTheme, useStore } from '@/lib/ui';
 import styles from './CommandPalette.module.css';
@@ -19,17 +19,22 @@ const external = (url: string) => () => window.open(url, '_blank', 'noopener');
 
 const buildCommands = (goto: (href: string) => void): Command[] => [
 	...[
-		['projects', 'Projects'],
-		['experience', 'Experience'],
+		['work', 'Selected work'],
 		['toolkit', 'Toolkit'],
-		['writing', 'Writing'],
-		['contact', 'Contact']
+		['experience', 'Experience']
 	].map(([id, label]) => ({
 		id: `go-${id}`,
 		group: 'Go to',
 		label,
 		run: () => goto(`/#${id}`)
 	})),
+	{
+		id: 'go-projects',
+		group: 'Go to',
+		label: 'All projects',
+		hint: 'What each one does and how it works',
+		run: () => goto('/projects')
+	},
 	{
 		id: 'go-why',
 		group: 'Go to',
@@ -46,8 +51,8 @@ const buildCommands = (goto: (href: string) => void): Command[] => [
 	{
 		id: 'go-blog',
 		group: 'Go to',
-		label: 'Blog',
-		hint: 'All posts',
+		label: 'Writing',
+		hint: 'All blog posts',
 		run: () => goto('/blog')
 	},
 	...projects
@@ -59,13 +64,19 @@ const buildCommands = (goto: (href: string) => void): Command[] => [
 			hint: p.hook,
 			run: () => goto(caseStudyHref(p))
 		})),
-	...homeProjects.map((p) => ({
+	...mainProjects.map((p) => ({
 		id: `project-${p.slug}`,
 		group: 'Projects',
 		label: p.title,
 		hint: p.category,
-		run: () => goto(`/#${p.slug}`)
+		run: () => goto(`/projects#${p.slug}`)
 	})),
+	{
+		id: 'email',
+		group: 'Actions',
+		label: 'Email me',
+		run: () => location.assign(`mailto:${site.email}`)
+	},
 	{
 		id: 'copy-email',
 		group: 'Actions',
@@ -179,7 +190,7 @@ export function CommandPalette() {
 		>
 			<div className="flex items-center gap-3 border-b border-hairline px-4">
 				<svg
-					className="h-4 w-4 shrink-0 text-accent"
+					className="h-4 w-4 shrink-0 text-dim"
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"

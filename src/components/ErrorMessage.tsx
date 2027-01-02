@@ -11,18 +11,15 @@ export function ErrorMessage({
 	children: ReactNode;
 }) {
 	return (
-		<section className="py-24">
-			<p className="font-sign text-[7rem] leading-none text-fg" aria-hidden="true">
+		<>
+			<p className="title" aria-hidden="true">
 				{code}
 			</p>
-			<h1 className="mt-6 text-2xl font-semibold tracking-tight text-fg">{title}</h1>
-			<p className="mt-2 text-muted">{children}</p>
-			<Link
-				href="/"
-				className="mt-8 inline-flex min-h-11 items-center rounded-full bg-fg px-5 text-sm font-semibold text-bg"
-			>
+			<h1 className="mt-4 text-[21.6px] leading-7 font-semibold text-balance text-fg">{title}</h1>
+			<p className="mt-3 mb-2.5 leading-[24.3px] text-dim">{children}</p>
+			<Link href="/" className="link text-[15.2px]">
 				Back home
 			</Link>
-		</section>
+		</>
 	);
 }

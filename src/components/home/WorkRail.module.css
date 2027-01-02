@@ -1,0 +1,49 @@
+/* Starts level with the column and runs to the right edge of the window. The padding, taken back by
+   the margins, leaves room for the cards to lift and for their focus rings. */
+.rail {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: min(300px, 78vw - 18.7px);
+	gap: 14px;
+	/* The window, less the margin left of the column. */
+	width: calc(100vw - max(16px, (100vw - 560px) / 2) + 6px);
+	margin: -6px 0 0 -6px;
+	padding: 6px 16px 10px 6px;
+	scroll-padding-inline: 6px 16px;
+	overflow: auto hidden;
+	overscroll-behavior-inline: contain;
+	scrollbar-width: none;
+}
+.rail::-webkit-scrollbar {
+	display: none;
+}
+@media (width >= 48rem) {
+	.rail {
+		grid-auto-columns: 240px;
+		padding-right: 24px;
+		scroll-padding-right: 24px;
+	}
+}
+
+.card {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 28px;
+	height: 100%;
+	min-height: 296px;
+	padding: 18px;
+	overflow: hidden;
+	border-radius: 8px;
+	color: #fff;
+	transition:
+		translate 200ms,
+		filter 200ms;
+}
+.card:hover {
+	translate: 0 -2px;
+	filter: brightness(1.07);
+}

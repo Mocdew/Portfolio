@@ -1,13 +1,13 @@
 import { BarChart } from '@/components/case-study/BarChart';
 import { Flow } from '@/components/case-study/Flow';
+import { ProjectFigure } from '@/components/ProjectFigure';
 import { SectionHeading } from '@/components/SectionHeading';
 import { ApplicantWalkthrough } from '@/components/case-study/ApplicantWalkthrough';
-import { lendTrialUrl, projects } from '@/lib/data/projects';
-import { ConsoleFigure } from '@/components/case-study/ConsoleFigure';
+import { findProject, lendTrialUrl } from '@/lib/data/projects';
 import { CaseStudy } from '@/components/case-study/CaseStudy';
 import { caseStudyMetadata } from '@/lib/metadata';
 
-const consoleVisual = projects.find((p) => p.slug === 'can-i-borrow')?.image;
+const consoleVisual = findProject('can-i-borrow').image;
 
 const summary =
 	'A loan default risk engine trained on 255,000 consumer loans. It gives an underwriter an honest probability that a borrower will default, a recommendation priced in money, and the top reasons behind every decision, with the attributes the law forbids kept out of the model.';
@@ -141,12 +141,12 @@ export default function CanIBorrow() {
 					Around 1 in 5 of the applicants it flags would actually default, a deliberate trade,
 					because missing a default costs ten times more than a second look at a good applicant.
 				</p>
-				<div className="my-6 overflow-x-auto rounded-md border border-hairline">
-					<table className="w-full text-left text-sm tabular-nums">
-						<caption className="bg-panel px-3 py-2 text-left font-sans text-sm text-fg">
+				<div className="wide my-8 overflow-x-auto rounded-lg border border-hairline">
+					<table className="w-full text-left tabular-nums">
+						<caption className="bg-panel px-3 pt-2.5 pb-1 text-left font-semibold text-fg">
 							Held-out test results for both models
 						</caption>
-						<thead className="bg-panel text-xs font-medium text-dim">
+						<thead className="bg-panel text-[12.48px] text-dim">
 							<tr>
 								<th scope="col" className="px-3 py-2 font-normal">
 									Model
@@ -223,10 +223,10 @@ export default function CanIBorrow() {
 						sensitivity, portfolio scoring and the model card.
 					</li>
 				</ul>
-				<ConsoleFigure image={consoleVisual}>
+				<ProjectFigure image={consoleVisual}>
 					Underwriter review view pairing the calibrated default risk and cost-tuned cutoff with
 					exact TreeSHAP adverse-action attributions.
-				</ConsoleFigure>
+				</ProjectFigure>
 			</section>
 
 			<section id="limits" aria-labelledby="limits-heading">
@@ -250,8 +250,8 @@ export default function CanIBorrow() {
 						the only basis for declining someone.
 					</li>
 				</ul>
-				<p className="mt-4">
-					<a href={lendTrialUrl} className="text-accent underline underline-offset-4">
+				<p>
+					<a href={lendTrialUrl} className="link">
 						Try LendTrial
 					</a>{' '}
 					to see how reference scores can be used to compare two repeat-loan caps.

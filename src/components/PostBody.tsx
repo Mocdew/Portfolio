@@ -24,10 +24,6 @@ export function PostBody({ html }: { html: string }) {
 	}, [html]);
 
 	return (
-		<div
-			ref={ref}
-			className="post prose mt-12 max-w-none"
-			dangerouslySetInnerHTML={{ __html: html }}
-		/>
+		<div ref={ref} className="post prose max-w-none" dangerouslySetInnerHTML={{ __html: html }} />
 	);
 }

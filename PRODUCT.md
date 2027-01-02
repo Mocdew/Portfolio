@@ -23,21 +23,21 @@ He builds machine learning for fintech and ships it as software: APIs, tests and
 
 ## Operating Context
 
-- Home page with hero, selected work, projects, experience timeline, toolkit, latest writing and contact.
-- Case-study pages under `/projects/*`, a blog with Markdown posts, a web CV at `/cv` plus a PDF résumé, and a `/why-hire-me` page.
-- A ⌘K command palette, light/dark/system theme switch, RSS and sitemap.
+- Home page with a short introduction, a switch that narrows the page to credit, payments or fraud, project cards, toolkit, experience, smaller projects, latest writing and a player that turns the naira's history into music.
+- Every project in detail at `/projects`, case-study pages under `/projects/*`, a blog with Markdown posts, a web CV at `/cv` plus a PDF résumé, and a `/why-hire-me` page.
+- A ⌘K quick menu, dark and light themes (dark first; the quick menu can follow the system instead), RSS and sitemap.
 
 ## Capabilities and Constraints
 
 - Next.js 16 (App Router) + React 19, Tailwind CSS v4, prerendered and hosted on Vercel.
 - Playwright e2e tests (with axe accessibility checks) and Vitest unit tests must keep passing.
-- Requested features (confirmed): animated stat counters from real metrics, project filter chips, an interactive hero, scroll reveals and page transitions.
+- Requested features (confirmed): project filter chips, an interactive home page and page transitions.
 
 ## Brand Commitments
 
 - Name: Olumide Erinfolami. Role: Machine Learning Engineer, fintech.
 - Voice: plain, direct, slightly self-aware; claims backed by numbers; honest about limits ("in simulation", "test set").
-- The user asked for a brand-new look (the previous mono/ASCII terminal look is not binding), with colour that attracts attention without being overwhelming, and plenty of motion.
+- The look was redone in January 2027 after a reference site the user picked: a dark page, small type, and colour kept to the project cards and stickers (see DESIGN.md). The user turned down minimal designs and a black-and-white version on the way.
 
 ## Evidence on Hand
 
