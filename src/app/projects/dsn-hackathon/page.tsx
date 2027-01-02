@@ -1,6 +1,7 @@
 import { BarChart } from '@/components/case-study/BarChart';
+import { ProjectFigure } from '@/components/ProjectFigure';
 import { SectionHeading } from '@/components/SectionHeading';
-import { projects } from '@/lib/data/projects';
+import { findProject } from '@/lib/data/projects';
 import { CaseStudy } from '@/components/case-study/CaseStudy';
 import { caseStudyMetadata } from '@/lib/metadata';
 
@@ -9,7 +10,6 @@ const summary =
 
 export const metadata = caseStudyMetadata('dsn-hackathon', summary);
 
-const storeChart = projects.find((project) => project.slug === 'dsn-hackathon')?.image;
 const rmse = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1 });
 
 export default function DsnHackathon() {
@@ -33,32 +33,10 @@ export default function DsnHackathon() {
 					stores ranged from about 14 to 26 times. That suggested a simple forecast:{' '}
 					<strong>product price × estimated store rate.</strong>
 				</p>
-				{storeChart && (
-					<figure className="my-8 overflow-hidden rounded-md border border-hairline bg-panel">
-						{(storeChart.srcLight
-							? [
-									[storeChart.src, 'dark-only'],
-									[storeChart.srcLight, 'light-only']
-								]
-							: [[storeChart.src, '']]
-						).map(([src, theme]) => (
-							<img
-								key={src}
-								src={src}
-								alt={storeChart.alt}
-								width={storeChart.width}
-								height={storeChart.height}
-								loading="lazy"
-								decoding="async"
-								className={`h-auto w-full ${theme}`}
-							/>
-						))}
-						<figcaption className="px-4 py-3 font-sans text-sm text-muted">
-							Sales per unit of product price varied far more between store formats than a single
-							retail-wide rate could capture.
-						</figcaption>
-					</figure>
-				)}
+				<ProjectFigure image={findProject('dsn-hackathon').image}>
+					Sales per unit of product price varied far more between store formats than a single
+					retail-wide rate could capture.
+				</ProjectFigure>
 				<p>
 					For a store missing from the training data, there is no store rate to look up. I used a
 					rate estimated from its store format as a starting point. A new corner shop could then

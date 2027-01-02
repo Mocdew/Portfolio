@@ -65,18 +65,16 @@ export function SentinelWalkthrough() {
 	const [selected, setSelected] = useState(cases[0]);
 
 	return (
-		<div className="rounded-xl border border-hairline bg-bg p-4 text-fg sm:p-5">
+		<div className="wide rounded-lg border border-hairline bg-panel p-4 text-fg sm:p-6">
 			<div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
 				<div>
-					<p className="font-mono text-[11px] tracking-wider text-dim uppercase">
-						AML analyst triage specimen
-					</p>
+					<p className="text-xs text-dim">AML analyst triage specimen</p>
 					<p className="mt-0.5 text-sm font-semibold text-fg">
 						Rules decide · ML flags &amp; ranks with SHAP reasons
 					</p>
 				</div>
 				<div
-					className="flex rounded-full border border-hairline bg-panel p-0.5 text-xs"
+					className="flex gap-0.5 rounded-full border border-hairline bg-bg p-[3px] text-xs"
 					role="group"
 					aria-label="Detection mode"
 				>
@@ -85,7 +83,7 @@ export function SentinelWalkthrough() {
 						disabled={!ready}
 						aria-pressed={mode === 'rules'}
 						onClick={() => setMode('rules')}
-						className={`rounded-full px-3 py-1 transition-colors ${mode === 'rules' ? 'bg-fg font-semibold text-bg' : 'text-muted hover:text-fg'}`}
+						className={`rounded-full px-3 py-1.5 font-semibold transition-colors ${mode === 'rules' ? 'bg-fg text-bg' : 'text-muted hover:text-fg'}`}
 					>
 						Rules only (38%)
 					</button>{' '}
@@ -94,7 +92,7 @@ export function SentinelWalkthrough() {
 						disabled={!ready}
 						aria-pressed={mode === 'hybrid'}
 						onClick={() => setMode('hybrid')}
-						className={`rounded-full px-3 py-1 transition-colors ${mode === 'hybrid' ? 'bg-fg font-semibold text-bg' : 'text-muted hover:text-fg'}`}
+						className={`rounded-full px-3 py-1.5 font-semibold transition-colors ${mode === 'hybrid' ? 'bg-fg text-bg' : 'text-muted hover:text-fg'}`}
 					>
 						Sentinel ML + rules (94%)
 					</button>
@@ -117,7 +115,7 @@ export function SentinelWalkthrough() {
 								onChange={() => setSelected(item)}
 								className="peer sr-only"
 							/>
-							<span className="flex min-h-11 flex-col justify-center rounded-lg border border-hairline bg-panel px-3 py-2 text-xs text-muted peer-checked:border-fg peer-checked:font-semibold peer-checked:text-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-fg/30">
+							<span className="flex min-h-11 flex-col justify-center rounded-lg border border-hairline bg-bg px-3 py-2 text-xs text-muted peer-checked:border-fg peer-checked:font-semibold peer-checked:text-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fg hover:border-fg/24">
 								<span className="font-mono text-[11px] text-dim">
 									{item.id} · {item.amount}
 								</span>{' '}
@@ -127,19 +125,16 @@ export function SentinelWalkthrough() {
 					))}
 				</div>
 			</fieldset>
-			<div
-				className="mt-4 rounded-lg border border-hairline bg-panel p-4 text-xs"
-				aria-live="polite"
-			>
+			<div className="mt-4 rounded-lg border border-hairline bg-bg p-4 text-xs" aria-live="polite">
 				<div className="flex flex-wrap items-center justify-between gap-2">
 					<span className="font-semibold text-fg">{selected.transfer}</span>{' '}
 					{mode === 'rules' ? (
-						<span className="rounded-full border border-hairline bg-bg px-2.5 py-0.5 font-mono text-[11px] font-semibold text-fg">
+						<span className="rounded-full border border-hairline px-2.5 py-0.5 font-mono text-[11px] font-semibold text-fg">
 							{selected.ruleOnly ? 'Static rule fired (false alarm)' : 'Missed by static threshold'}
 						</span>
 					) : (
 						<span
-							className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold ${selected.mlScore >= 50 ? 'bg-fg text-bg' : 'border border-hairline bg-bg text-muted'}`}
+							className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold ${selected.mlScore >= 50 ? 'bg-fg text-bg' : 'border border-hairline text-muted'}`}
 						>
 							Rank score {selected.mlScore}/100 ·{' '}
 							{selected.mlScore >= 50 ? 'Escalate' : 'Low priority'}

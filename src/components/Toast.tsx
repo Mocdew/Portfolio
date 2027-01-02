@@ -13,10 +13,10 @@ export function Toast() {
 		>
 			{message && (
 				<p
-					className={`${styles.toast} rounded border border-hairline bg-panel px-4 py-2 text-sm text-fg shadow-lg shadow-black/50`}
+					className={`${styles.toast} rounded-full bg-fg px-4 py-2 font-medium text-bg shadow-[0_16px_34px_rgb(0_0_0/0.22)]`}
 				>
 					{message.ok && (
-						<span className="text-accent" aria-hidden="true">
+						<span className="mr-1.5" aria-hidden="true">
 							✓
 						</span>
 					)}

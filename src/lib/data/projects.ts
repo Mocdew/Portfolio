@@ -6,28 +6,28 @@ export type Project = {
 	language: string;
 	/** One-line lead: the problem, in plain words. */
 	hook: string;
-	/** Plain-English pitch shown on the home page: the result first, then what it does, no jargon.
-	 * For the "also built" projects it is one sentence. */
+	/** Plain-English pitch shown on the projects page: the result first, then what it does, no
+	 * jargon. For the smaller projects it is one sentence. */
 	pitch: string;
 	/** 2–4 sentences on what was built and how it was checked. */
 	description: string;
-	/** Headline numbers, rendered as highlighted chips. */
+	/** Headline numbers, rendered as chips. */
 	metrics: string[];
 	tags: string[];
 	links: { github?: string; demo?: string; docs?: string };
 	/** Drives the filter chips above the project list. */
 	category: Category;
-	/** Featured projects get the full-width card at the top of the list. */
+	/** Featured projects come first on the projects page, and show their pitch in full. */
 	featured?: boolean;
 	/** Has a long-form write-up at /projects/<slug> (src/app/projects/<slug>/page.tsx). */
 	caseStudy?: boolean;
 	/** A real chart or screenshot from the project, served from /public/projects. `srcLight` is
 	 * the same image for the light theme, at the same size. */
 	image?: { src: string; srcLight?: string; alt: string; width: number; height: number };
-	/** Optional interactive UI specimen shown inside the card on the home page. */
+	/** Optional interactive UI specimen, shown with the project on the projects page. */
 	specimen?: 'sentinel' | 'credipulse';
 	private?: boolean;
-	/** Kept for the CV and old links, but left off the home page and the quick menu. */
+	/** An older or smaller project: one line under "also built", and left out of the quick menu. */
 	archived?: boolean;
 };
 
@@ -382,5 +382,10 @@ export const projects: Project[] = [
 	}
 ];
 
-/** What the home page lists, in order: featured first, then the "also built" ones. */
-export const homeProjects = projects.filter((p) => !p.archived);
+/** The main projects, in order. The rest are one-line rows under "also built". */
+export const mainProjects = projects.filter((p) => !p.archived);
+
+export const findProject = (slug: string) => projects.find((p) => p.slug === slug)!;
+
+/** Where a project is written up: its case study, or its entry on the projects page. */
+export const projectHref = (p: Project) => (p.caseStudy ? caseStudyHref(p) : `/projects#${p.slug}`);

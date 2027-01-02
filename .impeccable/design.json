@@ -1,322 +1,364 @@
 {
-  "schemaVersion": 2,
-  "generatedAt": "2026-12-09T07:49:59.334284Z",
-  "title": "Design System: Olumide Erinfolami",
-  "extensions": {
-    "colorMeta": {
-      "paper": {
-        "role": "neutral",
-        "displayName": "Paper",
-        "purpose": "Page background; text on ink buttons.",
-        "canonical": "#ffffff"
-      },
-      "panel": {
-        "role": "neutral",
-        "displayName": "Panel",
-        "purpose": "Faint slate wash: featured cards, hover fills, figure frames, inline code.",
-        "canonical": "#f0f3f6"
-      },
-      "hairline": {
-        "role": "neutral",
-        "displayName": "Hairline",
-        "purpose": "Every rule, border and divider; resting dot field.",
-        "canonical": "#e3e7eb"
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "purpose": "Headings, numbers, primary buttons, the signature.",
-        "canonical": "#121212"
-      },
-      "muted": {
-        "role": "neutral",
-        "displayName": "Muted Grey",
-        "purpose": "Body prose and resting nav and secondary text.",
-        "canonical": "#55595e"
-      },
-      "dim": {
-        "role": "neutral",
-        "displayName": "Dim Grey",
-        "purpose": "Labels, measurement tickets, metadata, bullets.",
-        "canonical": "#686c72"
-      },
-      "slate": {
-        "role": "primary",
-        "displayName": "Slate",
-        "purpose": "The one accent in light: hover links, active filter, focus ring, signature stroke, status and nav dots, dot field.",
-        "canonical": "#0e1a24"
-      },
-      "night-paper": {
-        "role": "neutral",
-        "displayName": "Night Paper",
-        "purpose": "Dark theme background: a soft black.",
-        "canonical": "#121212"
-      },
-      "night-panel": {
-        "role": "neutral",
-        "displayName": "Night Panel",
-        "purpose": "Dark theme panel: slate itself.",
-        "canonical": "#0e1a24"
-      },
-      "night-hairline": {
-        "role": "neutral",
-        "displayName": "Night Hairline",
-        "purpose": "Dark theme rules.",
-        "canonical": "#24303a"
-      },
-      "night-ink": {
-        "role": "neutral",
-        "displayName": "Night Ink",
-        "purpose": "Dark theme foreground.",
-        "canonical": "#eeeeee"
-      },
-      "night-muted": {
-        "role": "neutral",
-        "displayName": "Night Muted",
-        "purpose": "Dark theme prose.",
-        "canonical": "#a6abb0"
-      },
-      "night-dim": {
-        "role": "neutral",
-        "displayName": "Night Dim",
-        "purpose": "Dark theme labels and metadata.",
-        "canonical": "#8e949a"
-      },
-      "night-slate": {
-        "role": "primary",
-        "displayName": "Night Slate",
-        "purpose": "Dark theme accent: text-safe pale slate-blue, active chip fill.",
-        "canonical": "#a9bccd"
-      },
-      "night-slate-signal": {
-        "role": "primary",
-        "displayName": "Night Slate Signal",
-        "purpose": "Dark theme marks without text: strokes, dots, dot field.",
-        "canonical": "#5f7d96"
-      }
-    },
-    "typographyMeta": {
-      "signature": {
-        "displayName": "Signature",
-        "purpose": "The person's name only: home hero, header pill, CV identity."
-      },
-      "display": {
-        "displayName": "Display",
-        "purpose": "Section and case-study headings."
-      },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Proof sentences on the home page."
-      },
-      "proof-number": {
-        "displayName": "Proof Number",
-        "purpose": "The bold counting number inside a proof sentence."
-      },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Project names, job roles, post titles (1.5rem on featured projects)."
-      },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Prose in muted; long-form at 65ch and 1.7 to 1.75 line-height."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Small sentence-case labels, buttons, nav links."
-      },
-      "data": {
-        "displayName": "Data",
-        "purpose": "Dates, counts, reading times only."
-      }
-    },
-    "shadows": [
-      {
-        "name": "float",
-        "value": "0 8px 30px rgb(10 10 10 / 0.08), 0 1px 2px rgb(10 10 10 / 0.06)",
-        "purpose": "Frosted header pill (light). Dark: 0 8px 30px rgb(0 0 0 / 0.5), 0 1px 0 rgb(255 255 255 / 0.04) inset."
-      },
-      {
-        "name": "overlay",
-        "value": "0 24px 80px -20px rgb(0 0 0 / 0.45)",
-        "purpose": "Command palette dialog."
-      },
-      {
-        "name": "lift",
-        "value": "0 6px 20px rgb(0 0 0 / 0.12)",
-        "purpose": "Primary hero action at rest; 0 10px 28px rgb(0 0 0 / 0.18) on hover with a 2px rise."
-      }
-    ],
-    "motion": [
-      {
-        "name": "ease-out-expo",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Default easing for state changes, reveals, route transitions, signature underline."
-      },
-      {
-        "name": "ease-pen",
-        "value": "cubic-bezier(0.45, 0.05, 0.3, 1)",
-        "purpose": "The signature wipe only (1.7s, 150ms delay)."
-      },
-      {
-        "name": "state",
-        "value": "300ms",
-        "purpose": "Hover and press transitions on buttons, chips, nav links, arrows."
-      },
-      {
-        "name": "reveal",
-        "value": "900ms",
-        "purpose": "Rise 16px from 6px blur on first view; stagger 50 to 70ms."
-      },
-      {
-        "name": "route",
-        "value": "220ms out / 520ms in",
-        "purpose": "View Transitions cross-fade on main."
-      },
-      {
-        "name": "count-up",
-        "value": "1400ms",
-        "purpose": "Numbers count once on entering view, exponential ease-out."
-      },
-      {
-        "name": "flip",
-        "value": "500ms",
-        "purpose": "Project list re-sort on filter."
-      }
-    ],
-    "breakpoints": [
-      {
-        "name": "sm",
-        "value": "640px"
-      },
-      {
-        "name": "cv-split",
-        "value": "54rem"
-      }
-    ]
-  },
-  "components": [
-    {
-      "name": "Primary Button",
-      "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Ink pill for the one main action; signal dot and sliding arrow on the hero.",
-      "html": "<a class=\"ds-btn-primary\" href=\"#\"><span class=\"ds-dot\"></span>Get in touch<span class=\"ds-arrow\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></a>",
-      "css": ".ds-btn-primary{font-family:'Geist Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:9999px;background:var(--color-fg,#121212);color:var(--color-bg,#fff);font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 20px rgb(0 0 0/.12);transition:translate 300ms cubic-bezier(0.16,1,0.3,1),box-shadow 300ms cubic-bezier(0.16,1,0.3,1);} .ds-btn-primary .ds-dot{width:6px;height:6px;border-radius:9999px;background:var(--color-signal,#0e1a24);} .ds-btn-primary .ds-arrow{display:inline-flex;transition:translate 300ms cubic-bezier(0.16,1,0.3,1);} .ds-btn-primary:hover{translate:0 -2px;box-shadow:0 10px 28px rgb(0 0 0/.18);} .ds-btn-primary:hover .ds-arrow{translate:2px 0;} .ds-btn-primary:focus-visible{outline:2px solid var(--color-accent,#0e1a24);outline-offset:3px;}"
-    },
-    {
-      "name": "Secondary Button",
-      "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Hairline pill for the second action (View CV, Copy email).",
-      "html": "<a class=\"ds-btn-secondary\" href=\"#\">View CV</a>",
-      "css": ".ds-btn-secondary{font-family:'Geist Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:9999px;border:1px solid var(--color-hairline,#e3e7eb);background:transparent;color:var(--color-fg,#121212);font-size:14px;font-weight:500;text-decoration:none;transition:background-color 150ms,border-color 150ms;} .ds-btn-secondary:hover{background:var(--color-panel,#f0f3f6);border-color:color-mix(in srgb,var(--color-fg,#121212) 30%,transparent);} .ds-btn-secondary:focus-visible{outline:2px solid var(--color-accent,#0e1a24);outline-offset:3px;}"
-    },
-    {
-      "name": "Filter Chips",
-      "kind": "chip",
-      "refersTo": "filter-chip",
-      "description": "Project filters with mono counts; the active chip is the one slate fill on the page.",
-      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All <span>15</span></button><button class=\"ds-chip\" aria-pressed=\"false\">Credit risk <span>3</span></button><button class=\"ds-chip\" aria-pressed=\"false\">Payments <span>2</span></button></div>",
-      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px;} .ds-chip{font-family:'Geist Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:9999px;border:1px solid var(--color-hairline,#e3e7eb);background:transparent;color:var(--color-muted,#55595e);font-size:14px;font-weight:500;cursor:pointer;transition:color 300ms cubic-bezier(0.16,1,0.3,1),background-color 300ms cubic-bezier(0.16,1,0.3,1),border-color 300ms cubic-bezier(0.16,1,0.3,1),scale 300ms cubic-bezier(0.16,1,0.3,1);} .ds-chip span{font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:12px;color:var(--color-dim,#686c72);} .ds-chip:hover{color:var(--color-fg,#121212);border-color:color-mix(in srgb,var(--color-fg,#121212) 30%,transparent);} .ds-chip:active{scale:.95;} .ds-chip[aria-pressed=true]{background:var(--color-accent,#0e1a24);border-color:var(--color-accent,#0e1a24);color:var(--color-bg,#fff);} .ds-chip[aria-pressed=true] span{color:var(--color-bg,#fff);} .ds-chip:focus-visible{outline:2px solid var(--color-accent,#0e1a24);outline-offset:3px;}"
-    },
-    {
-      "name": "Header Pill",
-      "kind": "nav",
-      "refersTo": "nav-pill",
-      "description": "Frosted floating header: signed name, pill links with a slate current dot, ink command key.",
-      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-name\" href=\"#\">Olumide Erinfolami</a><nav><a href=\"#\" aria-current=\"page\">Projects</a><a href=\"#\">Blog</a><a href=\"#\">CV</a><a href=\"#\">Contact</a></nav><button class=\"ds-nav-k\">⌘K</button></header>",
-      "css": ".ds-nav{font-family:'Geist Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:flex;align-items:center;gap:8px;height:56px;max-width:48rem;padding:0 8px 0 20px;border-radius:9999px;border:1px solid var(--color-hairline,#e3e7eb);background:var(--glass,rgb(255 255 255/.78));backdrop-filter:saturate(1.6) blur(14px);box-shadow:var(--shadow-float,0 8px 30px rgb(18 18 18/.08),0 1px 2px rgb(18 18 18/.06));} .ds-nav-name{margin-right:auto;font-family:Hurricane,'Snell Roundhand',cursive;font-size:1.7rem;line-height:1;color:var(--color-fg,#121212);text-decoration:none;transition:color 150ms;} .ds-nav-name:hover{color:var(--color-accent,#0e1a24);} .ds-nav nav{display:flex;} .ds-nav nav a{position:relative;display:flex;align-items:center;height:36px;padding:0 12px;border-radius:9999px;font-size:14px;font-weight:500;color:var(--color-muted,#55595e);text-decoration:none;transition:color 300ms cubic-bezier(0.16,1,0.3,1),background-color 300ms cubic-bezier(0.16,1,0.3,1),scale 300ms cubic-bezier(0.16,1,0.3,1);} .ds-nav nav a:hover{background:var(--color-panel,#f0f3f6);color:var(--color-fg,#121212);scale:1.08;} .ds-nav nav a[aria-current]{color:var(--color-fg,#121212);} .ds-nav nav a[aria-current]::after{content:'';position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:9999px;background:var(--color-signal,#0e1a24);} .ds-nav-k{font-family:'Geist Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;height:36px;min-width:36px;padding:0 12px;border:0;border-radius:9999px;background:var(--color-fg,#121212);color:var(--color-bg,#fff);font-size:12px;font-weight:500;cursor:pointer;transition:scale 300ms cubic-bezier(0.16,1,0.3,1);} .ds-nav-k:hover{scale:1.05;} .ds-nav-k:active{scale:.95;}"
-    },
-    {
-      "name": "Proof Row",
-      "kind": "custom",
-      "refersTo": "",
-      "description": "A bold counting number inside a plain sentence, with the project and how it was measured.",
-      "html": "<a class=\"ds-proof\" href=\"#\"><span class=\"ds-proof-body\"><span class=\"ds-proof-line\"><strong>80%</strong> of defaults flagged in a test set of 51,070 loans.</span><span class=\"ds-proof-meta\"><b>Can I borrow.ai</b><span>held-out test set</span></span></span><span class=\"ds-proof-arrow\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></a>",
-      "css": ".ds-proof{font-family:'Geist Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:flex;align-items:center;gap:24px;padding:24px 0;border-top:1px solid var(--color-hairline,#e3e7eb);border-bottom:1px solid var(--color-hairline,#e3e7eb);text-decoration:none;color:var(--color-fg,#121212);} .ds-proof-body{flex:1;min-width:0;} .ds-proof-line{display:block;font-size:1.65rem;line-height:1.25;font-weight:500;letter-spacing:-0.02em;} .ds-proof-line strong{font-size:1.55em;line-height:1;font-weight:700;letter-spacing:-0.045em;font-variant-numeric:tabular-nums;transition:color 300ms;} .ds-proof-meta{display:flex;gap:12px;margin-top:12px;font-size:14px;} .ds-proof-meta span{color:var(--color-dim,#686c72);} .ds-proof-arrow{color:var(--color-dim,#686c72);transition:color 300ms cubic-bezier(0.16,1,0.3,1),translate 300ms cubic-bezier(0.16,1,0.3,1);} .ds-proof:hover strong,.ds-proof:hover .ds-proof-arrow{color:var(--color-accent,#0e1a24);} .ds-proof:hover .ds-proof-arrow{translate:4px 0;} .ds-proof:focus-visible{outline:2px solid var(--color-accent,#0e1a24);outline-offset:3px;}"
-    },
-    {
-      "name": "Featured Project Card",
-      "kind": "card",
-      "refersTo": "featured-card",
-      "description": "Hairline-framed project with metric chips; no fill, no shadow.",
-      "html": "<article class=\"ds-card\"><header><h3>Can I borrow.ai</h3><span>Python</span></header><p>Loan decisions an underwriter can defend.</p><ul><li>ROC-AUC 0.76</li><li>ECE 0.004</li><li>53 tests</li></ul><a href=\"#\">Read the case study →</a></article>",
-      "css": ".ds-card{font-family:'Geist Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:28px;border:1px solid var(--color-hairline,#e3e7eb);border-radius:16px;transition:border-color 500ms;} .ds-card:hover{border-color:color-mix(in srgb,var(--color-fg,#121212) 20%,transparent);} .ds-card header{display:flex;align-items:baseline;gap:12px;} .ds-card h3{margin:0;font-size:1.5rem;font-weight:600;letter-spacing:-0.02em;color:var(--color-fg,#121212);} .ds-card header span{margin-left:auto;font-size:12px;color:var(--color-dim,#686c72);} .ds-card p{margin:12px 0 0;font-size:1.125rem;line-height:1.375;color:var(--color-muted,#55595e);} .ds-card ul{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;} .ds-card li{padding:4px 10px;border-radius:9999px;background:var(--color-panel,#f0f3f6);font-size:12px;font-weight:500;color:var(--color-fg,#121212);font-variant-numeric:tabular-nums;} .ds-card a{display:inline-block;margin-top:16px;font-size:14px;font-weight:600;color:var(--color-fg,#121212);text-decoration:none;transition:color 150ms;} .ds-card a:hover{color:var(--color-accent,#0e1a24);}"
-    },
-    {
-      "name": "Status Badge",
-      "kind": "chip",
-      "refersTo": "",
-      "description": "Availability pill with a pinging signal dot (ping is motion-safe).",
-      "html": "<span class=\"ds-status\"><span class=\"ds-status-dot\"></span>Open to ML roles and contract work</span>",
-      "css": ".ds-status{font-family:'Geist Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;border:1px solid var(--color-hairline,#e3e7eb);background:color-mix(in srgb,var(--color-bg,#fff) 70%,transparent);font-size:12px;font-weight:500;color:var(--color-muted,#55595e);} .ds-status-dot{position:relative;width:8px;height:8px;border-radius:9999px;background:var(--color-ok,#0e1a24);} @media (prefers-reduced-motion:no-preference){.ds-status-dot::after{content:'';position:absolute;inset:0;border-radius:9999px;background:inherit;opacity:.6;animation:ds-ping 1s cubic-bezier(0,0,.2,1) infinite;}} @keyframes ds-ping{75%,100%{transform:scale(2);opacity:0;}}"
-    },
-    {
-      "name": "Signature",
-      "kind": "custom",
-      "refersTo": "",
-      "description": "The hand-signed name with its slate underline stroke.",
-      "html": "<span class=\"ds-sign\"><span>Olumide Erinfolami</span><svg viewBox=\"0 0 600 40\" preserveAspectRatio=\"none\"><path d=\"M6 28 C 120 14, 260 10, 380 18 S 560 30, 594 12\"/></svg></span>",
-      "css": ".ds-sign{position:relative;display:inline-block;padding-bottom:.3em;} .ds-sign span{display:block;font-family:Hurricane,'Snell Roundhand',cursive;font-size:4.5rem;line-height:.95;color:var(--color-fg,#121212);white-space:nowrap;} .ds-sign svg{position:absolute;left:.3em;bottom:.12em;width:calc(100% - .05em);height:.42em;overflow:visible;} .ds-sign path{fill:none;stroke:var(--color-signal,#0e1a24);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke;}"
-    }
-  ],
-  "narrative": {
-    "northStar": "The Signed Ledger",
-    "overview": "**Creative North Star: \"The Signed Ledger\"**\n\nA plain white page that a person signed by hand. The name is written once in a bold brush script and underlined in slate; everything after it is set in one sans, heavy and tightly tracked where it needs to carry weight, quiet grey where it explains. The proof is not in cards or dashboards: it is a number set in bold inside a plain sentence, with a small note saying how it was measured. Structure comes from hairline rules and whitespace, the way a ledger is ruled, not from boxes.\n\nBlack and white are the main colours; slate (#0e1a24) is the one accent. It marks what is live or chosen (the signature stroke, the availability dot, the active filter, a link under the pointer) and tints the panels, so featured project cards sit on a faint slate wash. Dark mode is the same page at night, not a different world: a soft black page, off-white ink, the panels become slate itself, and the accent lifts to a pale slate-blue so text in it still reads.\n\nFeatured projects carry a small moving picture of what they do, played once on entering view and labelled \"example\".\n\nMotion is a pen, not a show. The name signs itself once per visit, numbers count up once, sections rise into place once. Everything starts visible without JavaScript and goes still under reduced motion. This replaced the earlier monospace terminal look, which is not to return.",
-    "keyCharacteristics": [
-      "White paper and near-black ink as the main colours, neutral greys, slate as the one accent.",
-      "A hand-signed name (Hurricane) as the only script; Geist for everything else; Geist Mono only for real data.",
-      "Proof as bold numbers inside sentences, each with how it was measured.",
-      "Hairline-ruled lists instead of card grids; pills for every control.",
-      "One exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) behind almost all motion."
-    ],
-    "rules": [
-      {
-        "name": "The One Colour Rule",
-        "body": "Slate is the only hue. It appears as a stroke, a dot, a hover state, the one chosen chip, and the panel tint; it never becomes a loud section fill. If a second hue seems needed, use weight or ink instead.",
-        "section": "colors"
-      },
-      {
-        "name": "The Main Colours Rule",
-        "body": "Black and white carry the page. Slate complements them; it does not replace them as the background in light mode or the ink in either mode.",
-        "section": "colors"
-      },
-      {
-        "name": "The Two Slates Rule",
-        "body": "In dark, text in the accent uses Night Slate; strokes, dots and fills without text use Night Slate Signal. Never set text in the signal on the page.",
-        "section": "colors"
-      },
-      {
-        "name": "The Real Data Rule",
-        "body": "Mono is for values a machine produced: dates, counts, minutes. Never for headings, labels or decoration.",
-        "section": "typography"
-      },
-      {
-        "name": "The Number In A Sentence Rule",
-        "body": "A metric is never a stat tile. It is a bold number inside a plain sentence, followed by how it was measured.",
-        "section": "typography"
-      },
-      {
-        "name": "The Float Only Rule",
-        "body": "Only surfaces that sit above the scroll (header, palette) cast shadows. Content cards use a hairline border, never a shadow.",
-        "section": "elevation"
-      }
-    ],
-    "dos": [
-      "**Do** keep slate to strokes, dots, hover states, the one chosen control and panel tints; in dark use the accent (#a9bccd) for slate text and the signal (#5f7d96) for slate marks.",
-      "**Do** set every metric as a bold number in a sentence, followed by how it was measured in dim text.",
-      "**Do** separate content with hairline rules and 4rem section spacing before reaching for a card.",
-      "**Do** make every control a pill of at least 36px (44px for primary actions).",
-      "**Do** use cubic-bezier(0.16, 1, 0.3, 1) for state changes and reveals, and make every motion optional under prefers-reduced-motion.",
-      "**Do** render content visible by default; motion only animates what JavaScript has hidden below the fold."
-    ],
-    "donts": [
-      "**Don't** add a second accent hue or gradients, or make slate the main page colour in light mode.",
-      "**Don't** use Hurricane for anything but the person's name.",
-      "**Don't** use Geist Mono for headings or labels; it is for dates, counts and data only.",
-      "**Don't** build stat tiles, bento grids or dashboard cards for proof.",
-      "**Don't** put shadows on content cards; shadows belong to the floating header and palette.",
-      "**Don't** bring back the monospace terminal costume (ASCII art, prompts, scanlines)."
-    ]
-  }
+	"schemaVersion": 2,
+	"generatedAt": "2027-01-02T10:24:40.384856Z",
+	"title": "Design System: Olumide Erinfolami",
+	"extensions": {
+		"colorMeta": {
+			"bg": {
+				"role": "neutral",
+				"displayName": "Page",
+				"purpose": "The page.",
+				"canonical": "#0e0e0e"
+			},
+			"card": {
+				"role": "neutral",
+				"displayName": "Card",
+				"purpose": "The player and framed pictures.",
+				"canonical": "#151515"
+			},
+			"panel": {
+				"role": "neutral",
+				"displayName": "Panel",
+				"purpose": "Demos, inline code, and a row under the pointer.",
+				"canonical": "#171717"
+			},
+			"hairline": {
+				"role": "neutral",
+				"displayName": "Hairline",
+				"purpose": "Every rule and border, see-through so it works on any ground.",
+				"canonical": "rgb(255 255 255 / 0.1)"
+			},
+			"fg": {
+				"role": "primary",
+				"displayName": "Foreground",
+				"purpose": "Names, headings, the main button, whatever is picked.",
+				"canonical": "#ffffff"
+			},
+			"muted": {
+				"role": "neutral",
+				"displayName": "Muted",
+				"purpose": "Running text.",
+				"canonical": "#b6b6b6"
+			},
+			"dim": {
+				"role": "neutral",
+				"displayName": "Dim",
+				"purpose": "Section labels, dates, notes and quiet links.",
+				"canonical": "#888888"
+			},
+			"accent": {
+				"role": "primary",
+				"displayName": "Data Blue",
+				"purpose": "Bars, charts and results only.",
+				"canonical": "#35b2f7"
+			},
+			"mark": {
+				"role": "primary",
+				"displayName": "Marker Yellow",
+				"purpose": "The one highlighted sentence, and selected text.",
+				"canonical": "#facc15"
+			},
+			"on-mark": {
+				"role": "neutral",
+				"displayName": "On Marker",
+				"purpose": "Words on the yellow.",
+				"canonical": "#09090b"
+			},
+			"light-bg": {
+				"role": "neutral",
+				"displayName": "Light Page",
+				"purpose": "Light theme. The page.",
+				"canonical": "#ffffff"
+			},
+			"light-card": {
+				"role": "neutral",
+				"displayName": "Light Card",
+				"purpose": "Light theme. The player and framed pictures.",
+				"canonical": "#ffffff"
+			},
+			"light-panel": {
+				"role": "neutral",
+				"displayName": "Light Panel",
+				"purpose": "Light theme. Demos, inline code, and a row under the pointer.",
+				"canonical": "#f6f6f6"
+			},
+			"light-hairline": {
+				"role": "neutral",
+				"displayName": "Light Hairline",
+				"purpose": "Light theme. Every rule and border, see-through so it works on any ground.",
+				"canonical": "rgb(0 0 0 / 0.08)"
+			},
+			"light-fg": {
+				"role": "primary",
+				"displayName": "Light Foreground",
+				"purpose": "Light theme. Names, headings, the main button, whatever is picked.",
+				"canonical": "#0e0e0e"
+			},
+			"light-muted": {
+				"role": "neutral",
+				"displayName": "Light Muted",
+				"purpose": "Light theme. Running text.",
+				"canonical": "#4f4f4f"
+			},
+			"light-dim": {
+				"role": "neutral",
+				"displayName": "Light Dim",
+				"purpose": "Light theme. Section labels, dates, notes and quiet links.",
+				"canonical": "#707070"
+			},
+			"light-accent": {
+				"role": "primary",
+				"displayName": "Light Data Blue",
+				"purpose": "Light theme. Bars, charts and results only.",
+				"canonical": "#1a6fa8"
+			},
+			"light-mark": {
+				"role": "primary",
+				"displayName": "Light Marker Yellow",
+				"purpose": "Light theme. The one highlighted sentence, and selected text.",
+				"canonical": "#fde047"
+			},
+			"light-on-mark": {
+				"role": "neutral",
+				"displayName": "Light On Marker",
+				"purpose": "Light theme. Words on the yellow.",
+				"canonical": "#111827"
+			},
+			"logo": {
+				"role": "neutral",
+				"displayName": "Logo Blue",
+				"purpose": "The logo in its white circle, and nothing else.",
+				"canonical": "#0329b4"
+			}
+		},
+		"typographyMeta": {
+			"title": {
+				"displayName": "Title",
+				"purpose": "The one big line on Projects, Writing, Why hire me and the 404 page."
+			},
+			"headline": {
+				"displayName": "Headline",
+				"purpose": "Case-study and post titles, and the name on the CV."
+			},
+			"section": {
+				"displayName": "Section",
+				"purpose": "Headings inside an article."
+			},
+			"entry": {
+				"displayName": "Entry",
+				"purpose": "A project, post or reason in a list."
+			},
+			"article": {
+				"displayName": "Article",
+				"purpose": "Posts and case studies."
+			},
+			"body": {
+				"displayName": "Body",
+				"purpose": "Everything else."
+			},
+			"small": {
+				"displayName": "Small",
+				"purpose": "Dates, notes and the footer."
+			},
+			"stat": {
+				"displayName": "Stat",
+				"purpose": "The number on a project."
+			},
+			"name": {
+				"displayName": "Name",
+				"purpose": "The first name in the header only."
+			},
+			"code": {
+				"displayName": "Code",
+				"purpose": "Code and record numbers only."
+			}
+		},
+		"shadows": [
+			{
+				"name": "sticker",
+				"value": "drop-shadow(0 16px 24px rgb(0 0 0 / 0.65))",
+				"purpose": "Stickers. Light: drop-shadow(0 0 1px rgb(0 0 0 / 0.35)) drop-shadow(0 14px 22px rgb(0 0 0 / 0.18))."
+			},
+			{
+				"name": "tile",
+				"value": "0 16px 34px rgb(0 0 0 / 0.22)",
+				"purpose": "The stat tile and preview on a project's colours, and the toast."
+			},
+			{
+				"name": "picked",
+				"value": "0 8px 18px rgb(0 0 0 / 0.12)",
+				"purpose": "The chosen part of the home page switch."
+			},
+			{
+				"name": "overlay",
+				"value": "0 24px 80px -20px rgb(0 0 0 / 0.45)",
+				"purpose": "The quick menu."
+			}
+		],
+		"motion": [
+			{
+				"name": "ease-out-expo",
+				"value": "cubic-bezier(0.16, 1, 0.3, 1)",
+				"purpose": "Page changes and the small project pictures."
+			},
+			{
+				"name": "enter",
+				"value": "550ms cubic-bezier(0.22, 1, 0.36, 1)",
+				"purpose": "The header, introduction and cards rise 12px as a page loads."
+			},
+			{
+				"name": "route",
+				"value": "160ms out / 420ms in",
+				"purpose": "Pages cross-fade."
+			},
+			{
+				"name": "state",
+				"value": "180ms",
+				"purpose": "Hover and press. Cards take 200ms and lift 2px."
+			},
+			{
+				"name": "float",
+				"value": "9s, 11s or 13s",
+				"purpose": "Each sticker drifts a few pixels. Still under reduced motion."
+			},
+			{
+				"name": "colours",
+				"value": "a frame every 60ms",
+				"purpose": "A project's colours drift while on screen. Still under reduced motion."
+			}
+		],
+		"breakpoints": [
+			{
+				"name": "sm",
+				"value": "640px"
+			},
+			{
+				"name": "md",
+				"value": "768px"
+			},
+			{
+				"name": "stickers",
+				"value": "1041px"
+			}
+		]
+	},
+	"components": [
+		{
+			"name": "Button",
+			"kind": "button",
+			"refersTo": "button",
+			"description": "The one solid button: email me, take the PDF.",
+			"html": "<a class=\"ds-button\" href=\"#\">Talk to me about this</a>",
+			"css": ".ds-button{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,sans-serif;display:inline-flex;min-height:44px;align-items:center;padding-inline:20px;border-radius:999px;background:var(--color-fg,#fff);color:var(--color-bg,#0e0e0e);font-size:13.28px;font-weight:600;text-decoration:none;transition:opacity 180ms,scale 180ms;} .ds-button:hover{opacity:.86;} .ds-button:active{scale:.98;} .ds-button:focus-visible{outline:2px solid var(--color-fg,#fff);outline-offset:3px;}"
+		},
+		{
+			"name": "Filter Chips",
+			"kind": "chip",
+			"refersTo": "chip",
+			"description": "Narrow a list to one group. The picked one is solid; each shows its count.",
+			"html": "<div class=\"ds-chips\" role=\"group\" aria-label=\"Filter\"><button class=\"ds-chip\" aria-pressed=\"true\">All <span>15</span></button><button class=\"ds-chip\" aria-pressed=\"false\">Credit risk <span>3</span></button><button class=\"ds-chip\" aria-pressed=\"false\">Payments <span>2</span></button></div>",
+			"css": ".ds-chips{display:flex;flex-wrap:wrap;gap:6px;} .ds-chip{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,sans-serif;min-height:35px;padding:0 14px;border:1px solid var(--color-hairline,rgb(255 255 255/.1));border-radius:999px;background:transparent;color:var(--color-dim,#888);font-size:13.28px;font-weight:600;cursor:pointer;transition:color 180ms,background-color 180ms,border-color 180ms,scale 180ms;} .ds-chip span{margin-left:2px;font-weight:400;font-variant-numeric:tabular-nums;} .ds-chip:hover{color:var(--color-fg,#fff);} .ds-chip:active{scale:.98;} .ds-chip[aria-pressed=true]{border-color:var(--color-fg,#fff);background:var(--color-fg,#fff);color:var(--color-bg,#0e0e0e);} .ds-chip:focus-visible{outline:2px solid var(--color-fg,#fff);outline-offset:3px;}"
+		},
+		{
+			"name": "View Switch",
+			"kind": "nav",
+			"refersTo": "",
+			"description": "Four equal parts that change what the home page shows.",
+			"html": "<div class=\"ds-switch\" role=\"group\" aria-label=\"Show work in\"><button aria-pressed=\"true\">All</button><button aria-pressed=\"false\">Credit</button><button aria-pressed=\"false\">Payments</button><button aria-pressed=\"false\">Fraud</button></div>",
+			"css": ".ds-switch{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;max-width:372px;padding:3px;border:1px solid var(--color-hairline,rgb(255 255 255/.1));border-radius:999px;background:var(--color-panel,#171717);} .ds-switch button{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,sans-serif;min-height:35px;padding:0 8px;border:0;border-radius:999px;background:transparent;color:var(--color-dim,#888);font-size:13.28px;font-weight:600;cursor:pointer;transition:color 180ms,background-color 180ms,scale 180ms;} .ds-switch button:hover{color:var(--color-fg,#fff);} .ds-switch button:active{scale:.98;} .ds-switch [aria-pressed=true],.ds-switch [aria-pressed=true]:hover{background:var(--color-fg,#fff);color:var(--color-bg,#0e0e0e);box-shadow:0 8px 18px rgb(0 0 0/.12);} .ds-switch button:focus-visible{outline:2px solid var(--color-fg,#fff);outline-offset:3px;}"
+		},
+		{
+			"name": "Pill",
+			"kind": "chip",
+			"refersTo": "pill",
+			"description": "A tool, a result or a tag. Not pressable.",
+			"html": "<span class=\"ds-pill\">LightGBM</span>",
+			"css": ".ds-pill{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,sans-serif;display:inline-block;padding:3px 8px;border:1px solid var(--color-hairline,rgb(255 255 255/.1));border-radius:999px;color:var(--color-fg,#fff);font-size:12.16px;line-height:21px;}"
+		},
+		{
+			"name": "Work Card",
+			"kind": "card",
+			"refersTo": "work-card",
+			"description": "A project on its own moving colours (still here), with one number and how it was measured.",
+			"html": "<a class=\"ds-work\" href=\"#\"><span class=\"ds-work-stat\">+31%</span><span class=\"ds-work-words\"><strong>Recoup</strong><span>Retries a failed payment when it will actually go through. Recovers 31% more, in simulation.</span></span></a>",
+			"css": ".ds-work{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,sans-serif;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:28px;width:240px;min-height:296px;padding:18px;border-radius:8px;background:linear-gradient(160deg,#35b2f7,#0b0c0d 55%,#1a6fa3);color:#fff;text-decoration:none;transition:translate 200ms,filter 200ms;} .ds-work:hover{translate:0 -2px;filter:brightness(1.07);} .ds-work-stat{display:inline-flex;height:48px;align-items:center;box-sizing:border-box;padding:0 14px;border:1px solid rgb(255 255 255/.24);border-radius:12px;background:rgb(10 10 10/.56);font-size:17px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;box-shadow:0 16px 34px rgb(0 0 0/.22);} .ds-work-words{display:grid;gap:8px;max-width:92%;font-size:13.12px;line-height:1.45;} .ds-work-words strong{font-size:13.5px;font-weight:600;} .ds-work:focus-visible{outline:2px solid var(--color-fg,#fff);outline-offset:3px;}"
+		},
+		{
+			"name": "Row",
+			"kind": "custom",
+			"refersTo": "row",
+			"description": "What most lists are made of: a name, a note, sometimes a sentence.",
+			"html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-row-line\"><strong>The naira falls off cliffs</strong><span>Nov 2026</span></span><span>I looked at 66 years of the naira’s exchange rate against the US dollar.</span></a>",
+			"css": ".ds-row{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,sans-serif;display:grid;gap:10px;padding:10px;border-radius:8px;color:var(--color-dim,#888);font-size:13.5px;line-height:21px;text-decoration:none;transition:background-color 180ms;} .ds-row:hover{background:var(--color-panel,#171717);} .ds-row-line{display:flex;justify-content:space-between;gap:16px;} .ds-row-line strong{color:var(--color-fg,#fff);font-weight:600;} .ds-row-line span{font-size:12.48px;} .ds-row:focus-visible{outline:2px solid var(--color-fg,#fff);outline-offset:3px;}"
+		},
+		{
+			"name": "Header Links",
+			"kind": "nav",
+			"refersTo": "",
+			"description": "Plain links, dim until pointed at. The current section stays lit.",
+			"html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Writing</a><a href=\"#\">CV</a><a href=\"#\">Email</a></nav>",
+			"css": ".ds-nav{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,sans-serif;display:flex;flex-wrap:wrap;gap:18px;font-size:13.12px;} .ds-nav a{color:var(--color-dim,#888);text-decoration:none;transition:color 180ms;} .ds-nav a:hover,.ds-nav a[aria-current]{color:var(--color-fg,#fff);} .ds-nav a:focus-visible{outline:2px solid var(--color-fg,#fff);outline-offset:3px;}"
+		}
+	],
+	"narrative": {
+		"northStar": "The Stickered Laptop",
+		"overview": "**Creative North Star: \"The Stickered Laptop\"**\n\nA plain black laptop lid, covered in stickers that say whose it is. The page is one narrow column of small type in white and greys. Colour turns up in two places only: behind the work, where every project has slow-moving colours of its own, and on the stickers down both sides, which you can pick up and move. The rest stays quiet so that the numbers get read.\n\nDark comes first. Light is the same page on white, one press of the half-filled circle away. Printed pages always use the light colours.\n\nThe look follows a reference site its owner picked. The stickers, the moving colours and the code were made for this site. It replaced a white page with a hand-signed name, and before that a monospace terminal; neither is to come back.",
+		"keyCharacteristics": [
+			"Black, white and two greys everywhere. Colour belongs to the projects and the stickers.",
+			"One 560px column of the reader's own system type at 13.5px.",
+			"Lists are rows: a name on the left, a date or a few words on the right.",
+			"Every project card shows one number, and the words under it say how it was measured.",
+			"One yellow highlight, on the one sentence to remember."
+		],
+		"rules": [
+			{
+				"name": "The Colour Belongs To The Work Rule",
+				"body": "Strong colour sits behind a project or on a sticker. Headings, buttons, chips and links stay black, white and grey.",
+				"section": "colors"
+			},
+			{
+				"name": "The One Highlight Rule",
+				"body": "The yellow marker goes on one sentence of the home page, once.",
+				"section": "colors"
+			},
+			{
+				"name": "The Readable Words Rule",
+				"body": "White words sit on the moving colours, so nothing behind them may be brighter than `CAP` in `src/lib/ink.ts`. That keeps the contrast above 4.5:1 at every moment of the movement.",
+				"section": "colors"
+			},
+			{
+				"name": "The Lowercase Label Rule",
+				"body": "The small labels over a section (\"selected work\", \"toolkit\", \"experience\") are lowercase, dim and body size. Headings that are sentences or names keep their capitals.",
+				"section": "typography"
+			},
+			{
+				"name": "The Georgia Rule",
+				"body": "Georgia sets the first name in the header and nothing else.",
+				"section": "typography"
+			},
+			{
+				"name": "The Real Data Rule",
+				"body": "Mono is for code and record numbers, never for labels or decoration.",
+				"section": "typography"
+			},
+			{
+				"name": "The On Top Rule",
+				"body": "Cards, rows and demos never cast a shadow. Only what lies on them does.",
+				"section": "elevation"
+			}
+		],
+		"dos": [
+			"**Do** give every new project colours of its own, and check that white words stay readable on them.",
+			"**Do** put one number on a card and say in the same card how it was measured.",
+			"**Do** build lists from rows with a name and a note before reaching for a box.",
+			"**Do** keep chips, tabs and players disabled until they work, and give small controls a larger area to press."
+		],
+		"donts": [
+			"**Don't** colour headings, buttons, chips or links.",
+			"**Don't** add a second highlight to a page.",
+			"**Don't** put a shadow on a card.",
+			"**Don't** make anything depend on the stickers: phones and screen readers never get them.",
+			"**Don't** bring back the signed name in brush script or the terminal look."
+		]
+	}
 }

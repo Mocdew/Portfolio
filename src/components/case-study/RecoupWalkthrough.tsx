@@ -157,18 +157,16 @@ export function RecoupWalkthrough() {
 	const point = checkpoints[stepIndex];
 
 	return (
-		<div className="rounded-md border border-hairline bg-panel p-4 sm:p-6">
+		<div className="wide rounded-lg border border-hairline bg-panel p-4 sm:p-6">
 			<div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
 				<div>
-					<p className="text-[11px] tracking-[0.2em] text-dim uppercase">
-						Operator console specimen
-					</p>
+					<p className="text-xs text-dim">Operator console specimen</p>
 					<p className="mt-1 text-sm font-semibold text-fg">
 						Recoup · Schedule planner &amp; rollout gate
 					</p>
 				</div>
 				<div
-					className="flex rounded border border-hairline bg-bg p-0.5 text-xs"
+					className="flex gap-0.5 rounded-full border border-hairline bg-bg p-[3px] text-xs"
 					role="group"
 					aria-label="Console mode"
 				>
@@ -177,7 +175,7 @@ export function RecoupWalkthrough() {
 						disabled={!ready}
 						aria-pressed={tab === 'planner'}
 						onClick={() => setTab('planner')}
-						className={`rounded-sm px-2.5 py-1 transition-colors ${tab === 'planner' ? 'bg-fg font-semibold text-bg' : 'text-muted hover:text-fg'}`}
+						className={`rounded-full px-3 py-1.5 font-semibold transition-colors ${tab === 'planner' ? 'bg-fg text-bg' : 'text-muted hover:text-fg'}`}
 					>
 						Retry planner
 					</button>{' '}
@@ -186,13 +184,13 @@ export function RecoupWalkthrough() {
 						disabled={!ready}
 						aria-pressed={tab === 'gate'}
 						onClick={() => setTab('gate')}
-						className={`rounded-sm px-2.5 py-1 transition-colors ${tab === 'gate' ? 'bg-fg font-semibold text-bg' : 'text-muted hover:text-fg'}`}
+						className={`rounded-full px-3 py-1.5 font-semibold transition-colors ${tab === 'gate' ? 'bg-fg text-bg' : 'text-muted hover:text-fg'}`}
 					>
 						Rollout gate
 					</button>
 				</div>
 			</div>
-			<p id="recoup-disclosure" className="mt-3 font-sans text-xs leading-relaxed text-muted">
+			<p id="recoup-disclosure" className="mt-3 text-xs leading-relaxed text-muted">
 				Interactive UI specimen illustrating how Recoup separates active from churned accounts and
 				holds deployment until the 95% confidence interval clears zero in the 45-day simulation.
 			</p>
@@ -213,7 +211,7 @@ export function RecoupWalkthrough() {
 										onChange={() => setSelected(item)}
 										className="peer sr-only"
 									/>
-									<span className="flex min-h-11 items-center justify-center rounded border border-hairline px-3 py-2 text-center text-xs text-muted peer-checked:border-accent peer-checked:bg-accent/5 peer-checked:font-semibold peer-checked:text-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-muted">
+									<span className="flex min-h-11 items-center justify-center rounded-lg border border-hairline bg-bg px-3 py-2 text-center text-xs text-muted peer-checked:border-fg peer-checked:font-semibold peer-checked:text-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fg hover:border-fg/24">
 										{item.label}
 									</span>
 								</label>
@@ -221,31 +219,31 @@ export function RecoupWalkthrough() {
 						</div>
 					</fieldset>
 					<div className="mt-5 grid gap-4 sm:grid-cols-2" aria-live="polite">
-						<div className="min-w-0 rounded border border-hairline bg-bg p-4">
+						<div className="min-w-0 rounded-lg border border-hairline bg-bg p-4">
 							<div className="flex flex-wrap items-baseline justify-between gap-2">
 								<span className="text-xs font-semibold text-muted">Fixed 1 / 3 / 7-day ladder</span>{' '}
 								<span className="text-xs text-muted tabular-nums">
 									${selected.ladderExpected.toFixed(2)} expected
 								</span>
 							</div>
-							<p className="mt-1 font-sans text-xs text-dim">{selected.plan}</p>
+							<p className="mt-1 text-xs text-dim">{selected.plan}</p>
 							<ol className="mt-3 space-y-2 border-t border-hairline pt-3 text-xs">
 								{selected.ladderSchedule.map((step) => (
 									<li key={step.day} className="flex items-baseline justify-between gap-2">
 										<span className="font-semibold text-fg tabular-nums">{step.day}</span>{' '}
-										<span className="font-sans text-muted">{step.note}</span>
+										<span className="text-muted">{step.note}</span>
 									</li>
 								))}
 							</ol>
 						</div>
-						<div className="min-w-0 rounded border border-accent/40 bg-bg p-4">
+						<div className="min-w-0 rounded-lg border border-accent/40 bg-bg p-4">
 							<div className="flex flex-wrap items-baseline justify-between gap-2">
 								<span className="text-xs font-semibold text-accent">Recoup planned schedule</span>{' '}
 								<span className="text-xs font-semibold text-fg tabular-nums">
 									${selected.recoupExpected.toFixed(2)} expected
 								</span>
 							</div>
-							<p className="mt-1 font-sans text-xs text-muted">
+							<p className="mt-1 text-xs text-muted">
 								Cure model P(still active):{' '}
 								<strong className="text-fg tabular-nums">{selected.activeProb}%</strong>
 							</p>
@@ -253,13 +251,13 @@ export function RecoupWalkthrough() {
 								{selected.recoupSchedule.map((step) => (
 									<li key={step.day} className="flex items-baseline justify-between gap-2">
 										<span className="font-semibold text-accent tabular-nums">{step.day}</span>{' '}
-										<span className="font-sans text-fg">{step.note}</span>
+										<span className="text-fg">{step.note}</span>
 									</li>
 								))}
 							</ol>
 						</div>
 					</div>
-					<div className="mt-4 rounded border border-hairline bg-bg px-4 py-3 font-sans text-xs leading-relaxed text-muted">
+					<div className="mt-4 rounded-lg border border-hairline bg-bg px-4 py-3 text-xs leading-relaxed text-muted">
 						<strong className="font-semibold text-fg">Signal:</strong> {selected.failureReason}.{' '}
 						{selected.why}
 					</div>
@@ -296,7 +294,7 @@ export function RecoupWalkthrough() {
 						))}
 					</div>
 					<div
-						className="mt-4 rounded border border-hairline bg-bg p-4"
+						className="mt-4 rounded-lg border border-hairline bg-bg p-4"
 						aria-live="polite"
 						aria-atomic="true"
 					>
@@ -305,7 +303,7 @@ export function RecoupWalkthrough() {
 								<p className="text-xs text-muted">Deployment gate verdict</p>
 								<div className="mt-1 flex flex-wrap items-baseline gap-3">
 									<span
-										className={`rounded border px-2 py-0.5 text-sm font-semibold tracking-wider ${point.verdict === 'SWITCH' ? 'border-accent bg-accent/5 text-accent' : 'border-hairline text-fg'}`}
+										className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${point.verdict === 'SWITCH' ? 'border-accent bg-accent/5 text-accent' : 'border-hairline text-fg'}`}
 									>
 										{point.verdict}
 									</span>{' '}
@@ -328,7 +326,7 @@ export function RecoupWalkthrough() {
 								</p>
 							</div>
 						</div>
-						<div className="relative mt-5 h-3 rounded-sm bg-hairline" aria-hidden="true">
+						<div className="relative mt-5 h-3 rounded-full bg-hairline" aria-hidden="true">
 							<div
 								className="absolute -inset-y-1.5 w-px bg-fg"
 								title="$0.00 threshold"
@@ -337,7 +335,7 @@ export function RecoupWalkthrough() {
 							{point.low !== null && point.high !== null && point.estimate !== null && (
 								<>
 									<div
-										className={`absolute inset-y-0.5 rounded-sm ${point.verdict === 'SWITCH' ? 'bg-accent' : 'bg-muted/60'}`}
+										className={`absolute inset-y-0.5 rounded-full ${point.verdict === 'SWITCH' ? 'bg-accent' : 'bg-muted/60'}`}
 										style={{
 											left: `${toPct(point.low)}%`,
 											width: `${Math.max(2, toPct(point.high) - toPct(point.low))}%`
@@ -356,7 +354,7 @@ export function RecoupWalkthrough() {
 						>
 							<span>-$1.50</span> <span>$0.00 switch gate</span> <span>+$4.50</span>
 						</div>
-						<p className="mt-3 border-t border-hairline pt-3 font-sans text-xs leading-relaxed text-muted">
+						<p className="mt-3 border-t border-hairline pt-3 text-xs leading-relaxed text-muted">
 							{point.summary}
 						</p>
 					</div>

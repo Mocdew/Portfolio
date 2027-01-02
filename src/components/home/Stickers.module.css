@@ -1,0 +1,84 @@
+.layer {
+	position: absolute;
+	inset: 0;
+	z-index: 10;
+	display: none;
+	overflow: clip;
+	pointer-events: none;
+}
+@media (width > 1040px) {
+	.layer {
+		display: block;
+	}
+}
+
+.sticker {
+	position: absolute;
+	pointer-events: auto;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	cursor: grab;
+	opacity: 0.86;
+	/* --x and --y are how far it has been dragged. */
+	transform: translate3d(var(--x, 0px), var(--y, 0px), 0) rotate(var(--tilt));
+	animation: float 9s ease-in-out infinite;
+	transition:
+		opacity 250ms,
+		visibility 250ms;
+}
+.sticker:nth-child(2n) {
+	animation-duration: 11s;
+	animation-delay: -3s;
+}
+.sticker:nth-child(3n) {
+	animation-duration: 13s;
+	animation-delay: -6s;
+}
+.sticker:hover {
+	opacity: 1;
+	animation-play-state: paused;
+}
+.sticker[data-held] {
+	opacity: 1;
+	cursor: grabbing;
+	animation: none;
+	transform: translate3d(var(--x, 0px), var(--y, 0px), 0) rotate(calc(var(--tilt) + 4deg))
+		scale(1.06);
+}
+.sticker[data-away] {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.sticker img {
+	filter: drop-shadow(0 16px 24px rgb(0 0 0 / 0.65));
+	transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sticker:hover img {
+	transform: scale(1.12);
+}
+/* On white, a hairline round the edge keeps the white borders visible. */
+:global(:root[data-theme='light']) .sticker img {
+	filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.35)) drop-shadow(0 14px 22px rgb(0 0 0 / 0.18));
+}
+
+@keyframes float {
+	0%,
+	100% {
+		transform: translate3d(var(--x, 0px), var(--y, 0px), 0) rotate(var(--tilt));
+	}
+	25% {
+		transform: translate3d(calc(var(--x, 0px) + 4px), calc(var(--y, 0px) - 10px), 0)
+			rotate(calc(var(--tilt) + 1.8deg));
+	}
+	50% {
+		transform: translate3d(calc(var(--x, 0px) - 3px), calc(var(--y, 0px) - 15px), 0)
+			rotate(calc(var(--tilt) - 1deg));
+	}
+	75% {
+		transform: translate3d(calc(var(--x, 0px) + 2px), calc(var(--y, 0px) - 6px), 0)
+			rotate(calc(var(--tilt) + 1deg));
+	}
+}

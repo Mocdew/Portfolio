@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 	const posts = getPosts();
 	return [
 		{ url: url('/') },
+		{ url: url('/projects') },
 		{ url: url('/why-hire-me') },
 		{ url: url('/cv') },
 		{ url: url('/blog'), lastModified: posts[0]?.date },

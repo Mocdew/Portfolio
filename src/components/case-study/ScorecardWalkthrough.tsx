@@ -153,12 +153,12 @@ export function ScorecardWalkthrough() {
 	const cutoffPct = ((band.cutoff - 300) / (850 - 300)) * 100;
 
 	return (
-		<div className="rounded-md border border-hairline bg-bg p-4">
+		<div className="wide rounded-lg border border-hairline bg-panel p-4 sm:p-6">
 			<div className="flex flex-wrap items-baseline justify-between gap-2">
-				<p className="text-[11px] tracking-[0.2em] text-dim uppercase">Scorecard UI specimen</p>
+				<p className="text-xs text-dim">Scorecard UI specimen</p>
 				<span className="text-xs text-muted tabular-nums">Base score: {baseScore} pts</span>
 			</div>
-			<p id="credipulse-disclosure" className="mt-1 font-sans text-xs text-muted">
+			<p id="credipulse-disclosure" className="mt-1 text-xs text-muted">
 				Illustrative WOE point breakdown showing how additive points sum directly to the score and
 				double as adverse-action reason codes against money-based cutoffs.
 			</p>
@@ -176,7 +176,7 @@ export function ScorecardWalkthrough() {
 									onChange={() => setBorrower(item)}
 									className="peer sr-only"
 								/>
-								<span className="inline-block rounded border border-hairline bg-panel px-2.5 py-1 text-xs text-muted peer-checked:border-accent peer-checked:bg-accent/5 peer-checked:font-semibold peer-checked:text-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-muted">
+								<span className="inline-block rounded-full border border-hairline bg-bg px-3 py-1.5 text-xs text-muted peer-checked:border-fg peer-checked:font-semibold peer-checked:text-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fg hover:border-fg/24">
 									{item.label}
 								</span>
 							</label>
@@ -198,7 +198,7 @@ export function ScorecardWalkthrough() {
 									onChange={() => setBand(item)}
 									className="peer sr-only"
 								/>
-								<span className="inline-block rounded border border-hairline bg-panel px-2.5 py-1 text-xs text-muted peer-checked:border-accent peer-checked:bg-accent/5 peer-checked:font-semibold peer-checked:text-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-muted">
+								<span className="inline-block rounded-full border border-hairline bg-bg px-3 py-1.5 text-xs text-muted peer-checked:border-fg peer-checked:font-semibold peer-checked:text-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fg hover:border-fg/24">
 									{item.label}
 								</span>
 							</label>
@@ -207,7 +207,7 @@ export function ScorecardWalkthrough() {
 				</fieldset>
 			</div>
 			<div className="mt-4 grid gap-4 sm:grid-cols-[1.15fr_1fr]" aria-live="polite">
-				<div className="min-w-0 rounded border border-hairline bg-panel p-3.5">
+				<div className="min-w-0 rounded-lg border border-hairline bg-bg p-4">
 					<p className="text-xs font-semibold text-fg">Additive WOE point contributions</p>
 					<ul className="mt-2.5 space-y-2 text-xs">
 						{borrower.factors.map((f) => (
@@ -223,7 +223,7 @@ export function ScorecardWalkthrough() {
 										{f.points >= 0 ? `+${f.points}` : f.points} pts
 									</span>
 								</div>
-								<p className="mt-0.5 font-sans text-muted">{f.bin}</p>
+								<p className="mt-0.5 text-muted">{f.bin}</p>
 							</li>
 						))}
 					</ul>
@@ -231,11 +231,11 @@ export function ScorecardWalkthrough() {
 						{baseScore} base {delta >= 0 ? `+ ${delta}` : `− ${Math.abs(delta)}`} = {score} pts
 					</p>
 				</div>
-				<div className="min-w-0 rounded border border-hairline bg-panel p-3.5">
+				<div className="min-w-0 rounded-lg border border-hairline bg-bg p-4">
 					<div className="flex flex-wrap items-baseline justify-between gap-2">
 						<span className="text-xs text-muted">Final score</span>{' '}
 						<span
-							className={`rounded border px-2 py-0.5 text-xs font-semibold ${approved ? 'border-accent bg-accent/5 text-accent' : 'border-fg text-fg'}`}
+							className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${approved ? 'border-accent bg-accent/5 text-accent' : 'border-fg text-fg'}`}
 						>
 							{approved ? 'Approve' : 'Decline'}
 						</span>
@@ -244,8 +244,8 @@ export function ScorecardWalkthrough() {
 						<span className="text-3xl font-semibold text-fg tabular-nums">{score}</span>{' '}
 						<span className="text-xs text-muted tabular-nums">/ cutoff {band.cutoff}</span>
 					</div>
-					<div className="relative mt-3 h-2 rounded-sm bg-hairline" aria-hidden="true">
-						<div className="h-full rounded-sm bg-accent" style={{ width: `${scorePct}%` }} />
+					<div className="relative mt-3 h-2 rounded-full bg-hairline" aria-hidden="true">
+						<div className="h-full rounded-full bg-accent" style={{ width: `${scorePct}%` }} />
 						<div className="absolute -inset-y-1 w-px bg-fg" style={{ left: `${cutoffPct}%` }} />
 					</div>
 					<div
@@ -254,13 +254,13 @@ export function ScorecardWalkthrough() {
 					>
 						<span>300</span> <span>Cutoff {band.cutoff}</span> <span>850</span>
 					</div>
-					<p className="mt-2 font-sans text-xs text-muted">{band.expectedLossNote}</p>
+					<p className="mt-2 text-xs text-muted">{band.expectedLossNote}</p>
 					{adverseReasons.length > 0 && (
 						<div className="mt-3 border-t border-hairline pt-2.5">
 							<p className="text-xs font-semibold text-fg">
 								{approved ? 'Negative point drags' : 'Adverse-action reason codes'}
 							</p>
-							<ul className="mt-1.5 space-y-1 font-sans text-xs text-muted">
+							<ul className="mt-1.5 space-y-1 text-xs text-muted">
 								{adverseReasons.map((r) => (
 									<li key={r.feature}>
 										<span className="font-mono text-fg tabular-nums">({r.points})</span> {r.reason}

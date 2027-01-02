@@ -66,23 +66,24 @@ export type ThemeChoice = 'light' | 'dark' | 'system';
 const THEME_KEY = 'theme';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
-/** The visitor's choice. Light is the default; the script in layout.tsx applies the choice before first paint. */
-export const theme = createStore<ThemeChoice>('light');
+/** The visitor's choice. Dark is the default; the script in layout.tsx applies the choice before first paint. */
+const theme = createStore<ThemeChoice>('dark');
+/** Whether the page is light right now, whichever choice made it so. */
+export const light = createStore(false);
 
 function apply() {
-	const dark =
-		theme.get() === 'dark' || (theme.get() === 'system' && matchMedia(DARK_QUERY).matches);
-	if (dark) document.documentElement.setAttribute('data-theme', 'dark');
-	else document.documentElement.removeAttribute('data-theme');
+	const choice = theme.get();
+	light.set(choice === 'light' || (choice === 'system' && !matchMedia(DARK_QUERY).matches));
+	document.documentElement.setAttribute('data-theme', light.get() ? 'light' : 'dark');
 	document
 		.querySelector('meta[name="theme-color"]')
-		?.setAttribute('content', dark ? '#121212' : '#ffffff');
+		?.setAttribute('content', light.get() ? '#ffffff' : '#0e0e0e');
 }
 
 export function setTheme(choice: ThemeChoice) {
 	theme.set(choice);
 	try {
-		if (choice === 'light') localStorage.removeItem(THEME_KEY);
+		if (choice === 'dark') localStorage.removeItem(THEME_KEY);
 		else localStorage.setItem(THEME_KEY, choice);
 	} catch {
 		// Storage blocked: the choice still applies for this visit.
@@ -94,7 +95,7 @@ export function setTheme(choice: ThemeChoice) {
 export function watchTheme() {
 	try {
 		const saved = localStorage.getItem(THEME_KEY);
-		if (saved === 'dark' || saved === 'system') theme.set(saved);
+		if (saved === 'light' || saved === 'system') theme.set(saved);
 	} catch {
 		// Storage blocked: stay on the default.
 	}

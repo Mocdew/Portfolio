@@ -6,15 +6,21 @@ Built with Next.js 16 (App Router, React 19), TypeScript and Tailwind CSS v4. Ev
 
 ## Editing content
 
-| What                                    | Where                          |
-| --------------------------------------- | ------------------------------ |
-| Project cards                           | `src/lib/data/projects.ts`     |
-| Name, links, email, skills, experience  | `src/lib/data/site.ts`         |
-| Home page layout and copy               | `src/app/page.tsx`             |
-| Why hire me page                        | `src/app/why-hire-me/page.tsx` |
-| Web CV                                  | `src/app/cv/page.tsx`          |
-| Blog posts                              | `src/content/blog/<slug>.md`   |
-| Résumé PDF (rebuild with `pnpm resume`) | `scripts/resume.ts`            |
+| What                                              | Where                                                  |
+| ------------------------------------------------- | ------------------------------------------------------ |
+| Projects                                          | `src/lib/data/projects.ts`                             |
+| Home page cards, and what each of its views shows | `src/lib/data/home.ts`                                 |
+| Home page layout and copy                         | `src/components/home/Home.tsx`                         |
+| The moving colours behind a project               | `src/lib/ink.ts`                                       |
+| Stickers beside the home page                     | `src/components/home/Stickers.tsx`, `public/stickers/` |
+| Name, links, email, skills, experience            | `src/lib/data/site.ts`                                 |
+| Why hire me page                                  | `src/app/why-hire-me/page.tsx`                         |
+| Web CV                                            | `src/app/cv/page.tsx`                                  |
+| Blog posts                                        | `src/content/blog/<slug>.md`                           |
+| Résumé PDF (rebuild with `pnpm resume`)           | `scripts/resume.ts`                                    |
+
+Every project in `projects.ts` is listed on `/projects`. To put one on the home page too, give it a
+card in `home.ts` and colours of its own in `ink.ts`.
 
 Each post starts with frontmatter (`title`, `description`, `date: YYYY-MM-DD`, `tags: [..]`,
 optional `draft: true`). The file name becomes the URL, and the build fails on missing or

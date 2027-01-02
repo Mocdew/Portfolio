@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import { Icon } from '@/components/Icon';
-import { Reveal } from '@/components/Reveal';
+import { NameAndNote } from '@/components/NameAndNote';
 import { education, experience, site } from '@/lib/data/site';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -32,72 +31,56 @@ const reasons = [
 	{
 		title: 'I keep lending fair.',
 		body: 'Protected attributes such as race and sex never reach my credit models, and in Can I borrow.ai a test enforces it. Every training run checks for unfair outcomes.',
-		proof: '/#credipulse',
+		proof: '/projects#credipulse',
 		linkText: 'See the CrediPulse project'
 	}
 ] as const;
 
 export default function WhyHireMe() {
 	return (
-		<article className="py-16 sm:py-24">
-			<Link href="/" className="text-sm text-muted hover:text-fg">
-				← back
-			</Link>
-			<h1 className="mt-8 text-4xl font-bold tracking-[-0.04em] sm:text-5xl">Why hire me</h1>
-			<p className="mt-4 max-w-prose font-sans leading-relaxed text-muted">
+		<>
+			<h1 className="title">Why hire me</h1>
+			<p className="mt-4 leading-[24.3px] text-dim">
 				Computer Science graduate and former ML intern at Notzero. Strongest in credit, payments and
 				forecasting models, and in explaining them. Now learning more deep learning and LLM work.
 				Here is what you get:
 			</p>
-			<ol className="mt-10 divide-y divide-hairline border-y border-hairline">
-				{reasons.map((reason, i) => (
-					<Reveal key={reason.title} className="py-7" as="li" delay={i * 60}>
-						<div>
-							<h2 className="text-xl font-semibold tracking-[-0.02em] text-fg">{reason.title}</h2>
-							<p className="mt-2 max-w-prose font-sans leading-relaxed text-muted">{reason.body}</p>
-							<Link
-								href={reason.proof}
-								className="link mt-3 inline-flex items-center gap-1 text-sm font-medium"
-							>
-								{reason.linkText} <Icon name="arrow-right" size={14} />
-							</Link>
-						</div>
-					</Reveal>
+			<ol className="mt-3">
+				{reasons.map((reason) => (
+					<li key={reason.title} className="border-b border-hairline py-8">
+						<h2 className="text-[21.6px] leading-7 font-semibold text-balance text-fg">
+							{reason.title}
+						</h2>
+						<p className="mt-3 mb-2.5 leading-[24.3px] text-dim">{reason.body}</p>
+						<Link href={reason.proof} className="link text-[15.2px]">
+							{reason.linkText}
+						</Link>
+					</li>
 				))}
 			</ol>
-			<div className="mt-12">
-				<h2 className="text-lg font-semibold tracking-tight text-fg">Background</h2>
-				<ul className="mt-3 space-y-2 font-sans">
-					{experience.map((job) => (
-						<li key={job.org} className="flex flex-wrap justify-between gap-x-4">
-							<span className="text-fg">
-								{job.role}, {job.org}, {job.where}
-							</span>{' '}
-							<span className="text-sm text-muted">{job.dates}</span>
-						</li>
+			<section aria-labelledby="background-heading" className="mt-9">
+				<h2 id="background-heading" className="mb-2.5 text-dim">
+					background
+				</h2>
+				<div className="grid gap-0.5">
+					{[
+						...experience.map((job) => ({ name: `${job.role}, ${job.org}`, note: job.dates })),
+						{ name: `${education.degree}, ${education.school}`, note: education.dates }
+					].map(({ name, note }) => (
+						<div key={name} className="row">
+							<NameAndNote name={name} note={note} />
+						</div>
 					))}
-					<li className="flex flex-wrap justify-between gap-x-4">
-						<span className="text-fg">
-							{education.degree}, {education.school}
-						</span>{' '}
-						<span className="text-sm text-muted">{education.dates}</span>
-					</li>
-				</ul>
-			</div>
-			<div className="mt-10 flex flex-wrap gap-3 text-sm">
-				<a
-					href={`mailto:${site.email}`}
-					className="inline-flex items-center gap-2 rounded-lg border border-fg px-4 py-2 font-semibold transition-colors hover:bg-fg hover:text-bg"
-				>
-					<Icon name="mail" size={15} /> Get in touch
+				</div>
+			</section>
+			<div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+				<a href={`mailto:${site.email}`} className="button">
+					Get in touch
 				</a>
-				<Link
-					href="/cv"
-					className="inline-flex items-center gap-2 rounded-lg border border-hairline px-4 py-2 text-muted hover:text-fg"
-				>
-					<Icon name="file" size={15} /> View CV
+				<Link href="/cv" className="link text-[15.2px]">
+					View CV
 				</Link>
 			</div>
-		</article>
+		</>
 	);
 }

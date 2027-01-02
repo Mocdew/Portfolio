@@ -52,14 +52,14 @@ function usePlayOnView() {
 	return ref;
 }
 
-// A small moving picture of what each featured project does, played once when it scrolls into
+// A small moving picture of what each of the main projects does, played once when it scrolls into
 // view. Every one is labelled as an example: the figures are illustrative, not results. The
 // Can I borrow.ai one uses the "near the threshold" sample applicant from the case study.
 export function ProjectPreview({ slug }: { slug: string }) {
 	const ref = usePlayOnView();
 	return (
 		<div
-			className={`${styles.pv} relative overflow-hidden rounded-xl border border-hairline bg-bg p-4 text-fg sm:p-5`}
+			className={`${styles.pv} relative m-auto w-full max-w-[340px] overflow-hidden rounded-lg border border-hairline bg-bg p-4 text-fg shadow-[0_16px_34px_rgb(0_0_0/0.22)]`}
 			aria-hidden="true"
 			ref={ref}
 		>

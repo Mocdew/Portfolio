@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Icon } from '@/components/Icon';
 import { SectionHeading } from '@/components/SectionHeading';
 import { lendTrialUrl } from '@/lib/data/projects';
 import { CaseStudy } from '@/components/case-study/CaseStudy';
@@ -15,22 +14,22 @@ export default function LendTrial() {
 		<CaseStudy slug="lendtrial" summary={summary}>
 			<section id="try-it" aria-labelledby="try-it-heading">
 				<SectionHeading id="try-it" title="Run the demo" />
-				<div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-					<p>Try a loan cap change using synthetic borrowers and simulated payments.</p>
-					<a
-						href={lendTrialUrl}
-						className="inline-flex items-center gap-1 text-sm text-accent underline underline-offset-4"
-					>
-						Open LendTrial full page <Icon name="arrow-up-right" size={13} />
+				<p>
+					Try a loan cap change using synthetic borrowers and simulated payments.{' '}
+					<a href={lendTrialUrl} className="link">
+						Open LendTrial full page
 					</a>
+				</p>
+				{/* A frame doesn't stretch to fill negative margins, so the wide part is its wrapper. */}
+				<div className="wide mt-6">
+					<iframe
+						src={lendTrialUrl}
+						title="Interactive LendTrial demo"
+						loading="lazy"
+						sandbox="allow-scripts allow-same-origin allow-downloads"
+						className="block h-[80svh] max-h-[52rem] min-h-[30rem] w-full rounded-lg border border-hairline bg-panel"
+					/>
 				</div>
-				<iframe
-					src={lendTrialUrl}
-					title="Interactive LendTrial demo"
-					loading="lazy"
-					sandbox="allow-scripts allow-same-origin allow-downloads"
-					className="block h-[80svh] max-h-[52rem] min-h-[30rem] w-full rounded-md border border-hairline bg-panel"
-				/>
 			</section>
 
 			<section id="decision" aria-labelledby="decision-heading">
@@ -75,12 +74,12 @@ export default function LendTrial() {
 					The default demo uses synthetic scores and repayment events. The{' '}
 					<a
 						href="https://github.com/Mocdew/LendTrial/tree/main/scripts/lendtrial"
-						className="text-accent underline underline-offset-4"
+						className="link"
 					>
 						Python exporter
 					</a>{' '}
 					can use a pinned version of{' '}
-					<Link href="/projects/can-i-borrow" className="text-accent underline underline-offset-4">
+					<Link href="/projects/can-i-borrow" className="link">
 						Can I borrow.ai
 					</Link>{' '}
 					for reference scores. Both policy arms use the same score for each application, and

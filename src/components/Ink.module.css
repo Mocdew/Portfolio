@@ -1,0 +1,30 @@
+/* Fills its parent, behind the parent's content. The parent needs `relative isolate`. */
+.ink {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	border-radius: inherit;
+}
+.ink canvas {
+	position: absolute;
+	/* Past the edges, so the blur never shows one. */
+	inset: -16px;
+	width: calc(100% + 32px);
+	height: calc(100% + 32px);
+	filter: blur(7px);
+}
+.ink::before,
+.ink::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+.ink::before {
+	background: var(--grain, none) 0 0 / 240px 296px;
+}
+.ink::after {
+	border: 1px solid rgb(255 255 255 / 0.14);
+	border-radius: inherit;
+}
